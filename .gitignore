@@ -1,0 +1,13 @@
+# Secrets
+.env
+
+# Editor files
+.idea/
+.vscode/
+
+# Build outputs and dependencies
+target/
+node_modules/
+
+# Logs
+*.log
