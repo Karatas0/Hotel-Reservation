@@ -1,0 +1,22 @@
+name: hotel_week2_basit
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      TZ: Europe/Istanbul
+    ports:
+      - "127.0.0.1:${DB_PORT}:5432"
+    volumes:
+      - ..:/sql:ro
+      - hotel_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 2s
+      retries: 30
+
+volumes:
+  hotel_data:
