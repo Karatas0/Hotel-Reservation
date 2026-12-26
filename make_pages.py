@@ -1,0 +1,129 @@
+import json
+import re
+import sys
+from collections import deque
+from datetime import date, timedelta
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+source, output = Path(sys.argv[1]), Path(__file__).parent
+load_dotenv(source / ".env")
+sys.path.insert(0, str(source))
+
+from hotel import create_app, db
+
+PASSWORD = "Hotel2026!"
+ACCOUNTS = {
+    "guest": ("yasin.uzun@mail.example", "my-bookings.html"),
+    "staff": ("omer.karatas@hotel.example", "front-desk.html"),
+    "admin": ("selin.aksoy@hotel.example", "rooms.html"),
+}
+FAR_DAYS = [str(date.today() + timedelta(days=days)) for days in (700, 701)]
+ALL_ROOMS = f"/search?check_in={FAR_DAYS[0]}&check_out={FAR_DAYS[1]}&people=1"
+
+app = create_app()
+
+
+def file_name(url, folder):
+    path, _, query = url.partition("?")
+    if path == "/":
+        return ACCOUNTS[folder][1] if folder else "index.html"
+    name = path.strip("/").removeprefix("admin/")
+    name = re.sub(r"^bookings/(\d+)$", r"booking-\1", name)
+    if path != "/search" and query:
+        key, value = query.split("=")
+        name += {"edit": f"-edit-{value}", "pet": "-pet", "month": f"-{value}"}[key]
+    return name + ".html"
+
+
+def make_static(html, folder):
+    up = "../" if folder else ""
+    links = []
+
+    def change_link(match):
+        url = match[1].replace("&amp;", "&")
+        links.append(url)
+        return f'href="{file_name(url, folder)}"'
+
+    html = html.replace('"/static/', f'"{up}static/')
+    html = html.replace('method="post" action="/logout"', f'action="{up}index.html"')
+    html = html.replace('method="post" action="/login"', 'id="login" method="post"')
+    html = html.replace('action="/search"', 'action="search.html"')
+    html = html.replace('<form method="post" action="/book">', '<form id="results" method="post" hidden>')
+    html = html.replace('<form class="d-flex gap-2 mb-3" method="get">', '<form id="report" class="d-flex gap-2 mb-3">')
+    for day in FAR_DAYS:
+        html = html.replace(f'value="{day}"', 'value=""')
+    html = re.sub(r'\s+action="/[^"]*"', "", html)
+    html = re.sub(r'href="(/[^"]*)"', change_link, html)
+    if 'id="login"' in html:
+        buttons = "".join(
+            f'\n      <button class="btn btn-outline-secondary" type="button" data-email="{email}">{role.title()}</button>'
+            for role, (email, page) in ACCOUNTS.items()
+        )
+        html = html.replace(
+            "</form>",
+            f'</form>\n    <p class="mt-3 mb-2">Or open the site with a sample account:</p>\n    <div class="d-flex gap-2">{buttons}\n    </div>',
+            1,
+        )
+    scripts = f'<script src="{up}data.js"></script>\n<script src="{up}site.js"></script>\n</body>'
+    html = html.replace("</head>", f'  <link rel="stylesheet" href="{up}phone.css">\n</head>')
+    return html.replace("</body>", scripts), links
+
+
+def save_pages(folder, first_urls):
+    client = app.test_client()
+    if folder:
+        client.post("/login", data={"email": ACCOUNTS[folder][0], "password": PASSWORD})
+    waiting, seen = deque(first_urls), set()
+    while waiting:
+        url = waiting.popleft()
+        name = file_name(url, folder)
+        if name in seen or (url == "/" and folder):
+            continue
+        seen.add(name)
+        response = client.get(ALL_ROOMS if url == "/search" else url)
+        if response.status_code != 200:
+            raise SystemExit(f"{folder} {url} returned {response.status_code}")
+        html, links = make_static(response.text, folder)
+        target = output / folder / name
+        target.parent.mkdir(exist_ok=True)
+        target.write_text(html, encoding="utf-8", newline="\n")
+        waiting.extend(links)
+    print(folder or "visitor", len(seen))
+
+
+with app.app_context():
+    booked = db.fetch_all(
+        """SELECT r.room_number, b.check_in_date, b.check_out_date
+           FROM bookings b
+           JOIN rooms r ON r.room_id = b.room_id
+           WHERE b.booking_status IN ('CONFIRMED', 'CHECKED_IN')
+           ORDER BY r.room_number, b.check_in_date"""
+    )
+    months = db.fetch_all("SELECT DISTINCT TO_CHAR(check_in_date, 'YYYY-MM') AS month FROM bookings ORDER BY month")
+
+report_months = [row["month"] for row in months]
+for folder in ACCOUNTS:
+    for old_page in (output / folder).glob("*.html"):
+        old_page.unlink()
+
+save_pages("", ["/"])
+save_pages("guest", ["/my-bookings"])
+save_pages("staff", ["/front-desk"])
+save_pages("admin", ["/admin/rooms"] + [f"/admin/reports?month={month}" for month in report_months])
+
+data = {
+    "samplePassword": PASSWORD,
+    "startPages": {email: f"{role}/{page}" for role, (email, page) in ACCOUNTS.items()},
+    "reportMonths": report_months,
+    "bookedDates": [[str(value) for value in row.values()] for row in booked],
+}
+(output / "data.js").write_text(
+    "".join(f"const {name} = {json.dumps(value)};\n" for name, value in data.items()), encoding="utf-8", newline="\n"
+)
+
+with app.test_request_context():
+    missing_page = app.test_client().get("/no-such-page").text
+html = make_static(missing_page, "")[0].replace("<head>", '<head>\n  <base href="/Hotel-Reservation/">', 1)
+(output / "404.html").write_text(html, encoding="utf-8", newline="\n")
