@@ -1,4 +1,4 @@
 const samplePassword = "Hotel2026!";
-const startPages = {"yasin.uzun@mail.example": "guest/my-bookings.html", "omer.karatas@hotel.example": "staff/front-desk.html", "selin.aksoy@hotel.example": "admin/rooms.html"};
+const startPages = {"yasin.uzun@mail.example": "guest/my-bookings.html", "omer.karatas@hotel.example": "staff/front-desk.html", "mehmet.kul@hotel.example": "admin/rooms.html"};
 const reportMonths = ["2026-09", "2026-10", "2026-11", "2026-12", "2027-01", "2027-02"];
 const bookedDates = [["101", "2026-12-25", "2026-12-28"], ["102", "2026-12-26", "2026-12-29"], ["104", "2026-12-24", "2026-12-28"], ["106", "2026-12-25", "2026-12-26"], ["201", "2026-12-21", "2026-12-27"], ["203", "2026-12-23", "2026-12-26"], ["203", "2026-12-26", "2026-12-27"], ["206", "2026-12-26", "2026-12-28"], ["301", "2026-12-22", "2026-12-29"], ["302", "2026-12-26", "2026-12-28"], ["304", "2026-12-24", "2026-12-29"], ["304", "2027-02-24", "2027-03-10"], ["305", "2026-12-27", "2026-12-31"], ["401", "2027-01-10", "2027-01-12"], ["402", "2027-01-02", "2027-01-05"], ["501", "2027-01-03", "2027-01-07"]];

@@ -19,6 +19,10 @@ ACCOUNTS = {
     "staff": ("omer.karatas@hotel.example", "front-desk.html"),
     "admin": ("selin.aksoy@hotel.example", "rooms.html"),
 }
+SITE_NAMES = {
+    "Selin Aksoy": "Mehmet Kul",
+    "selin.aksoy@hotel.example": "mehmet.kul@hotel.example",
+}
 FAR_DAYS = [str(date.today() + timedelta(days=days)) for days in (700, 701)]
 ALL_ROOMS = f"/search?check_in={FAR_DAYS[0]}&check_out={FAR_DAYS[1]}&people=1"
 
@@ -46,6 +50,8 @@ def make_static(html, folder):
         links.append(url)
         return f'href="{file_name(url, folder)}"'
 
+    for name, site_name in SITE_NAMES.items():
+        html = html.replace(name, site_name)
     html = html.replace('"/static/', f'"{up}static/')
     html = html.replace('method="post" action="/logout"', f'action="{up}index.html"')
     html = html.replace('method="post" action="/login"', 'id="login" method="post"')
@@ -58,7 +64,7 @@ def make_static(html, folder):
     html = re.sub(r'href="(/[^"]*)"', change_link, html)
     if 'id="login"' in html:
         buttons = "".join(
-            f'\n      <button class="btn btn-outline-secondary" type="button" data-email="{email}">{role.title()}</button>'
+            f'\n      <button class="btn btn-outline-secondary" type="button" data-email="{SITE_NAMES.get(email, email)}">{role.title()}</button>'
             for role, (email, page) in ACCOUNTS.items()
         )
         html = html.replace(
@@ -115,7 +121,7 @@ save_pages("admin", ["/admin/rooms"] + [f"/admin/reports?month={month}" for mont
 
 data = {
     "samplePassword": PASSWORD,
-    "startPages": {email: f"{role}/{page}" for role, (email, page) in ACCOUNTS.items()},
+    "startPages": {SITE_NAMES.get(email, email): f"{role}/{page}" for role, (email, page) in ACCOUNTS.items()},
     "reportMonths": report_months,
     "bookedDates": [[str(value) for value in row.values()] for row in booked],
 }
