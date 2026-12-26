@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<h1 class="h3">Reports</h1>
+<form class="d-flex gap-2 mb-3" method="get">
+  <input class="form-control w-auto" name="month" type="month" value="{{ month }}" aria-label="Month">
+  <button class="btn btn-dark">Show</button>
+</form>
+<h2 class="h5">Bookings by room type, {{ month }}</h2>
+<table class="table table-striped bg-white">
+  <thead><tr><th>Type</th><th>Bookings</th><th>Nights</th><th>Room revenue</th></tr></thead>
+  <tbody>
+  {% for row in room_types %}
+  <tr><td>{{ row.type_name }}</td><td>{{ row.bookings }}</td><td>{{ row.nights }}</td><td>{{ row.revenue }}</td></tr>
+  {% else %}
+  <tr><td colspan="4">No bookings in this month.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<h2 class="h5">Most used extra services, all months</h2>
+<table class="table table-striped bg-white">
+  <thead><tr><th>Service</th><th>Quantity</th><th>Revenue</th></tr></thead>
+  <tbody>
+  {% for row in services %}
+  <tr><td>{{ row.service_name }}</td><td>{{ row.quantity }}</td><td>{{ row.revenue }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

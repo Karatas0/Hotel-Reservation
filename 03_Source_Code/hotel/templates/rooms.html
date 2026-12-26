@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Rooms{% endblock %}
+{% block content %}
+<h1 class="h3">Manage Rooms</h1>
+<form class="card card-body mb-4" method="post"
+      action="{{ url_for('admin.update_room', room_id=edit.room_id) if edit else url_for('admin.add_room') }}">
+  <div class="row g-3">
+    <div class="col-md-3">
+      <label class="form-label" for="room_number">Room number</label>
+      <input class="form-control" id="room_number" name="room_number" type="text" value="{{ edit.room_number }}" required>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label" for="floor">Floor</label>
+      <input class="form-control" id="floor" name="floor" type="number" value="{{ edit.floor }}" required>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label" for="room_type_id">Type</label>
+      <select class="form-select" id="room_type_id" name="room_type_id">
+        {% for type in types %}
+        <option value="{{ type.room_type_id }}" {{ 'selected' if edit.room_type_id == type.room_type_id }}>{{ type.type_name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label" for="status">Status</label>
+      <select class="form-select" id="status" name="status">
+        {% for status in ['AVAILABLE', 'OCCUPIED', 'CLEANING', 'MAINTENANCE'] %}
+        <option {{ 'selected' if edit.status == status }}>{{ status }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+  <div class="mt-3">
+    <button class="btn btn-dark">{{ 'Save changes' if edit else 'Add room' }}</button>
+  </div>
+</form>
+<table class="table table-striped align-middle bg-white">
+  <thead><tr><th>Room</th><th>Floor</th><th>Type</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for row in rows %}
+  <tr>
+    <td>{{ row.room_number }}</td>
+    <td>{{ row.floor }}</td>
+    <td>{{ row.type_name }}</td>
+    <td>{{ row.status }}</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')" action="{{ url_for('admin.delete_room', room_id=row.room_id) }}">
+        <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('admin.rooms', edit=row.room_id) }}">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
