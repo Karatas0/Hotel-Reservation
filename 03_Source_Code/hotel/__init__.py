@@ -3,7 +3,7 @@ import os
 import psycopg2
 from flask import Flask, render_template
 
-from . import admin, auth, db, staff
+from . import admin, auth, db, guest, staff
 
 
 def create_app():
@@ -15,6 +15,7 @@ def create_app():
     app.register_blueprint(auth.bp)
     app.register_blueprint(admin.bp)
     app.register_blueprint(staff.bp)
+    app.register_blueprint(guest.bp)
 
     @app.errorhandler(403)
     @app.errorhandler(404)

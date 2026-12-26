@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<h1 class="h3">My Profile</h1>
+<form class="card card-body" method="post" action="{{ url_for('guest.update_profile') }}">
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label" for="full_name">Full name</label>
+      <input class="form-control" id="full_name" name="full_name" type="text" value="{{ g.user.full_name }}" required>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="email">Email</label>
+      <input class="form-control" id="email" name="email" type="email" value="{{ g.user.email }}" required>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="phone">Phone</label>
+      <input class="form-control" id="phone" name="phone" type="text" value="{{ g.user.phone or '' }}">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="password">New password (empty = keep the old one)</label>
+      <input class="form-control" id="password" name="password" type="password">
+    </div>
+  </div>
+  <div class="mt-3"><button class="btn btn-dark">Save changes</button></div>
+</form>
+{% endblock %}
