@@ -4,13 +4,13 @@ Hotel booking system. Term project for Database Systems and Applications.
 
 Team: Mehmet Yasin UZUN, Ömer Osman KARATAŞ
 
-![ERD](docs/week1/01_ERD_Diagram.png)
+![Home page](docs/home.png)
 
-## Week 1: design
+PostgreSQL 16, Python (Flask), Bootstrap 5. How to run it: [03_Source_Code/README.md](03_Source_Code/README.md)
 
-| File | What is in it |
-|------|---------------|
-| `docs/week1/01_ERD_Diagram.pdf` | Tables and relations |
-| `docs/week1/02_Data_Dictionary_and_3NF.pdf` | Every column, 3NF check, screens and tables |
-| `01_schema_updated.sql` | Creates the tables in PostgreSQL 16 |
-| `docs/week1/04_Wireframes_and_JAD_Log.pdf` | Screens and review log |
+| Folder or file | What is in it |
+|----------------|---------------|
+| `01_schema_updated.sql` | Tables, with the corrections after Week 1 |
+| `02_seed.sql` | Sample data |
+| `03_Source_Code/` | The website |
+| `docs/week1/` | ERD, data dictionary, wireframes |
