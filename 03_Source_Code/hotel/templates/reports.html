@@ -17,12 +17,21 @@
   {% endfor %}
   </tbody>
 </table>
-<h2 class="h5">Most used extra services, all months</h2>
+<h2 class="h5">Payments by month</h2>
 <table class="table table-striped bg-white">
-  <thead><tr><th>Service</th><th>Quantity</th><th>Revenue</th></tr></thead>
+  <thead><tr><th>Month</th><th>Payments</th><th>Revenue</th><th>Running total</th></tr></thead>
+  <tbody>
+  {% for row in months %}
+  <tr><td>{{ row.month }}</td><td>{{ row.payments }}</td><td>{{ row.revenue }}</td><td>{{ row.running_total }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<h2 class="h5">Most used extra services</h2>
+<table class="table table-striped bg-white">
+  <thead><tr><th>Place</th><th>Service</th><th>Quantity</th><th>Revenue</th></tr></thead>
   <tbody>
   {% for row in services %}
-  <tr><td>{{ row.service_name }}</td><td>{{ row.quantity }}</td><td>{{ row.revenue }}</td></tr>
+  <tr><td>{{ row.place }}</td><td>{{ row.service_name }}</td><td>{{ row.quantity }}</td><td>{{ row.revenue }}</td></tr>
   {% endfor %}
   </tbody>
 </table>

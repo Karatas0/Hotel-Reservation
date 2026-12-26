@@ -47,6 +47,8 @@ def execute(sql, params, message):
         flash("This record is used by other records, so it cannot be deleted.", "danger")
     except errors.CheckViolation:
         flash("One of the values is not allowed, for example a negative price.", "danger")
+    except errors.RaiseException as error:
+        flash(error.diag.message_primary, "danger")
     except errors.NotNullViolation:
         flash("Please fill in all required fields.", "danger")
     except psycopg2.DataError:

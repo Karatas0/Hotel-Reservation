@@ -3,6 +3,13 @@
 {% block content %}
 <h1 class="h3">Booking {{ booking.booking_id }} / Room {{ booking.room_number }} / {{ booking.full_name }}</h1>
 <p>{{ booking.type_name }}, {{ booking.check_in_date }} to {{ booking.check_out_date }}, {{ booking.booking_status }}</p>
+{% if booking.preferences %}
+<p>Preferences:
+  {% if booking.preferences.floor %}{{ booking.preferences.floor }} floor.{% endif %}
+  {% if booking.preferences.pet %}Has a pet.{% endif %}
+  {% if booking.preferences.arrival %}Arrives at {{ booking.preferences.arrival.time }}.{% endif %}
+</p>
+{% endif %}
 {% if g.user.role == 'STAFF' and booking.booking_status == 'CONFIRMED' and booking.check_in_date <= today %}
 <form class="mb-3" method="post" action="{{ url_for('booking.check_in', booking_id=booking.booking_id) }}">
   <button class="btn btn-dark">Check-in</button>
@@ -56,9 +63,9 @@
 <h2 class="h5">Invoice</h2>
 <table class="table bg-white">
   <tr><td>Room</td><td>{{ booking.total_room_price }}</td></tr>
-  <tr><td>Extra services</td><td>{{ total - booking.total_room_price }}</td></tr>
-  <tr><th>Total</th><th>{{ total }}</th></tr>
-  <tr><td>Status</td><td>{% if payment %}PAID ({{ payment.payment_method }}){% else %}NOT PAID{% endif %}</td></tr>
+  <tr><td>Extra services</td><td>{{ invoice.service_total }}</td></tr>
+  <tr><th>Total</th><th>{{ invoice.total }}</th></tr>
+  <tr><td>Status</td><td>{% if invoice.payment_method %}PAID ({{ invoice.payment_method }}){% else %}NOT PAID{% endif %}</td></tr>
 </table>
 {% if g.user.role == 'STAFF' and booking.booking_status == 'CHECKED_IN' %}
 <form class="d-flex gap-2" method="post" action="{{ url_for('booking.check_out', booking_id=booking.booking_id) }}">
@@ -68,5 +75,16 @@
   </select>
   <button class="btn btn-dark">Pay and check-out</button>
 </form>
+{% endif %}
+{% if history and g.user.role != 'GUEST' %}
+<h2 class="h5 mt-4">Status history</h2>
+<table class="table bg-white">
+  <thead><tr><th>Time</th><th>Old status</th><th>New status</th></tr></thead>
+  <tbody>
+  {% for row in history %}
+  <tr><td>{{ row.changed_at.strftime('%Y-%m-%d %H:%M') }}</td><td>{{ row.old_status or '-' }}</td><td>{{ row.new_status }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
 {% endif %}
 {% endblock %}

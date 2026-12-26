@@ -10,18 +10,19 @@
 </div>
 <h2 class="h5">Arrivals and departures</h2>
 <table class="table table-striped align-middle bg-white">
-  <thead><tr><th>Guest</th><th>Room</th><th>Type</th><th>Total</th><th></th></tr></thead>
+  <thead><tr><th>Guest</th><th>Room</th><th>Type</th><th>Arrival time</th><th>Total</th><th></th></tr></thead>
   <tbody>
   {% for row in rows %}
   <tr>
     <td>{{ row.full_name }}</td>
     <td>{{ row.room_number }}</td>
-    <td>{{ 'Arrival' if row.booking_status == 'CONFIRMED' else 'Departure' }}</td>
+    <td>{{ row.type }}</td>
+    <td>{{ row.arrival_time or '-' }}</td>
     <td>{{ row.total }}</td>
     <td>
       <form method="post" action="{{ url_for('booking.check_in', booking_id=row.booking_id) }}">
         <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('staff.booking_detail', booking_id=row.booking_id) }}">Open</a>
-        {% if row.booking_status == 'CONFIRMED' %}<button class="btn btn-sm btn-dark">Check-in</button>{% endif %}
+        {% if row.type == 'Arrival' %}<button class="btn btn-sm btn-dark">Check-in</button>{% endif %}
       </form>
     </td>
   </tr>

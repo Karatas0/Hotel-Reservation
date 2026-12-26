@@ -31,6 +31,25 @@
     {% endfor %}
   </select>
   {% endif %}
+  {% if g.user %}
+  <div class="row g-3 mb-3">
+    <div class="col-md-3">
+      <label class="form-label" for="floor">Floor</label>
+      <select class="form-select" id="floor" name="floor">
+        <option value="">No preference</option>
+        <option value="high">High</option>
+        <option value="low">Low</option>
+      </select>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label" for="arrival_time">Arrival time</label>
+      <input class="form-control" id="arrival_time" name="arrival_time" type="time">
+    </div>
+    <div class="col-md-3 d-flex align-items-end">
+      <label><input type="checkbox" name="pet" value="yes"> I have a pet</label>
+    </div>
+  </div>
+  {% endif %}
   <table class="table table-striped align-middle bg-white">
     <thead><tr><th>Room</th><th>Type</th><th>Capacity</th><th>Price / night</th><th>Total ({{ nights }} nights)</th><th></th></tr></thead>
     <tbody>

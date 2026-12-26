@@ -1,6 +1,7 @@
 from datetime import date
 
 from flask import Blueprint, abort, flash, g, redirect, render_template, request, session, url_for
+from psycopg2.extras import Json
 
 from . import db
 from .auth import field, role_required
@@ -13,6 +14,17 @@ def dates_are_valid(check_in, check_out):
         return True
     flash("Check-in cannot be in the past and check-out must be after check-in.", "danger")
     return False
+
+
+def read_preferences():
+    preferences = {}
+    if request.form.get("floor") in ("high", "low"):
+        preferences["floor"] = request.form["floor"]
+    if request.form.get("pet"):
+        preferences["pet"] = True
+    if request.form.get("arrival_time"):
+        preferences["arrival"] = {"time": request.form["arrival_time"][:5]}
+    return preferences
 
 
 @bp.route("/search")
@@ -93,10 +105,13 @@ def book():
             return redirect(url_for("booking.search"))
 
         cursor.execute(
-            """INSERT INTO bookings (guest_id, room_id, check_in_date, check_out_date, total_room_price)
-               VALUES (%s, %s, %s, %s, %s)
+            """INSERT INTO bookings (guest_id, room_id, check_in_date, check_out_date, total_room_price, preferences)
+               VALUES (%s, %s, %s, %s, %s, %s)
                RETURNING booking_id""",
-            (guest_id, room_id, check_in, check_out, room["base_price"] * (check_out - check_in).days),
+            (
+                guest_id, room_id, check_in, check_out,
+                room["base_price"] * (check_out - check_in).days, Json(read_preferences()),
+            ),
         )
         booking_id = cursor.fetchone()["booking_id"]
 
@@ -147,27 +162,9 @@ def check_in(booking_id):
 @bp.route("/bookings/<int:booking_id>/check-out", methods=["POST"])
 @role_required("STAFF")
 def check_out(booking_id):
-    with db.get_db() as connection, connection.cursor() as cursor:
-        cursor.execute(
-            """SELECT room_id, total_room_price FROM bookings
-               WHERE booking_id = %s AND booking_status = 'CHECKED_IN'
-               FOR UPDATE""",
-            (booking_id,),
-        )
-        booking = cursor.fetchone()
-        if booking is None:
-            abort(404)
-        cursor.execute(
-            """SELECT COALESCE(SUM(quantity * unit_price_at_booking), 0) AS total
-               FROM booking_services WHERE booking_id = %s""",
-            (booking_id,),
-        )
-        services = cursor.fetchone()
-        cursor.execute(
-            "INSERT INTO payments (booking_id, processed_by, amount, payment_method) VALUES (%s, %s, %s, %s)",
-            (booking_id, g.user["user_id"], booking["total_room_price"] + services["total"], field("payment_method")),
-        )
-        cursor.execute("UPDATE bookings SET booking_status = 'CHECKED_OUT' WHERE booking_id = %s", (booking_id,))
-        cursor.execute("UPDATE rooms SET status = 'CLEANING' WHERE room_id = %s", (booking["room_id"],))
-    flash("The payment is saved and the guest is checked out.", "success")
+    db.execute(
+        "CALL check_out_booking(%s, %s, %s)",
+        (booking_id, g.user["user_id"], field("payment_method")),
+        "The payment is saved and the guest is checked out.",
+    )
     return redirect(url_for("staff.booking_detail", booking_id=booking_id))

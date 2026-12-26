@@ -1,7 +1,8 @@
 import secrets
 from datetime import date
 
-from flask import Blueprint, abort, g, redirect, render_template, url_for
+from flask import Blueprint, abort, g, redirect, render_template, request, url_for
+from psycopg2.extras import Json
 from werkzeug.security import generate_password_hash
 
 from . import db
@@ -21,18 +22,7 @@ def front_desk():
     )
     available = db.fetch_one("SELECT COUNT(*) FROM rooms WHERE status = 'AVAILABLE'")
     cleaning = db.fetch_one("SELECT COUNT(*) FROM rooms WHERE status = 'CLEANING'")
-    rows = db.fetch_all(
-        """SELECT b.booking_id, b.booking_status, u.full_name, r.room_number,
-                  b.total_room_price + COALESCE(SUM(bs.quantity * bs.unit_price_at_booking), 0) AS total
-           FROM bookings b
-           JOIN users u ON u.user_id = b.guest_id
-           JOIN rooms r ON r.room_id = b.room_id
-           LEFT JOIN booking_services bs ON bs.booking_id = b.booking_id
-           WHERE (b.booking_status = 'CONFIRMED' AND b.check_in_date = CURRENT_DATE)
-              OR (b.booking_status = 'CHECKED_IN' AND b.check_out_date = CURRENT_DATE)
-           GROUP BY b.booking_id, u.full_name, r.room_number
-           ORDER BY b.booking_status DESC, r.room_number"""
-    )
+    rows = db.fetch_all("SELECT * FROM front_desk_today ORDER BY type, room_number")
     return render_template(
         "front_desk.html",
         arrivals=arrivals["count"],
@@ -46,13 +36,16 @@ def front_desk():
 @bp.route("/bookings")
 @role_required("STAFF", "ADMIN")
 def bookings():
+    wanted = {"pet": True} if request.args.get("pet") else {}
     rows = db.fetch_all(
         """SELECT b.*, u.full_name, r.room_number, rt.type_name
            FROM bookings b
            JOIN users u ON u.user_id = b.guest_id
            JOIN rooms r ON r.room_id = b.room_id
            JOIN room_types rt ON rt.room_type_id = r.room_type_id
-           ORDER BY b.check_in_date DESC"""
+           WHERE b.preferences @> %s
+           ORDER BY b.check_in_date DESC""",
+        (Json(wanted),),
     )
     return render_template("bookings.html", rows=rows, title="Bookings")
 
@@ -82,18 +75,15 @@ def booking_detail(booking_id):
            ORDER BY bs.booking_service_id""",
         (booking_id,),
     )
-    payment = db.fetch_one("SELECT * FROM payments WHERE booking_id = %s", (booking_id,))
+    invoice = db.fetch_one("SELECT * FROM booking_invoices WHERE booking_id = %s", (booking_id,))
+    history = db.fetch_all("SELECT * FROM booking_history WHERE booking_id = %s ORDER BY history_id", (booking_id,))
     services = db.fetch_all("SELECT * FROM services WHERE is_active ORDER BY service_name")
-
-    total = booking["total_room_price"]
-    for item in items:
-        total = total + item["total"]
 
     can_edit = g.user["role"] == "STAFF" and booking["booking_status"] in ("CONFIRMED", "CHECKED_IN")
     return render_template(
         "booking_detail.html",
-        booking=booking, items=items, payment=payment, services=services, total=total, can_edit=can_edit,
-        today=date.today(),
+        booking=booking, items=items, invoice=invoice, history=history, services=services,
+        can_edit=can_edit, today=date.today(),
     )
 
 
@@ -172,7 +162,7 @@ def update_room_status(room_id):
 @bp.route("/guests")
 @role_required("STAFF")
 def guests():
-    rows = db.fetch_all("SELECT full_name, email, phone FROM users WHERE role = 'GUEST' ORDER BY full_name")
+    rows = db.fetch_all("SELECT * FROM guest_last_booking ORDER BY full_name")
     return render_template("guests.html", rows=rows)
 
 
