@@ -11,6 +11,7 @@ PostgreSQL 16, Python (Flask), Bootstrap 5. How to run it: [03_Source_Code/READM
 | Folder or file | What is in it |
 |----------------|---------------|
 | `01_Database_Scripts/` | Tables, sample data, views, procedure, trigger, indexes, roles, tests |
+| `02_Analytics_DuckDB/` | The same two queries in PostgreSQL and DuckDB |
 | `03_Source_Code/` | The website |
 | `docs/week2/` | Screenshots, database outputs and corrections |
 | `docs/week1/` | ERD, data dictionary, wireframes |
