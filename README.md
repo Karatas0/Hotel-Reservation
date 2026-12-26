@@ -14,4 +14,9 @@ PostgreSQL 16, Python (Flask), Bootstrap 5. How to run it: [03_Source_Code/READM
 | `02_Analytics_DuckDB/` | The same two queries in PostgreSQL and DuckDB |
 | `03_Source_Code/` | The website |
 | `docs/week2/` | Screenshots, database outputs and corrections |
+| `04_Final_Technical_Report.pdf` | ERD, query plans, transaction and role tests, ADR |
 | `docs/week1/` | ERD, data dictionary, wireframes |
+
+## Tables
+
+![ERD](docs/erd.png)
