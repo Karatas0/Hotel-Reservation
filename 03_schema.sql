@@ -1,0 +1,88 @@
+-- Hotel Booking System, Week 1 schema (PostgreSQL 16)
+-- Team: Mehmet Yasin UZUN, Omer Osman Karatas
+
+DROP TABLE IF EXISTS payments CASCADE;
+DROP TABLE IF EXISTS booking_services CASCADE;
+DROP TABLE IF EXISTS bookings CASCADE;
+DROP TABLE IF EXISTS services CASCADE;
+DROP TABLE IF EXISTS rooms CASCADE;
+DROP TABLE IF EXISTS room_types CASCADE;
+DROP TABLE IF EXISTS users CASCADE;
+
+CREATE EXTENSION IF NOT EXISTS btree_gist;
+
+CREATE TABLE users (
+    user_id        INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    full_name      VARCHAR(100) NOT NULL,
+    email          VARCHAR(120) NOT NULL UNIQUE,
+    password_hash  VARCHAR(255) NOT NULL,
+    phone          VARCHAR(20),
+    role           VARCHAR(10)  NOT NULL DEFAULT 'GUEST' CHECK (role IN ('ADMIN', 'STAFF', 'GUEST')),
+    created_at     TIMESTAMPTZ  NOT NULL DEFAULT now()
+);
+
+CREATE TABLE room_types (
+    room_type_id   INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    type_name      VARCHAR(50)   NOT NULL UNIQUE,
+    base_price     DECIMAL(10,2) NOT NULL CHECK (base_price > 0),
+    capacity       SMALLINT      NOT NULL CHECK (capacity > 0),
+    description    TEXT
+);
+
+CREATE TABLE rooms (
+    room_id        INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    room_type_id   INTEGER     NOT NULL REFERENCES room_types ON DELETE RESTRICT ON UPDATE CASCADE,
+    room_number    VARCHAR(10) NOT NULL UNIQUE,
+    floor          SMALLINT    NOT NULL,
+    status         VARCHAR(12) NOT NULL DEFAULT 'AVAILABLE'
+                   CHECK (status IN ('AVAILABLE', 'OCCUPIED', 'CLEANING', 'MAINTENANCE'))
+);
+
+CREATE TABLE bookings (
+    booking_id        INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    guest_id          INTEGER       NOT NULL REFERENCES users ON DELETE RESTRICT ON UPDATE CASCADE,
+    room_id           INTEGER       NOT NULL REFERENCES rooms ON DELETE RESTRICT ON UPDATE CASCADE,
+    check_in_date     DATE          NOT NULL,
+    check_out_date    DATE          NOT NULL,
+    total_room_price  DECIMAL(10,2) NOT NULL CHECK (total_room_price >= 0),
+    booking_status    VARCHAR(12)   NOT NULL DEFAULT 'CONFIRMED'
+                      CHECK (booking_status IN ('CONFIRMED', 'CHECKED_IN', 'CHECKED_OUT', 'CANCELLED')),
+    created_at        TIMESTAMPTZ   NOT NULL DEFAULT now(),
+    CHECK (check_out_date > check_in_date),
+    CONSTRAINT no_double_booking EXCLUDE USING gist (
+        room_id WITH =,
+        daterange(check_in_date, check_out_date) WITH &&
+    ) WHERE (booking_status IN ('CONFIRMED', 'CHECKED_IN'))
+);
+
+CREATE TABLE services (
+    service_id     INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    service_name   VARCHAR(60)   NOT NULL UNIQUE,
+    unit_price     DECIMAL(10,2) NOT NULL CHECK (unit_price >= 0),
+    is_active      BOOLEAN       NOT NULL DEFAULT TRUE
+);
+
+CREATE TABLE booking_services (
+    booking_service_id     INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    booking_id             INTEGER       NOT NULL REFERENCES bookings ON DELETE CASCADE ON UPDATE CASCADE,
+    service_id             INTEGER       NOT NULL REFERENCES services ON DELETE RESTRICT ON UPDATE CASCADE,
+    quantity               SMALLINT      NOT NULL DEFAULT 1 CHECK (quantity > 0),
+    unit_price_at_booking  DECIMAL(10,2) NOT NULL CHECK (unit_price_at_booking >= 0),
+    added_at               TIMESTAMPTZ   NOT NULL DEFAULT now()
+);
+
+CREATE TABLE payments (
+    payment_id      INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    booking_id      INTEGER       NOT NULL UNIQUE REFERENCES bookings ON DELETE RESTRICT ON UPDATE CASCADE,
+    processed_by    INTEGER       REFERENCES users ON DELETE SET NULL ON UPDATE CASCADE,
+    amount          DECIMAL(10,2) NOT NULL CHECK (amount > 0),
+    payment_method  VARCHAR(10)   NOT NULL CHECK (payment_method IN ('CASH', 'CARD')),
+    payment_date    TIMESTAMPTZ   NOT NULL DEFAULT now()
+);
+
+CREATE INDEX ON rooms (room_type_id);
+CREATE INDEX ON bookings (guest_id);
+CREATE INDEX ON bookings (room_id);
+CREATE INDEX ON booking_services (booking_id);
+CREATE INDEX ON booking_services (service_id);
+CREATE INDEX ON payments (processed_by);
