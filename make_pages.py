@@ -2,7 +2,7 @@ import json
 import re
 import sys
 from collections import deque
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -14,6 +14,7 @@ sys.path.insert(0, str(source))
 from hotel import create_app, db
 
 PASSWORD = "Hotel2026!"
+VERSION = datetime.now().strftime("%Y%m%d%H%M")
 ACCOUNTS = {
     "guest": ("yasin.uzun@mail.example", "my-bookings.html"),
     "staff": ("omer.karatas@hotel.example", "front-desk.html"),
@@ -72,7 +73,7 @@ def make_static(html, folder):
             f'</form>\n    <p class="mt-3 mb-2">Or open the site with a sample account:</p>\n    <div class="d-flex gap-2">{buttons}\n    </div>',
             1,
         )
-    scripts = f'<script src="{up}data.js"></script>\n<script src="{up}site.js"></script>\n</body>'
+    scripts = f'<script src="{up}data.js?v={VERSION}"></script>\n<script src="{up}site.js?v={VERSION}"></script>\n</body>'
     html = html.replace("</head>", f'  <link rel="stylesheet" href="{up}phone.css">\n</head>')
     return html.replace("</body>", scripts), links
 
