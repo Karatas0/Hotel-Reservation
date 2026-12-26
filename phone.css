@@ -1,0 +1,4 @@
+@media (max-width: 767px) {
+  main { overflow-x: auto; }
+  main .col-3 { width: 50%; margin-bottom: 1rem; }
+}
