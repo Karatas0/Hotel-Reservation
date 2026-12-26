@@ -13,5 +13,5 @@ PostgreSQL 16, Python (Flask), Bootstrap 5. How to run it: [03_Source_Code/READM
 | `01_schema_updated.sql` | Tables, with the corrections after Week 1 |
 | `02_seed.sql` | Sample data |
 | `03_Source_Code/` | The website |
-| `04_Sprint1_Demo_Log.pdf` | Screenshots, database outputs and corrections |
+| `docs/week2/` | Screenshots, database outputs and corrections |
 | `docs/week1/` | ERD, data dictionary, wireframes |
