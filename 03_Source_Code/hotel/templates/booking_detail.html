@@ -10,7 +10,7 @@
   {% if booking.preferences.arrival %}Arrives at {{ booking.preferences.arrival.time }}.{% endif %}
 </p>
 {% endif %}
-{% if g.user.role == 'STAFF' and booking.booking_status == 'CONFIRMED' and booking.check_in_date <= today %}
+{% if g.user.role == 'STAFF' and booking.booking_status == 'CONFIRMED' and booking.check_in_date <= today < booking.check_out_date %}
 <form class="mb-3" method="post" action="{{ url_for('booking.check_in', booking_id=booking.booking_id) }}">
   <button class="btn btn-dark">Check-in</button>
 </form>
