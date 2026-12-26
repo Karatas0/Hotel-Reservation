@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} | SBTÜ Otel</title>
+  <link rel="icon" href="{{ url_for('static', filename='logo.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="site-header">
+  <div class="container d-flex flex-wrap align-items-center py-2">
+    <a class="brand me-4" href="{{ url_for('auth.index') }}"><img src="{{ url_for('static', filename='logo.svg') }}" alt="">SBTÜ Otel</a>
+    <nav class="nav me-auto">
+      {% if g.user and g.user.role == 'ADMIN' %}
+      <a class="nav-link" href="{{ url_for('admin.room_types') }}">Room Types</a>
+      <a class="nav-link" href="{{ url_for('admin.rooms') }}">Rooms</a>
+      <a class="nav-link" href="{{ url_for('admin.services') }}">Services</a>
+      <a class="nav-link" href="{{ url_for('admin.staff_accounts') }}">Staff</a>
+      <a class="nav-link" href="{{ url_for('staff.bookings') }}">Bookings</a>
+      <a class="nav-link" href="{{ url_for('admin.reports') }}">Reports</a>
+      {% elif g.user and g.user.role == 'STAFF' %}
+      <a class="nav-link" href="{{ url_for('staff.front_desk') }}">Front Desk</a>
+      <a class="nav-link" href="{{ url_for('booking.search') }}">New Booking</a>
+      <a class="nav-link" href="{{ url_for('staff.bookings') }}">Bookings</a>
+      <a class="nav-link" href="{{ url_for('staff.rooms') }}">Rooms</a>
+      <a class="nav-link" href="{{ url_for('staff.guests') }}">Guests</a>
+      {% elif g.user %}
+      <a class="nav-link" href="{{ url_for('booking.search') }}">Search Rooms</a>
+      <a class="nav-link" href="{{ url_for('guest.my_bookings') }}">My Bookings</a>
+      <a class="nav-link" href="{{ url_for('guest.profile') }}">Profile</a>
+      {% else %}
+      <a class="nav-link" href="{{ url_for('booking.search') }}">Search Rooms</a>
+      <a class="nav-link" href="{{ url_for('auth.login') }}">Login / Register</a>
+      {% endif %}
+    </nav>
+    {% if g.user %}
+    <form class="d-flex align-items-center gap-3" method="post" action="{{ url_for('auth.logout') }}">
+      <span>{{ g.user.full_name }} ({{ g.user.role | lower }})</span>
+      <button class="btn btn-sm btn-outline-secondary">Logout</button>
+    </form>
+    {% endif %}
+  </div>
+</header>
+{% block hero %}{% endblock %}
+<main class="container py-4">
+  {% for category, message in get_flashed_messages(with_categories=true) %}
+  <div class="alert alert-{{ category }}">{{ message }}</div>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="site-footer mt-4 py-3">
+  <div class="container">SBTÜ Otel is a term project by Mehmet Yasin UZUN and Ömer Osman KARATAŞ, Computer Engineering. It is not a real hotel.</div>
+</footer>
+</body>
+</html>

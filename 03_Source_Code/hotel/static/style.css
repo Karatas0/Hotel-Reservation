@@ -1,0 +1,51 @@
+body {
+  font-family: "Gill Sans", "Gill Sans Nova", Candara, Calibri, sans-serif;
+  font-size: 1.06rem;
+  color: #1f2d33;
+  background: #f4f6f5;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+h1, h2 { color: #143c4a; }
+
+a { color: #176a75; }
+
+.btn-dark {
+  --bs-btn-bg: #143c4a;
+  --bs-btn-border-color: #143c4a;
+  --bs-btn-hover-bg: #1c7c86;
+  --bs-btn-hover-border-color: #1c7c86;
+  --bs-btn-active-bg: #12343f;
+}
+
+.btn, .card, .form-control, .form-select, .alert { border-radius: 3px; }
+
+.site-header { background: #fff; border-bottom: 3px solid #1c7c86; }
+
+.brand { color: #143c4a; font-size: 1.45rem; font-weight: 600; text-decoration: none; }
+
+.brand img { width: 42px; height: 42px; margin-right: .4rem; }
+
+.site-header .nav-link { color: #1f2d33; padding: .4rem .7rem; }
+
+.site-header .nav-link:hover { color: #a65433; }
+
+.table > thead th { color: #143c4a; border-bottom: 2px solid #1c7c86; }
+
+.table { --bs-table-striped-bg: #f4f6f5; }
+
+.hero { background: #143c4a url("tiles.svg") right center / auto 100% no-repeat; }
+
+.hero-text { background: #143c4a; color: #fff; padding: 3.5rem 3rem 3.5rem 0; max-width: 40rem; }
+
+.hero h1 { color: #fff; font-size: 2.9rem; line-height: 1.1; }
+
+.table .price { color: #a65433; font-size: 1.25rem; font-weight: 600; white-space: nowrap; }
+
+.site-footer { border-top: 1px solid #cfd8d6; color: #55666c; font-size: .95rem; }
+
+@media (max-width: 991px) {
+  .hero { background-image: none; }
+  .hero-text { padding: 2rem 0; }
+  .hero h1 { font-size: 2.2rem; }
+}

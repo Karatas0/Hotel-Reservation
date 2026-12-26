@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Welcome{% endblock %}
+{% block hero %}
+<section class="hero">
+  <div class="container">
+    <div class="hero-text">
+      <h1>A quiet room in the middle of Sivas</h1>
+      <p class="mb-4">Choose your dates and see which rooms are free. You only need an account when you book.</p>
+      <form class="row g-2 align-items-end" action="{{ url_for('booking.search') }}">
+        <div class="col-sm-4">
+          <label class="form-label" for="check_in">Check-in</label>
+          <input class="form-control" id="check_in" name="check_in" type="date" value="{{ today }}" required>
+        </div>
+        <div class="col-sm-4">
+          <label class="form-label" for="check_out">Check-out</label>
+          <input class="form-control" id="check_out" name="check_out" type="date" value="{{ tomorrow }}" required>
+        </div>
+        <div class="col-sm-2">
+          <label class="form-label" for="people">Guests</label>
+          <input class="form-control" id="people" name="people" type="number" min="1" value="2" required>
+        </div>
+        <div class="col-sm-2"><button class="btn btn-light w-100">Search</button></div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block content %}
+<div class="row g-4 py-3">
+  <div class="col-lg-8">
+    <h2 class="h3">Free tonight</h2>
+    <table class="table align-middle bg-white">
+      <thead><tr><th>Room</th><th>Guests</th><th>Free</th><th class="text-end">One night</th></tr></thead>
+      <tbody>
+      {% for row in room_types %}
+      <tr>
+        <td><strong>{{ row.type_name }}</strong><br>{{ row.description or '' }}</td>
+        <td>{{ row.capacity }}</td>
+        <td>{{ row.free_rooms }}</td>
+        <td class="price text-end">{{ '{:,.0f}'.format(row.base_price) }} TL</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4">All rooms are taken tonight. Please try other dates.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="col-lg-4">
+    <h2 class="h3">About the hotel</h2>
+    <p>SBTÜ Otel has single rooms for a short work trip, family rooms and a few suites on the top floors. The front desk helps you with check-in, extra services and your invoice.</p>
+    <p>You pay once, at the front desk, when you leave. You can pay by cash or card.</p>
+    <h2 class="h3 mt-4">Extra services</h2>
+    <table class="table bg-white">
+      {% for row in services %}
+      <tr><td>{{ row.service_name }}</td><td class="text-end">{% if row.unit_price %}{{ '{:,.0f}'.format(row.unit_price) }} TL{% else %}Free{% endif %}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+{% endblock %}
