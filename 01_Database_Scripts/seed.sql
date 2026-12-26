@@ -1,9 +1,9 @@
--- Hotel Booking System, Week 2 sample data. Run after 01_schema_updated.sql.
+-- Hotel Booking System, sample data. Run after schema.sql.
 -- Team: Mehmet Yasin UZUN, Omer Osman Karatas
 
 SET client_min_messages = warning;
 
-TRUNCATE users, room_types, rooms, bookings, services, booking_services, payments RESTART IDENTITY;
+TRUNCATE users, room_types, rooms, bookings, services, booking_services, payments, booking_history RESTART IDENTITY;
 
 INSERT INTO users (full_name, email, password_hash, phone, role, created_at) VALUES
     ('Selin Aksoy', 'selin.aksoy@hotel.example', '-', '0532 410 11 01', 'ADMIN', CURRENT_DATE - 400),
@@ -234,3 +234,9 @@ INSERT INTO payments (booking_id, processed_by, amount, payment_method, payment_
     (28, 3, 16450.00, 'CARD', CURRENT_DATE - 7),
     (29, 4, 5250.00, 'CARD', CURRENT_DATE),
     (30, 5, 4200.00, 'CASH', CURRENT_DATE);
+
+UPDATE bookings SET preferences = '{"floor": "high"}' WHERE booking_id IN (3, 9, 14, 22, 32, 41);
+UPDATE bookings SET preferences = '{"floor": "low", "pet": true}' WHERE booking_id IN (7, 18, 36);
+UPDATE bookings SET preferences = '{"pet": true, "arrival": {"time": "21:30"}}' WHERE booking_id IN (39, 44);
+UPDATE bookings SET preferences = '{"arrival": {"time": "14:00"}}' WHERE booking_id IN (40, 43);
+UPDATE bookings SET preferences = '{"floor": "high", "arrival": {"time": "23:00"}}' WHERE booking_id = 42;

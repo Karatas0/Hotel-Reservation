@@ -1,8 +1,9 @@
--- Hotel Booking System, Week 2 schema (PostgreSQL 16)
+-- Hotel Booking System, final schema (PostgreSQL 16)
 -- Team: Mehmet Yasin UZUN, Omer Osman Karatas
 
 SET client_min_messages = warning;
 
+DROP TABLE IF EXISTS booking_history CASCADE;
 DROP TABLE IF EXISTS payments CASCADE;
 DROP TABLE IF EXISTS booking_services CASCADE;
 DROP TABLE IF EXISTS bookings CASCADE;
@@ -49,6 +50,7 @@ CREATE TABLE bookings (
     total_room_price  DECIMAL(10,2) NOT NULL CHECK (total_room_price >= 0),
     booking_status    VARCHAR(12)   NOT NULL DEFAULT 'CONFIRMED'
                       CHECK (booking_status IN ('CONFIRMED', 'CHECKED_IN', 'CHECKED_OUT', 'CANCELLED')),
+    preferences       JSONB         NOT NULL DEFAULT '{}',
     created_at        TIMESTAMPTZ   NOT NULL DEFAULT now(),
     CHECK (check_out_date > check_in_date),
     CONSTRAINT no_double_booking EXCLUDE USING gist (
@@ -82,9 +84,10 @@ CREATE TABLE payments (
     payment_date    TIMESTAMPTZ   NOT NULL DEFAULT now()
 );
 
-CREATE INDEX ON rooms (room_type_id);
-CREATE INDEX ON bookings (guest_id);
-CREATE INDEX ON bookings (room_id);
-CREATE INDEX ON booking_services (booking_id);
-CREATE INDEX ON booking_services (service_id);
-CREATE INDEX ON payments (processed_by);
+CREATE TABLE booking_history (
+    history_id   INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    booking_id   INTEGER     NOT NULL REFERENCES bookings ON DELETE CASCADE ON UPDATE CASCADE,
+    old_status   VARCHAR(12),
+    new_status   VARCHAR(12) NOT NULL,
+    changed_at   TIMESTAMPTZ NOT NULL DEFAULT now()
+);
