@@ -1,0 +1,27 @@
+import os
+
+import psycopg2
+from flask import Flask, render_template
+
+from . import auth, db
+
+
+def create_app():
+    app = Flask(__name__)
+    app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
+    app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+
+    app.teardown_appcontext(db.close_db)
+    app.register_blueprint(auth.bp)
+
+    @app.errorhandler(403)
+    @app.errorhandler(404)
+    def page_error(error):
+        return render_template("message.html", title=error.name, text=error.description), error.code
+
+    @app.errorhandler(psycopg2.Error)
+    def database_error(error):
+        app.logger.error(error)
+        return render_template("message.html", title="Database error", text="Please try again later."), 500
+
+    return app
