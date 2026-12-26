@@ -7,17 +7,17 @@
   <div class="row g-3">
     <div class="col-md-5">
       <label class="form-label" for="service_name">Service name</label>
-      <input class="form-control" id="service_name" name="service_name" type="text" value="{{ edit.service_name }}" required>
+      <input class="form-control" id="service_name" name="service_name" type="text" value="{{ form.service_name }}" required>
     </div>
     <div class="col-md-3">
       <label class="form-label" for="unit_price">Unit price</label>
-      <input class="form-control" id="unit_price" name="unit_price" type="number" step="0.01" value="{{ edit.unit_price }}" required>
+      <input class="form-control" id="unit_price" name="unit_price" type="number" step="0.01" value="{{ form.unit_price }}" required>
     </div>
     <div class="col-md-3">
       <label class="form-label" for="is_active">Active</label>
       <select class="form-select" id="is_active" name="is_active">
         <option value="true">Yes</option>
-        <option value="false" {{ 'selected' if edit and not edit.is_active }}>No</option>
+        <option value="false" {{ 'selected' if form.is_active | string | lower == 'false' }}>No</option>
       </select>
     </div>
   </div>

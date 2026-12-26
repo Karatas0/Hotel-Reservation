@@ -7,17 +7,17 @@
   <div class="row g-3">
     <div class="col-md-3">
       <label class="form-label" for="room_number">Room number</label>
-      <input class="form-control" id="room_number" name="room_number" type="text" value="{{ edit.room_number }}" required>
+      <input class="form-control" id="room_number" name="room_number" type="text" value="{{ form.room_number }}" required>
     </div>
     <div class="col-md-2">
       <label class="form-label" for="floor">Floor</label>
-      <input class="form-control" id="floor" name="floor" type="number" value="{{ edit.floor }}" required>
+      <input class="form-control" id="floor" name="floor" type="number" value="{{ form.floor }}" required>
     </div>
     <div class="col-md-4">
       <label class="form-label" for="room_type_id">Type</label>
       <select class="form-select" id="room_type_id" name="room_type_id">
         {% for type in types %}
-        <option value="{{ type.room_type_id }}" {{ 'selected' if edit.room_type_id == type.room_type_id }}>{{ type.type_name }}</option>
+        <option value="{{ type.room_type_id }}" {{ 'selected' if form.room_type_id | string == type.room_type_id | string }}>{{ type.type_name }}</option>
         {% endfor %}
       </select>
     </div>
@@ -25,7 +25,7 @@
       <label class="form-label" for="status">Status</label>
       <select class="form-select" id="status" name="status">
         {% for status in ['AVAILABLE', 'OCCUPIED', 'CLEANING', 'MAINTENANCE'] %}
-        <option {{ 'selected' if edit.status == status }}>{{ status }}</option>
+        <option {{ 'selected' if form.status == status }}>{{ status }}</option>
         {% endfor %}
       </select>
     </div>

@@ -1,4 +1,5 @@
 import functools
+import re
 from datetime import date, timedelta
 
 from flask import Blueprint, abort, flash, g, redirect, render_template, request, session, url_for
@@ -13,11 +14,24 @@ def field(name):
     return request.form.get(name, "").strip() or None
 
 
-def password_is_valid(password):
-    if len(password) >= 8:
-        return True
-    flash("Password must have at least 8 characters.", "danger")
-    return False
+def password_is_valid(password, password_again):
+    if len(password) < 8:
+        flash("Password must have at least 8 characters.", "danger")
+        return False
+    if password != password_again:
+        flash("The two passwords are not the same.", "danger")
+        return False
+    return True
+
+
+def contact_is_valid():
+    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", field("email") or ""):
+        flash("Please write a correct email, for example name@mail.com.", "danger")
+        return False
+    if field("phone") and not re.fullmatch(r"\+?([0-9] ?){10,15}", field("phone")):
+        flash("Phone can only have numbers, for example 0541 220 10 01.", "danger")
+        return False
+    return True
 
 
 def role_required(*roles):
@@ -88,20 +102,22 @@ def login():
             session["user_id"] = user["user_id"]
             return redirect(session.pop("last_search", None) or url_for("auth.index"))
         flash("Email or password is wrong.", "danger")
-    return render_template("login.html")
+    return render_template("login.html", form={}, login_email=field("email"))
 
 
 @bp.route("/register", methods=["POST"])
 def register():
     password = request.form.get("password", "")
-    if password_is_valid(password):
-        db.execute(
+    if contact_is_valid() and password_is_valid(password, request.form.get("password_again", "")):
+        saved = db.execute(
             """INSERT INTO users (full_name, email, phone, password_hash, role)
                VALUES (%s, LOWER(%s), %s, %s, 'GUEST')""",
             (field("full_name"), field("email"), field("phone"), generate_password_hash(password)),
             "Your account is ready. You can log in now.",
         )
-    return redirect(url_for("auth.login"))
+        if saved:
+            return redirect(url_for("auth.login"))
+    return render_template("login.html", form=request.form)
 
 
 @bp.route("/logout", methods=["POST"])

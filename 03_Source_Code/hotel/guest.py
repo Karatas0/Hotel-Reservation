@@ -1,8 +1,8 @@
-from flask import Blueprint, g, redirect, render_template, request, url_for
-from werkzeug.security import generate_password_hash
+from flask import Blueprint, flash, g, redirect, render_template, request, url_for
+from werkzeug.security import check_password_hash, generate_password_hash
 
 from . import db
-from .auth import field, password_is_valid, role_required
+from .auth import contact_is_valid, field, password_is_valid, role_required
 
 bp = Blueprint("guest", __name__)
 
@@ -25,22 +25,34 @@ def my_bookings():
 @bp.route("/profile")
 @role_required("GUEST")
 def profile():
-    return render_template("profile.html")
+    return render_template("profile.html", form=request.form or g.user)
 
 
 @bp.route("/profile/update", methods=["POST"])
 @role_required("GUEST")
 def update_profile():
-    db.execute(
-        "UPDATE users SET full_name = %s, email = LOWER(%s), phone = %s WHERE user_id = %s",
-        (field("full_name"), field("email"), field("phone"), g.user["user_id"]),
-        "Your profile is updated.",
-    )
-    password = request.form.get("password", "")
-    if password and password_is_valid(password):
+    if contact_is_valid():
+        saved = db.execute(
+            "UPDATE users SET full_name = %s, email = LOWER(%s), phone = %s WHERE user_id = %s",
+            (field("full_name"), field("email"), field("phone"), g.user["user_id"]),
+            "Your profile is updated.",
+        )
+        if saved:
+            return redirect(url_for("guest.profile"))
+    return profile()
+
+
+@bp.route("/profile/password", methods=["POST"])
+@role_required("GUEST")
+def change_password():
+    user = db.fetch_one("SELECT password_hash FROM users WHERE user_id = %s", (g.user["user_id"],))
+    new_password = request.form.get("new_password", "")
+    if not check_password_hash(user["password_hash"], request.form.get("current_password", "")):
+        flash("Your current password is wrong.", "danger")
+    elif password_is_valid(new_password, request.form.get("new_password_again", "")):
         db.execute(
             "UPDATE users SET password_hash = %s WHERE user_id = %s",
-            (generate_password_hash(password), g.user["user_id"]),
+            (generate_password_hash(new_password), g.user["user_id"]),
             "Your password is changed.",
         )
     return redirect(url_for("guest.profile"))

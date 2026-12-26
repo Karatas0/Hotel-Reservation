@@ -6,7 +6,7 @@ from psycopg2.extras import Json
 from werkzeug.security import generate_password_hash
 
 from . import db
-from .auth import field, role_required
+from .auth import contact_is_valid, field, role_required
 
 bp = Blueprint("staff", __name__)
 
@@ -152,7 +152,7 @@ def rooms():
 @role_required("STAFF")
 def update_room_status(room_id):
     db.execute(
-        "UPDATE rooms SET status = %s WHERE room_id = %s",
+        "UPDATE rooms SET status = %s WHERE room_id = %s AND status <> 'OCCUPIED'",
         (field("status"), room_id),
         "Room status updated.",
     )
@@ -163,17 +163,20 @@ def update_room_status(room_id):
 @role_required("STAFF")
 def guests():
     rows = db.fetch_all("SELECT * FROM guest_last_booking ORDER BY full_name")
-    return render_template("guests.html", rows=rows)
+    return render_template("guests.html", rows=rows, form=request.form)
 
 
 @bp.route("/guests/add", methods=["POST"])
 @role_required("STAFF")
 def add_guest():
     random_password = secrets.token_hex(16)
-    db.execute(
-        """INSERT INTO users (full_name, email, phone, password_hash, role)
-           VALUES (%s, LOWER(%s), %s, %s, 'GUEST')""",
-        (field("full_name"), field("email"), field("phone"), generate_password_hash(random_password)),
-        "Guest added.",
-    )
-    return redirect(url_for("staff.guests"))
+    if contact_is_valid():
+        saved = db.execute(
+            """INSERT INTO users (full_name, email, phone, password_hash, role)
+               VALUES (%s, LOWER(%s), %s, %s, 'GUEST')""",
+            (field("full_name"), field("email"), field("phone"), generate_password_hash(random_password)),
+            "Guest added.",
+        )
+        if saved:
+            return redirect(url_for("staff.guests"))
+    return guests()

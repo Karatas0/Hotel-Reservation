@@ -41,6 +41,7 @@ def execute(sql, params, message):
         with get_db() as connection, connection.cursor() as cursor:
             cursor.execute(sql, params)
         flash(message, "success")
+        return True
     except errors.UniqueViolation:
         flash("This record already exists.", "danger")
     except errors.ForeignKeyViolation:
@@ -53,3 +54,4 @@ def execute(sql, params, message):
         flash("Please fill in all required fields.", "danger")
     except psycopg2.DataError:
         flash("One of the values has a wrong format or is too long.", "danger")
+    return False
