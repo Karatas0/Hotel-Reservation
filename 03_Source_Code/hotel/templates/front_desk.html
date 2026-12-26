@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Front Desk{% endblock %}
+{% block content %}
+<h1 class="h3">Front Desk Today</h1>
+<div class="row my-3">
+  <div class="col-3"><div class="card card-body text-center">Arrivals<strong class="fs-3">{{ arrivals }}</strong></div></div>
+  <div class="col-3"><div class="card card-body text-center">Departures<strong class="fs-3">{{ departures }}</strong></div></div>
+  <div class="col-3"><div class="card card-body text-center">Available rooms<strong class="fs-3">{{ available }}</strong></div></div>
+  <div class="col-3"><div class="card card-body text-center">Cleaning<strong class="fs-3">{{ cleaning }}</strong></div></div>
+</div>
+<h2 class="h5">Arrivals and departures</h2>
+<table class="table table-striped align-middle bg-white">
+  <thead><tr><th>Guest</th><th>Room</th><th>Type</th><th>Total</th><th></th></tr></thead>
+  <tbody>
+  {% for row in rows %}
+  <tr>
+    <td>{{ row.full_name }}</td>
+    <td>{{ row.room_number }}</td>
+    <td>{{ 'Arrival' if row.booking_status == 'CONFIRMED' else 'Departure' }}</td>
+    <td>{{ row.total }}</td>
+    <td>
+      <form method="post" action="{{ url_for('booking.check_in', booking_id=row.booking_id) }}">
+        <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('staff.booking_detail', booking_id=row.booking_id) }}">Open</a>
+        {% if row.booking_status == 'CONFIRMED' %}<button class="btn btn-sm btn-dark">Check-in</button>{% endif %}
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

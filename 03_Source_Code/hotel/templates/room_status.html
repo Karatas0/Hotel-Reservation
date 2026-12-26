@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Rooms{% endblock %}
+{% block content %}
+<h1 class="h3">Room Status</h1>
+<table class="table table-striped align-middle bg-white">
+  <thead><tr><th>Room</th><th>Floor</th><th>Type</th><th>Status</th><th>Change status</th></tr></thead>
+  <tbody>
+  {% for row in rows %}
+  <tr>
+    <td>{{ row.room_number }}</td>
+    <td>{{ row.floor }}</td>
+    <td>{{ row.type_name }}</td>
+    <td>{{ row.status }}</td>
+    <td>
+      <form class="d-flex gap-2" method="post" action="{{ url_for('staff.update_room_status', room_id=row.room_id) }}">
+        <select class="form-select form-select-sm w-auto" name="status" aria-label="New status">
+          {% for status in ['AVAILABLE', 'OCCUPIED', 'CLEANING', 'MAINTENANCE'] %}
+          <option {{ 'selected' if row.status == status }}>{{ status }}</option>
+          {% endfor %}
+        </select>
+        <button class="btn btn-sm btn-outline-secondary">Save</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

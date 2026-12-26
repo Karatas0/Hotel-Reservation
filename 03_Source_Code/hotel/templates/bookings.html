@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h1 class="h3">{{ title }}</h1>
+<table class="table table-striped align-middle bg-white">
+  <thead><tr><th>#</th>{% if g.user.role != 'GUEST' %}<th>Guest</th>{% endif %}<th>Room</th><th>Check-in</th><th>Check-out</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for row in rows %}
+  <tr>
+    <td>{{ row.booking_id }}</td>
+    {% if g.user.role != 'GUEST' %}<td>{{ row.full_name }}</td>{% endif %}
+    <td>{{ row.room_number }} {{ row.type_name }}</td>
+    <td>{{ row.check_in_date }}</td>
+    <td>{{ row.check_out_date }}</td>
+    <td>{{ row.booking_status }}</td>
+    <td>
+      <form method="post" action="{{ url_for('booking.cancel', booking_id=row.booking_id) }}" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('staff.booking_detail', booking_id=row.booking_id) }}">Open</a>
+        {% if row.booking_status == 'CONFIRMED' and g.user.role != 'ADMIN' %}<button class="btn btn-sm btn-outline-danger">Cancel</button>{% endif %}
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

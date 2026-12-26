@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block title %}Booking {{ booking.booking_id }}{% endblock %}
+{% block content %}
+<h1 class="h3">Booking {{ booking.booking_id }} / Room {{ booking.room_number }} / {{ booking.full_name }}</h1>
+<p>{{ booking.type_name }}, {{ booking.check_in_date }} to {{ booking.check_out_date }}, {{ booking.booking_status }}</p>
+{% if g.user.role == 'STAFF' and booking.booking_status == 'CONFIRMED' and booking.check_in_date <= today %}
+<form class="mb-3" method="post" action="{{ url_for('booking.check_in', booking_id=booking.booking_id) }}">
+  <button class="btn btn-dark">Check-in</button>
+</form>
+{% endif %}
+
+<h2 class="h5">Extra services</h2>
+{% if can_edit %}
+<form class="row g-2 mb-3" method="post" action="{{ url_for('staff.add_booking_service', booking_id=booking.booking_id) }}">
+  <div class="col-md-5">
+    <select class="form-select" name="service_id" aria-label="Service">
+      {% for service in services %}
+      <option value="{{ service.service_id }}">{{ service.service_name }} ({{ service.unit_price }})</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2"><input class="form-control" name="quantity" type="number" value="1" aria-label="Quantity" required></div>
+  <div class="col-md-2"><button class="btn btn-dark">Add</button></div>
+</form>
+{% endif %}
+<table class="table align-middle bg-white">
+  <thead><tr><th>Service</th><th>Qty</th><th>Unit price</th><th>Total</th>{% if can_edit %}<th></th>{% endif %}</tr></thead>
+  <tbody>
+  {% for item in items %}
+  <tr>
+    <td>{{ item.service_name }}</td>
+    <td>
+      {% if can_edit %}
+      <form class="d-flex gap-2" method="post" action="{{ url_for('staff.update_booking_service', booking_id=booking.booking_id, item_id=item.booking_service_id) }}">
+        <input class="form-control form-control-sm w-auto" name="quantity" type="number" value="{{ item.quantity }}" aria-label="Quantity" required>
+        <button class="btn btn-sm btn-outline-secondary">Save</button>
+      </form>
+      {% else %}
+      {{ item.quantity }}
+      {% endif %}
+    </td>
+    <td>{{ item.unit_price_at_booking }}</td>
+    <td>{{ item.total }}</td>
+    {% if can_edit %}
+    <td>
+      <form method="post" action="{{ url_for('staff.delete_booking_service', booking_id=booking.booking_id, item_id=item.booking_service_id) }}">
+        <button class="btn btn-sm btn-outline-danger">Remove</button>
+      </form>
+    </td>
+    {% endif %}
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<h2 class="h5">Invoice</h2>
+<table class="table bg-white">
+  <tr><td>Room</td><td>{{ booking.total_room_price }}</td></tr>
+  <tr><td>Extra services</td><td>{{ total - booking.total_room_price }}</td></tr>
+  <tr><th>Total</th><th>{{ total }}</th></tr>
+  <tr><td>Status</td><td>{% if payment %}PAID ({{ payment.payment_method }}){% else %}NOT PAID{% endif %}</td></tr>
+</table>
+{% if g.user.role == 'STAFF' and booking.booking_status == 'CHECKED_IN' %}
+<form class="d-flex gap-2" method="post" action="{{ url_for('booking.check_out', booking_id=booking.booking_id) }}">
+  <select class="form-select w-auto" name="payment_method" aria-label="Payment method">
+    <option>CASH</option>
+    <option>CARD</option>
+  </select>
+  <button class="btn btn-dark">Pay and check-out</button>
+</form>
+{% endif %}
+{% endblock %}
