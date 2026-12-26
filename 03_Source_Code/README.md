@@ -8,7 +8,7 @@ PostgreSQL 16, Python 3 (Flask, psycopg2), Bootstrap 5.
 
 You need Docker Desktop and Python 3.10 or newer. Run every command inside `03_Source_Code`.
 
-1. Create the settings file. Then open `.env` and change `DB_PASSWORD` and `SECRET_KEY`.
+1. Create the settings file. Then open `.env` and change the three passwords and `SECRET_KEY`.
 
    ```powershell
    Copy-Item .env.example .env
@@ -20,10 +20,10 @@ You need Docker Desktop and Python 3.10 or newer. Run every command inside `03_S
    docker compose up -d --wait
    ```
 
-3. Create the tables and load the sample data. Running it again resets the data.
+3. Create the tables, the sample data, the views, the indexes and the roles. Running it again resets the data.
 
    ```powershell
-   docker compose exec db psql -U hotel_app -d hotel -v ON_ERROR_STOP=1 -q -f /sql/01_schema_updated.sql -f /sql/02_seed.sql
+   docker compose exec db psql -U postgres -d hotel -v ON_ERROR_STOP=1 -q -f /sql/schema.sql -f /sql/seed.sql -f /sql/views_procedures_triggers.sql -f /sql/indexes_and_rbac.sql
    ```
 
 4. Install the packages.
@@ -39,6 +39,29 @@ You need Docker Desktop and Python 3.10 or newer. Run every command inside `03_S
    .venv\Scripts\python -m flask --app hotel run
    ```
 
+## Tests
+
+Transaction tests. Run them right after step 3. They do not change the data.
+
+```powershell
+docker compose exec db psql -U postgres -d hotel -f /sql/transactions_test.sql
+```
+
+Index test. It uses a second database with 200000 extra bookings.
+
+```powershell
+docker compose exec db createdb -U postgres hotel_test
+docker compose exec db psql -U postgres -d hotel_test -v ON_ERROR_STOP=1 -q -f /sql/schema.sql -f /sql/seed.sql -f /sql/views_procedures_triggers.sql -f /sql/indexes_and_rbac.sql
+docker compose exec db psql -U postgres -d hotel_test -f /sql/performance_test.sql
+```
+
+DuckDB comparison. It reads `hotel_test`, so run the index test first.
+
+```powershell
+.venv\Scripts\python -m pip install -r ..\02_Analytics_DuckDB\requirements.txt
+.venv\Scripts\python ..\02_Analytics_DuckDB\analytics.py
+```
+
 ## Demo accounts
 
 All sample accounts use the password `Hotel2026!`.
@@ -52,7 +75,7 @@ All sample accounts use the password `Hotel2026!`.
 ## What each role can do
 
 - Visitor (no account): see the home page, the free rooms and the prices, search by date
-- Guest: register, search a room, book it, cancel it, see the invoice, change the profile
+- Guest: register, search a room, book it with preferences, cancel it, see the invoice, change the profile
 - Staff: book for a guest, check-in, add extra services, take the payment at check-out, change the room status, add a guest
 - Admin: add, edit and delete room types, rooms, services and staff accounts, see the bookings and reports
 
