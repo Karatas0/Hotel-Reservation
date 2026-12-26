@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff | SBTÜ Hotel</title>
+  <link rel="icon" href="../static/logo.svg">
+  <link rel="stylesheet" href="../static/bootstrap.min.css">
+  <link rel="stylesheet" href="../static/style.css">
+  <link rel="stylesheet" href="../phone.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container d-flex flex-wrap align-items-center py-2">
+    <a class="brand me-4" href="rooms.html"><img src="../static/logo.svg" alt="">SBTÜ Hotel</a>
+    <nav class="nav me-auto">
+      
+      <a class="nav-link" href="room-types.html">Room Types</a>
+      <a class="nav-link" href="rooms.html">Rooms</a>
+      <a class="nav-link" href="services.html">Services</a>
+      <a class="nav-link" href="staff.html">Staff</a>
+      <a class="nav-link" href="bookings.html">Bookings</a>
+      <a class="nav-link" href="reports.html">Reports</a>
+      
+    </nav>
+    
+    <form class="d-flex align-items-center gap-3" action="../index.html">
+      <span>Selin Aksoy (admin)</span>
+      <button class="btn btn-sm btn-outline-secondary">Logout</button>
+    </form>
+    
+  </div>
+</header>
+
+<main class="container py-4">
+  
+  
+<h1 class="h3">Manage Staff Accounts</h1>
+<form class="card card-body mb-4" method="post">
+  <div class="row g-3">
+    <div class="col-md-4">
+      <label class="form-label" for="full_name">Full name</label>
+      <input class="form-control" id="full_name" name="full_name" type="text" value="Omer Karatas" required>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label" for="email">Email</label>
+      <input class="form-control" id="email" name="email" type="email" value="omer.karatas@hotel.example" required>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label" for="phone">Phone</label>
+      <input class="form-control" id="phone" name="phone" type="tel" autocomplete="tel" pattern="\+?([0-9] ?){10,15}" title="Only numbers, for example 0541 220 10 01" placeholder="0541 220 10 01" value="0533 410 12 01">
+    </div>
+    
+  </div>
+  <div class="mt-3">
+    <button class="btn btn-dark">Save changes</button>
+  </div>
+</form>
+<table class="table table-striped align-middle bg-white">
+  <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th></th></tr></thead>
+  <tbody>
+  
+  <tr>
+    <td>Buse Tan</td>
+    <td>buse.tan@hotel.example</td>
+    <td>-</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="staff-edit-6.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>Kerem Acar</td>
+    <td>kerem.acar@hotel.example</td>
+    <td>0533 410 12 03</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="staff-edit-5.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>Derya Yildiz</td>
+    <td>derya.yildiz@hotel.example</td>
+    <td>0533 410 12 02</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="staff-edit-4.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>Omer Karatas</td>
+    <td>omer.karatas@hotel.example</td>
+    <td>0533 410 12 01</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="staff-edit-3.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  </tbody>
+</table>
+
+</main>
+<footer class="site-footer mt-4 py-3">
+  <div class="container d-flex align-items-center gap-3">
+    <img class="flex-shrink-0" src="../static/university.png" alt="Sivas University of Science and Technology" width="104" height="104">
+    <div>
+      <div class="team">Mehmet Yasin UZUN, Ömer Osman KARATAŞ</div>
+      SBTÜ Hotel, term project<br>
+      Computer Engineering<br>
+      Sivas University of Science and Technology
+    </div>
+  </div>
+</footer>
+<script src="../data.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>

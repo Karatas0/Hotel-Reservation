@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reports | SBTÜ Hotel</title>
+  <link rel="icon" href="../static/logo.svg">
+  <link rel="stylesheet" href="../static/bootstrap.min.css">
+  <link rel="stylesheet" href="../static/style.css">
+  <link rel="stylesheet" href="../phone.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container d-flex flex-wrap align-items-center py-2">
+    <a class="brand me-4" href="rooms.html"><img src="../static/logo.svg" alt="">SBTÜ Hotel</a>
+    <nav class="nav me-auto">
+      
+      <a class="nav-link" href="room-types.html">Room Types</a>
+      <a class="nav-link" href="rooms.html">Rooms</a>
+      <a class="nav-link" href="services.html">Services</a>
+      <a class="nav-link" href="staff.html">Staff</a>
+      <a class="nav-link" href="bookings.html">Bookings</a>
+      <a class="nav-link" href="reports.html">Reports</a>
+      
+    </nav>
+    
+    <form class="d-flex align-items-center gap-3" action="../index.html">
+      <span>Selin Aksoy (admin)</span>
+      <button class="btn btn-sm btn-outline-secondary">Logout</button>
+    </form>
+    
+  </div>
+</header>
+
+<main class="container py-4">
+  
+  
+<h1 class="h3">Reports</h1>
+<form id="report" class="d-flex gap-2 mb-3">
+  <input class="form-control w-auto" name="month" type="month" value="2026-09" aria-label="Month">
+  <button class="btn btn-dark">Show</button>
+</form>
+<h2 class="h5">Bookings by room type, 2026-09</h2>
+<table class="table table-striped bg-white">
+  <thead><tr><th>Type</th><th>Bookings</th><th>Nights</th><th>Room revenue</th></tr></thead>
+  <tbody>
+  
+  <tr><td>Family Room</td><td>1</td><td>4</td><td>12000.00</td></tr>
+  
+  <tr><td>Standard Double</td><td>1</td><td>3</td><td>4500.00</td></tr>
+  
+  <tr><td>Superior Double</td><td>1</td><td>2</td><td>3900.00</td></tr>
+  
+  </tbody>
+</table>
+<h2 class="h5">Payments by month</h2>
+<table class="table table-striped bg-white">
+  <thead><tr><th>Month</th><th>Payments</th><th>Revenue</th><th>Running total</th></tr></thead>
+  <tbody>
+  
+  <tr><td>2026-09</td><td>2</td><td>9720.00</td><td>9720.00</td></tr>
+  
+  <tr><td>2026-10</td><td>13</td><td>91840.00</td><td>101560.00</td></tr>
+  
+  <tr><td>2026-11</td><td>8</td><td>76670.00</td><td>178230.00</td></tr>
+  
+  <tr><td>2026-12</td><td>7</td><td>61385.00</td><td>239615.00</td></tr>
+  
+  </tbody>
+</table>
+<h2 class="h5">Most used extra services</h2>
+<table class="table table-striped bg-white">
+  <thead><tr><th>Place</th><th>Service</th><th>Quantity</th><th>Revenue</th></tr></thead>
+  <tbody>
+  
+  <tr><td>1</td><td>Breakfast Buffet</td><td>72</td><td>17100.00</td></tr>
+  
+  <tr><td>2</td><td>Half Board Dinner</td><td>34</td><td>14900.00</td></tr>
+  
+  <tr><td>3</td><td>Parking (per night)</td><td>18</td><td>2700.00</td></tr>
+  
+  <tr><td>4</td><td>City Tour</td><td>8</td><td>7500.00</td></tr>
+  
+  <tr><td>4</td><td>Spa Entrance</td><td>8</td><td>4800.00</td></tr>
+  
+  <tr><td>6</td><td>Airport Transfer</td><td>7</td><td>5200.00</td></tr>
+  
+  <tr><td>6</td><td>Dry Cleaning (item)</td><td>7</td><td>840.00</td></tr>
+  
+  <tr><td>8</td><td>Laundry (per bag)</td><td>5</td><td>860.00</td></tr>
+  
+  <tr><td>9</td><td>Room Decoration</td><td>4</td><td>3550.00</td></tr>
+  
+  <tr><td>10</td><td>Fax Service</td><td>3</td><td>75.00</td></tr>
+  
+  <tr><td>10</td><td>Turkish Bath</td><td>3</td><td>2250.00</td></tr>
+  
+  </tbody>
+</table>
+
+</main>
+<footer class="site-footer mt-4 py-3">
+  <div class="container d-flex align-items-center gap-3">
+    <img class="flex-shrink-0" src="../static/university.png" alt="Sivas University of Science and Technology" width="104" height="104">
+    <div>
+      <div class="team">Mehmet Yasin UZUN, Ömer Osman KARATAŞ</div>
+      SBTÜ Hotel, term project<br>
+      Computer Engineering<br>
+      Sivas University of Science and Technology
+    </div>
+  </div>
+</footer>
+<script src="../data.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>

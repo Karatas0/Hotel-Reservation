@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rooms | SBTÜ Hotel</title>
+  <link rel="icon" href="../static/logo.svg">
+  <link rel="stylesheet" href="../static/bootstrap.min.css">
+  <link rel="stylesheet" href="../static/style.css">
+  <link rel="stylesheet" href="../phone.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container d-flex flex-wrap align-items-center py-2">
+    <a class="brand me-4" href="rooms.html"><img src="../static/logo.svg" alt="">SBTÜ Hotel</a>
+    <nav class="nav me-auto">
+      
+      <a class="nav-link" href="room-types.html">Room Types</a>
+      <a class="nav-link" href="rooms.html">Rooms</a>
+      <a class="nav-link" href="services.html">Services</a>
+      <a class="nav-link" href="staff.html">Staff</a>
+      <a class="nav-link" href="bookings.html">Bookings</a>
+      <a class="nav-link" href="reports.html">Reports</a>
+      
+    </nav>
+    
+    <form class="d-flex align-items-center gap-3" action="../index.html">
+      <span>Selin Aksoy (admin)</span>
+      <button class="btn btn-sm btn-outline-secondary">Logout</button>
+    </form>
+    
+  </div>
+</header>
+
+<main class="container py-4">
+  
+  
+<h1 class="h3">Manage Rooms</h1>
+<form class="card card-body mb-4" method="post">
+  <div class="row g-3">
+    <div class="col-md-3">
+      <label class="form-label" for="room_number">Room number</label>
+      <input class="form-control" id="room_number" name="room_number" type="text" value="305" required>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label" for="floor">Floor</label>
+      <input class="form-control" id="floor" name="floor" type="number" value="3" required>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label" for="room_type_id">Type</label>
+      <select class="form-select" id="room_type_id" name="room_type_id">
+        
+        <option value="11" >Connected Family</option>
+        
+        <option value="7" >Deluxe Double</option>
+        
+        <option value="8" >Deluxe Garden View</option>
+        
+        <option value="1" >Economy Single</option>
+        
+        <option value="10" selected>Family Room</option>
+        
+        <option value="15" >Group Dormitory</option>
+        
+        <option value="14" >Honeymoon Suite</option>
+        
+        <option value="12" >Junior Suite</option>
+        
+        <option value="3" >Standard Double</option>
+        
+        <option value="2" >Standard Single</option>
+        
+        <option value="4" >Standard Twin</option>
+        
+        <option value="13" >Suite</option>
+        
+        <option value="5" >Superior Double</option>
+        
+        <option value="6" >Superior Twin</option>
+        
+        <option value="9" >Triple</option>
+        
+      </select>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label" for="status">Status</label>
+      <select class="form-select" id="status" name="status">
+        
+        <option selected>AVAILABLE</option>
+        
+        <option >OCCUPIED</option>
+        
+        <option >CLEANING</option>
+        
+        <option >MAINTENANCE</option>
+        
+      </select>
+    </div>
+  </div>
+  <div class="mt-3">
+    <button class="btn btn-dark">Save changes</button>
+  </div>
+</form>
+<table class="table table-striped align-middle bg-white">
+  <thead><tr><th>Room</th><th>Floor</th><th>Type</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  
+  <tr>
+    <td>001</td>
+    <td>0</td>
+    <td>Economy Single</td>
+    <td>AVAILABLE</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="rooms-edit-1.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>002</td>
+    <td>0</td>
+    <td>Economy Single</td>
+    <td>MAINTENANCE</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="rooms-edit-2.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>101</td>
+    <td>1</td>
+    <td>Standard Double</td>
+    <td>OCCUPIED</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="rooms-edit-3.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>102</td>
+    <td>1</td>
+    <td>Standard Double</td>
+    <td>AVAILABLE</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="rooms-edit-4.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>103</td>
+    <td>1</td>
+    <td>Standard Double</td>
+    <td>CLEANING</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="rooms-edit-5.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>104</td>
+    <td>1</td>
+    <td>Standard Twin</td>
+    <td>OCCUPIED</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="rooms-edit-6.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>105</td>
+    <td>1</td>
+    <td>Standard Twin</td>
+    <td>AVAILABLE</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="rooms-edit-7.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>106</td>
+    <td>1</td>
+    <td>Standard Single</td>
+    <td>OCCUPIED</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="rooms-edit-8.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>107</td>
+    <td>1</td>
+    <td>Standard Single</td>
+    <td>AVAILABLE</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="rooms-edit-9.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>201</td>
+    <td>2</td>
+    <td>Superior Double</td>
+    <td>OCCUPIED</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="rooms-edit-10.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>202</td>
+    <td>2</td>
+    <td>Superior Double</td>
+    <td>AVAILABLE</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="rooms-edit-11.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>203</td>
+    <td>2</td>
+    <td>Superior Twin</td>
+    <td>OCCUPIED</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="rooms-edit-12.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>204</td>
+    <td>2</td>
+    <td>Superior Twin</td>
+    <td>CLEANING</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="rooms-edit-13.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>205</td>
+    <td>2</td>
+    <td>Triple</td>
+    <td>AVAILABLE</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="rooms-edit-14.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>206</td>
+    <td>2</td>
+    <td>Triple</td>
+    <td>OCCUPIED</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="rooms-edit-15.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>301</td>
+    <td>3</td>
+    <td>Deluxe Double</td>
+    <td>OCCUPIED</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="rooms-edit-16.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>302</td>
+    <td>3</td>
+    <td>Deluxe Double</td>
+    <td>AVAILABLE</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="rooms-edit-17.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>303</td>
+    <td>3</td>
+    <td>Deluxe Garden View</td>
+    <td>AVAILABLE</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="rooms-edit-18.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>304</td>
+    <td>3</td>
+    <td>Family Room</td>
+    <td>OCCUPIED</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="rooms-edit-19.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>305</td>
+    <td>3</td>
+    <td>Family Room</td>
+    <td>AVAILABLE</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="rooms-edit-20.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>306</td>
+    <td>3</td>
+    <td>Connected Family</td>
+    <td>MAINTENANCE</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="rooms-edit-21.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>401</td>
+    <td>4</td>
+    <td>Junior Suite</td>
+    <td>AVAILABLE</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="rooms-edit-22.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>402</td>
+    <td>4</td>
+    <td>Suite</td>
+    <td>AVAILABLE</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="rooms-edit-23.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>501</td>
+    <td>5</td>
+    <td>Honeymoon Suite</td>
+    <td>AVAILABLE</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="rooms-edit-24.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  </tbody>
+</table>
+
+</main>
+<footer class="site-footer mt-4 py-3">
+  <div class="container d-flex align-items-center gap-3">
+    <img class="flex-shrink-0" src="../static/university.png" alt="Sivas University of Science and Technology" width="104" height="104">
+    <div>
+      <div class="team">Mehmet Yasin UZUN, Ömer Osman KARATAŞ</div>
+      SBTÜ Hotel, term project<br>
+      Computer Engineering<br>
+      Sivas University of Science and Technology
+    </div>
+  </div>
+</footer>
+<script src="../data.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>

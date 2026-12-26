@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guests | SBTÜ Hotel</title>
+  <link rel="icon" href="../static/logo.svg">
+  <link rel="stylesheet" href="../static/bootstrap.min.css">
+  <link rel="stylesheet" href="../static/style.css">
+  <link rel="stylesheet" href="../phone.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container d-flex flex-wrap align-items-center py-2">
+    <a class="brand me-4" href="front-desk.html"><img src="../static/logo.svg" alt="">SBTÜ Hotel</a>
+    <nav class="nav me-auto">
+      
+      <a class="nav-link" href="front-desk.html">Front Desk</a>
+      <a class="nav-link" href="search.html">New Booking</a>
+      <a class="nav-link" href="bookings.html">Bookings</a>
+      <a class="nav-link" href="rooms.html">Rooms</a>
+      <a class="nav-link" href="guests.html">Guests</a>
+      
+    </nav>
+    
+    <form class="d-flex align-items-center gap-3" action="../index.html">
+      <span>Omer Karatas (staff)</span>
+      <button class="btn btn-sm btn-outline-secondary">Logout</button>
+    </form>
+    
+  </div>
+</header>
+
+<main class="container py-4">
+  
+  
+<h1 class="h3">Guests</h1>
+<form class="card card-body mb-4" method="post">
+  <div class="row g-3">
+    <div class="col-md-4">
+      <label class="form-label" for="full_name">Full name</label>
+      <input class="form-control" id="full_name" name="full_name" type="text" value="" required>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label" for="email">Email</label>
+      <input class="form-control" id="email" name="email" type="email" value="" required>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label" for="phone">Phone</label>
+      <input class="form-control" id="phone" name="phone" type="tel" autocomplete="tel" pattern="\+?([0-9] ?){10,15}" title="Only numbers, for example 0541 220 10 01" placeholder="0541 220 10 01" value="">
+    </div>
+  </div>
+  <div class="mt-3"><button class="btn btn-dark">Add guest</button></div>
+</form>
+<table class="table table-striped bg-white">
+  <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Last booking</th></tr></thead>
+  <tbody>
+  
+  <tr><td>Anna Schmidt</td><td>anna.schmidt@mail.example</td><td>+49 30 5550101</td><td>2026-12-22, CHECKED_IN</td></tr>
+  
+  <tr><td>Ayse Demir</td><td>ayse.demir@mail.example</td><td>0541 220 10 02</td><td>2026-12-23, CHECKED_IN</td></tr>
+  
+  <tr><td>Burak Celik</td><td>burak.celik@mail.example</td><td>0543 220 10 07</td><td>2026-12-04, CHECKED_OUT</td></tr>
+  
+  <tr><td>Can Ozturk</td><td>can.ozturk@mail.example</td><td>0541 220 10 03</td><td>2027-01-03, CANCELLED</td></tr>
+  
+  <tr><td>Ece Korkmaz</td><td>ece.korkmaz@mail.example</td><td>0544 220 10 10</td><td>2026-12-24, CHECKED_OUT</td></tr>
+  
+  <tr><td>Elif Arslan</td><td>elif.arslan@mail.example</td><td>-</td><td>2026-11-26, CHECKED_OUT</td></tr>
+  
+  <tr><td>Emre Sahin</td><td>emre.sahin@mail.example</td><td>0542 220 10 05</td><td>2026-11-23, CHECKED_OUT</td></tr>
+  
+  <tr><td>Fatma Dogan</td><td>fatma.dogan@mail.example</td><td>0543 220 10 08</td><td>2026-12-26, CHECKED_IN</td></tr>
+  
+  <tr><td>Gizem Yilmaz</td><td>gizem.yilmaz@mail.example</td><td>0545 220 10 15</td><td>2027-02-24, CONFIRMED</td></tr>
+  
+  <tr><td>Hakan Polat</td><td>hakan.polat@mail.example</td><td>0544 220 10 09</td><td>2027-01-10, CONFIRMED</td></tr>
+  
+  <tr><td>Irem Sari</td><td>irem.sari@mail.example</td><td>0547 220 10 19</td><td>2026-09-22, CHECKED_OUT</td></tr>
+  
+  <tr><td>James Miller</td><td>james.miller@mail.example</td><td>+44 20 5550102</td><td>2026-12-31, CANCELLED</td></tr>
+  
+  <tr><td>Mehmet Yasin Uzun</td><td>yasin.uzun@mail.example</td><td>0541 220 10 01</td><td>2027-01-02, CONFIRMED</td></tr>
+  
+  <tr><td>Merve Aslan</td><td>merve.aslan@mail.example</td><td>0546 220 10 17</td><td>2026-12-26, CANCELLED</td></tr>
+  
+  <tr><td>Onur Bulut</td><td>onur.bulut@mail.example</td><td>0546 220 10 18</td><td>2026-12-26, CONFIRMED</td></tr>
+  
+  <tr><td>Serkan Aydin</td><td>serkan.aydin@mail.example</td><td>0545 220 10 14</td><td>2026-12-24, CHECKED_IN</td></tr>
+  
+  <tr><td>Sofia Rossi</td><td>sofia.rossi@mail.example</td><td>+39 06 5550103</td><td>2027-01-03, CONFIRMED</td></tr>
+  
+  <tr><td>Tolga Kurt</td><td>tolga.kurt@mail.example</td><td>-</td><td>2026-12-25, CHECKED_IN</td></tr>
+  
+  <tr><td>Zeynep Kaya</td><td>zeynep.kaya@mail.example</td><td>0542 220 10 04</td><td>2026-12-27, CONFIRMED</td></tr>
+  
+  </tbody>
+</table>
+
+</main>
+<footer class="site-footer mt-4 py-3">
+  <div class="container d-flex align-items-center gap-3">
+    <img class="flex-shrink-0" src="../static/university.png" alt="Sivas University of Science and Technology" width="104" height="104">
+    <div>
+      <div class="team">Mehmet Yasin UZUN, Ömer Osman KARATAŞ</div>
+      SBTÜ Hotel, term project<br>
+      Computer Engineering<br>
+      Sivas University of Science and Technology
+    </div>
+  </div>
+</footer>
+<script src="../data.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>

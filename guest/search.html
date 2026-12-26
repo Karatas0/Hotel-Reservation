@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search Rooms | SBTÜ Hotel</title>
+  <link rel="icon" href="../static/logo.svg">
+  <link rel="stylesheet" href="../static/bootstrap.min.css">
+  <link rel="stylesheet" href="../static/style.css">
+  <link rel="stylesheet" href="../phone.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container d-flex flex-wrap align-items-center py-2">
+    <a class="brand me-4" href="my-bookings.html"><img src="../static/logo.svg" alt="">SBTÜ Hotel</a>
+    <nav class="nav me-auto">
+      
+      <a class="nav-link" href="search.html">Search Rooms</a>
+      <a class="nav-link" href="my-bookings.html">My Bookings</a>
+      <a class="nav-link" href="profile.html">Profile</a>
+      
+    </nav>
+    
+    <form class="d-flex align-items-center gap-3" action="../index.html">
+      <span>Mehmet Yasin Uzun (guest)</span>
+      <button class="btn btn-sm btn-outline-secondary">Logout</button>
+    </form>
+    
+  </div>
+</header>
+
+<main class="container py-4">
+  
+  
+<h1 class="h3">Search Available Rooms</h1>
+<form class="card card-body mb-4" method="get">
+  <div class="row g-3">
+    <div class="col-md-3">
+      <label class="form-label" for="check_in">Check-in</label>
+      <input class="form-control" id="check_in" name="check_in" type="date" value="" required>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label" for="check_out">Check-out</label>
+      <input class="form-control" id="check_out" name="check_out" type="date" value="" required>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label" for="people">Guests</label>
+      <input class="form-control" id="people" name="people" type="number" min="1" value="1" required>
+    </div>
+  </div>
+  <div class="mt-3"><button class="btn btn-dark">Search</button></div>
+</form>
+
+<form id="results" method="post" hidden>
+  <input type="hidden" name="check_in" value="">
+  <input type="hidden" name="check_out" value="">
+  <input type="hidden" name="people" value="1">
+  
+  
+  <div class="row g-3 mb-3">
+    <div class="col-md-3">
+      <label class="form-label" for="floor">Floor</label>
+      <select class="form-select" id="floor" name="floor">
+        <option value="">No preference</option>
+        <option value="high">High</option>
+        <option value="low">Low</option>
+      </select>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label" for="arrival_time">Arrival time</label>
+      <input class="form-control" id="arrival_time" name="arrival_time" type="time">
+    </div>
+    <div class="col-md-3 d-flex align-items-end">
+      <label><input type="checkbox" name="pet" value="yes"> I have a pet</label>
+    </div>
+  </div>
+  
+  <table class="table table-striped align-middle bg-white">
+    <thead><tr><th>Room</th><th>Type</th><th>Capacity</th><th>Price / night</th><th>Total (1 nights)</th><th></th></tr></thead>
+    <tbody>
+    
+    <tr>
+      <td>001</td>
+      <td>Economy Single</td>
+      <td>1</td>
+      <td>900.00</td>
+      <td>900.00</td>
+      <td><button class="btn btn-sm btn-dark" name="room_id" value="1">Book</button></td>
+    </tr>
+    
+    <tr>
+      <td>106</td>
+      <td>Standard Single</td>
+      <td>1</td>
+      <td>1100.00</td>
+      <td>1100.00</td>
+      <td><button class="btn btn-sm btn-dark" name="room_id" value="8">Book</button></td>
+    </tr>
+    
+    <tr>
+      <td>107</td>
+      <td>Standard Single</td>
+      <td>1</td>
+      <td>1100.00</td>
+      <td>1100.00</td>
+      <td><button class="btn btn-sm btn-dark" name="room_id" value="9">Book</button></td>
+    </tr>
+    
+    <tr>
+      <td>101</td>
+      <td>Standard Double</td>
+      <td>2</td>
+      <td>1500.00</td>
+      <td>1500.00</td>
+      <td><button class="btn btn-sm btn-dark" name="room_id" value="3">Book</button></td>
+    </tr>
+    
+    <tr>
+      <td>102</td>
+      <td>Standard Double</td>
+      <td>2</td>
+      <td>1500.00</td>
+      <td>1500.00</td>
+      <td><button class="btn btn-sm btn-dark" name="room_id" value="4">Book</button></td>
+    </tr>
+    
+    <tr>
+      <td>103</td>
+      <td>Standard Double</td>
+      <td>2</td>
+      <td>1500.00</td>
+      <td>1500.00</td>
+      <td><button class="btn btn-sm btn-dark" name="room_id" value="5">Book</button></td>
+    </tr>
+    
+    <tr>
+      <td>104</td>
+      <td>Standard Twin</td>
+      <td>2</td>
+      <td>1550.00</td>
+      <td>1550.00</td>
+      <td><button class="btn btn-sm btn-dark" name="room_id" value="6">Book</button></td>
+    </tr>
+    
+    <tr>
+      <td>105</td>
+      <td>Standard Twin</td>
+      <td>2</td>
+      <td>1550.00</td>
+      <td>1550.00</td>
+      <td><button class="btn btn-sm btn-dark" name="room_id" value="7">Book</button></td>
+    </tr>
+    
+    <tr>
+      <td>201</td>
+      <td>Superior Double</td>
+      <td>2</td>
+      <td>1950.00</td>
+      <td>1950.00</td>
+      <td><button class="btn btn-sm btn-dark" name="room_id" value="10">Book</button></td>
+    </tr>
+    
+    <tr>
+      <td>202</td>
+      <td>Superior Double</td>
+      <td>2</td>
+      <td>1950.00</td>
+      <td>1950.00</td>
+      <td><button class="btn btn-sm btn-dark" name="room_id" value="11">Book</button></td>
+    </tr>
+    
+    <tr>
+      <td>203</td>
+      <td>Superior Twin</td>
+      <td>2</td>
+      <td>1950.00</td>
+      <td>1950.00</td>
+      <td><button class="btn btn-sm btn-dark" name="room_id" value="12">Book</button></td>
+    </tr>
+    
+    <tr>
+      <td>204</td>
+      <td>Superior Twin</td>
+      <td>2</td>
+      <td>1950.00</td>
+      <td>1950.00</td>
+      <td><button class="btn btn-sm btn-dark" name="room_id" value="13">Book</button></td>
+    </tr>
+    
+    <tr>
+      <td>205</td>
+      <td>Triple</td>
+      <td>3</td>
+      <td>2200.00</td>
+      <td>2200.00</td>
+      <td><button class="btn btn-sm btn-dark" name="room_id" value="14">Book</button></td>
+    </tr>
+    
+    <tr>
+      <td>206</td>
+      <td>Triple</td>
+      <td>3</td>
+      <td>2200.00</td>
+      <td>2200.00</td>
+      <td><button class="btn btn-sm btn-dark" name="room_id" value="15">Book</button></td>
+    </tr>
+    
+    <tr>
+      <td>301</td>
+      <td>Deluxe Double</td>
+      <td>2</td>
+      <td>2400.00</td>
+      <td>2400.00</td>
+      <td><button class="btn btn-sm btn-dark" name="room_id" value="16">Book</button></td>
+    </tr>
+    
+    <tr>
+      <td>302</td>
+      <td>Deluxe Double</td>
+      <td>2</td>
+      <td>2400.00</td>
+      <td>2400.00</td>
+      <td><button class="btn btn-sm btn-dark" name="room_id" value="17">Book</button></td>
+    </tr>
+    
+    <tr>
+      <td>303</td>
+      <td>Deluxe Garden View</td>
+      <td>2</td>
+      <td>2650.00</td>
+      <td>2650.00</td>
+      <td><button class="btn btn-sm btn-dark" name="room_id" value="18">Book</button></td>
+    </tr>
+    
+    <tr>
+      <td>304</td>
+      <td>Family Room</td>
+      <td>4</td>
+      <td>3000.00</td>
+      <td>3000.00</td>
+      <td><button class="btn btn-sm btn-dark" name="room_id" value="19">Book</button></td>
+    </tr>
+    
+    <tr>
+      <td>305</td>
+      <td>Family Room</td>
+      <td>4</td>
+      <td>3000.00</td>
+      <td>3000.00</td>
+      <td><button class="btn btn-sm btn-dark" name="room_id" value="20">Book</button></td>
+    </tr>
+    
+    <tr>
+      <td>401</td>
+      <td>Junior Suite</td>
+      <td>3</td>
+      <td>3200.00</td>
+      <td>3200.00</td>
+      <td><button class="btn btn-sm btn-dark" name="room_id" value="22">Book</button></td>
+    </tr>
+    
+    <tr>
+      <td>402</td>
+      <td>Suite</td>
+      <td>4</td>
+      <td>3500.00</td>
+      <td>3500.00</td>
+      <td><button class="btn btn-sm btn-dark" name="room_id" value="23">Book</button></td>
+    </tr>
+    
+    <tr>
+      <td>501</td>
+      <td>Honeymoon Suite</td>
+      <td>2</td>
+      <td>5200.00</td>
+      <td>5200.00</td>
+      <td><button class="btn btn-sm btn-dark" name="room_id" value="24">Book</button></td>
+    </tr>
+    
+    </tbody>
+  </table>
+</form>
+
+
+</main>
+<footer class="site-footer mt-4 py-3">
+  <div class="container d-flex align-items-center gap-3">
+    <img class="flex-shrink-0" src="../static/university.png" alt="Sivas University of Science and Technology" width="104" height="104">
+    <div>
+      <div class="team">Mehmet Yasin UZUN, Ömer Osman KARATAŞ</div>
+      SBTÜ Hotel, term project<br>
+      Computer Engineering<br>
+      Sivas University of Science and Technology
+    </div>
+  </div>
+</footer>
+<script src="../data.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>

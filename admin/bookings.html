@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bookings | SBTÜ Hotel</title>
+  <link rel="icon" href="../static/logo.svg">
+  <link rel="stylesheet" href="../static/bootstrap.min.css">
+  <link rel="stylesheet" href="../static/style.css">
+  <link rel="stylesheet" href="../phone.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container d-flex flex-wrap align-items-center py-2">
+    <a class="brand me-4" href="rooms.html"><img src="../static/logo.svg" alt="">SBTÜ Hotel</a>
+    <nav class="nav me-auto">
+      
+      <a class="nav-link" href="room-types.html">Room Types</a>
+      <a class="nav-link" href="rooms.html">Rooms</a>
+      <a class="nav-link" href="services.html">Services</a>
+      <a class="nav-link" href="staff.html">Staff</a>
+      <a class="nav-link" href="bookings.html">Bookings</a>
+      <a class="nav-link" href="reports.html">Reports</a>
+      
+    </nav>
+    
+    <form class="d-flex align-items-center gap-3" action="../index.html">
+      <span>Selin Aksoy (admin)</span>
+      <button class="btn btn-sm btn-outline-secondary">Logout</button>
+    </form>
+    
+  </div>
+</header>
+
+<main class="container py-4">
+  
+  
+<h1 class="h3">Bookings</h1>
+
+<p><a href="bookings.html">All</a> | <a href="bookings-pet.html">With a pet</a></p>
+
+<table class="table table-striped align-middle bg-white">
+  <thead><tr><th>#</th><th>Guest</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  
+  <tr>
+    <td>46</td>
+    <td>Gizem Yilmaz</td>
+    <td>304 Family Room</td>
+    <td>2027-02-24</td>
+    <td>2027-03-10</td>
+    <td>CONFIRMED</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-46.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>45</td>
+    <td>Hakan Polat</td>
+    <td>401 Junior Suite</td>
+    <td>2027-01-10</td>
+    <td>2027-01-12</td>
+    <td>CONFIRMED</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-45.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>50</td>
+    <td>Can Ozturk</td>
+    <td>402 Suite</td>
+    <td>2027-01-03</td>
+    <td>2027-01-05</td>
+    <td>CANCELLED</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-50.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>44</td>
+    <td>Sofia Rossi</td>
+    <td>501 Honeymoon Suite</td>
+    <td>2027-01-03</td>
+    <td>2027-01-07</td>
+    <td>CONFIRMED</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-44.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>43</td>
+    <td>Mehmet Yasin Uzun</td>
+    <td>402 Suite</td>
+    <td>2027-01-02</td>
+    <td>2027-01-05</td>
+    <td>CONFIRMED</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-43.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>49</td>
+    <td>James Miller</td>
+    <td>302 Deluxe Double</td>
+    <td>2026-12-31</td>
+    <td>2027-01-05</td>
+    <td>CANCELLED</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-49.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>42</td>
+    <td>Zeynep Kaya</td>
+    <td>305 Family Room</td>
+    <td>2026-12-27</td>
+    <td>2026-12-31</td>
+    <td>CONFIRMED</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-42.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>38</td>
+    <td>Fatma Dogan</td>
+    <td>206 Triple</td>
+    <td>2026-12-26</td>
+    <td>2026-12-28</td>
+    <td>CHECKED_IN</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-38.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>48</td>
+    <td>Merve Aslan</td>
+    <td>101 Standard Double</td>
+    <td>2026-12-26</td>
+    <td>2026-12-28</td>
+    <td>CANCELLED</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-48.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>39</td>
+    <td>Can Ozturk</td>
+    <td>102 Standard Double</td>
+    <td>2026-12-26</td>
+    <td>2026-12-29</td>
+    <td>CONFIRMED</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-39.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>40</td>
+    <td>Merve Aslan</td>
+    <td>302 Deluxe Double</td>
+    <td>2026-12-26</td>
+    <td>2026-12-28</td>
+    <td>CONFIRMED</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-40.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>41</td>
+    <td>Onur Bulut</td>
+    <td>203 Superior Twin</td>
+    <td>2026-12-26</td>
+    <td>2026-12-27</td>
+    <td>CONFIRMED</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-41.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>36</td>
+    <td>Mehmet Yasin Uzun</td>
+    <td>101 Standard Double</td>
+    <td>2026-12-25</td>
+    <td>2026-12-28</td>
+    <td>CHECKED_IN</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-36.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>37</td>
+    <td>Tolga Kurt</td>
+    <td>106 Standard Single</td>
+    <td>2026-12-25</td>
+    <td>2026-12-26</td>
+    <td>CHECKED_IN</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-37.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>30</td>
+    <td>Ece Korkmaz</td>
+    <td>204 Superior Twin</td>
+    <td>2026-12-24</td>
+    <td>2026-12-26</td>
+    <td>CHECKED_OUT</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-30.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>34</td>
+    <td>Serkan Aydin</td>
+    <td>104 Standard Twin</td>
+    <td>2026-12-24</td>
+    <td>2026-12-28</td>
+    <td>CHECKED_IN</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-34.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>35</td>
+    <td>Gizem Yilmaz</td>
+    <td>304 Family Room</td>
+    <td>2026-12-24</td>
+    <td>2026-12-29</td>
+    <td>CHECKED_IN</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-35.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>29</td>
+    <td>Hakan Polat</td>
+    <td>103 Standard Double</td>
+    <td>2026-12-23</td>
+    <td>2026-12-26</td>
+    <td>CHECKED_OUT</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-29.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>33</td>
+    <td>Ayse Demir</td>
+    <td>203 Superior Twin</td>
+    <td>2026-12-23</td>
+    <td>2026-12-26</td>
+    <td>CHECKED_IN</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-33.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>32</td>
+    <td>Anna Schmidt</td>
+    <td>301 Deluxe Double</td>
+    <td>2026-12-22</td>
+    <td>2026-12-29</td>
+    <td>CHECKED_IN</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-32.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>31</td>
+    <td>James Miller</td>
+    <td>201 Superior Double</td>
+    <td>2026-12-21</td>
+    <td>2026-12-27</td>
+    <td>CHECKED_IN</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-31.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>47</td>
+    <td>Tolga Kurt</td>
+    <td>105 Standard Twin</td>
+    <td>2026-12-16</td>
+    <td>2026-12-19</td>
+    <td>CANCELLED</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-47.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>28</td>
+    <td>Sofia Rossi</td>
+    <td>303 Deluxe Garden View</td>
+    <td>2026-12-14</td>
+    <td>2026-12-19</td>
+    <td>CHECKED_OUT</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-28.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>27</td>
+    <td>Ayse Demir</td>
+    <td>102 Standard Double</td>
+    <td>2026-12-11</td>
+    <td>2026-12-13</td>
+    <td>CHECKED_OUT</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-27.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>26</td>
+    <td>Fatma Dogan</td>
+    <td>205 Triple</td>
+    <td>2026-12-07</td>
+    <td>2026-12-11</td>
+    <td>CHECKED_OUT</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-26.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>25</td>
+    <td>Burak Celik</td>
+    <td>001 Economy Single</td>
+    <td>2026-12-04</td>
+    <td>2026-12-06</td>
+    <td>CHECKED_OUT</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-25.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>24</td>
+    <td>James Miller</td>
+    <td>501 Honeymoon Suite</td>
+    <td>2026-11-29</td>
+    <td>2026-12-02</td>
+    <td>CHECKED_OUT</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-24.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>23</td>
+    <td>Elif Arslan</td>
+    <td>105 Standard Twin</td>
+    <td>2026-11-26</td>
+    <td>2026-11-28</td>
+    <td>CHECKED_OUT</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-23.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>22</td>
+    <td>Emre Sahin</td>
+    <td>106 Standard Single</td>
+    <td>2026-11-23</td>
+    <td>2026-11-24</td>
+    <td>CHECKED_OUT</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-22.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>21</td>
+    <td>Anna Schmidt</td>
+    <td>301 Deluxe Double</td>
+    <td>2026-11-20</td>
+    <td>2026-11-27</td>
+    <td>CHECKED_OUT</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-21.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>20</td>
+    <td>Zeynep Kaya</td>
+    <td>304 Family Room</td>
+    <td>2026-11-16</td>
+    <td>2026-11-21</td>
+    <td>CHECKED_OUT</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-20.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>19</td>
+    <td>Can Ozturk</td>
+    <td>203 Superior Twin</td>
+    <td>2026-11-11</td>
+    <td>2026-11-15</td>
+    <td>CHECKED_OUT</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-19.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>18</td>
+    <td>Ayse Demir</td>
+    <td>101 Standard Double</td>
+    <td>2026-11-08</td>
+    <td>2026-11-11</td>
+    <td>CHECKED_OUT</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-18.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>17</td>
+    <td>Mehmet Yasin Uzun</td>
+    <td>402 Suite</td>
+    <td>2026-11-04</td>
+    <td>2026-11-06</td>
+    <td>CHECKED_OUT</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-17.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>16</td>
+    <td>Mehmet Yasin Uzun</td>
+    <td>104 Standard Twin</td>
+    <td>2026-11-01</td>
+    <td>2026-11-03</td>
+    <td>CHECKED_OUT</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-16.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>15</td>
+    <td>Fatma Dogan</td>
+    <td>303 Deluxe Garden View</td>
+    <td>2026-10-29</td>
+    <td>2026-10-31</td>
+    <td>CHECKED_OUT</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-15.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>14</td>
+    <td>Ece Korkmaz</td>
+    <td>203 Superior Twin</td>
+    <td>2026-10-27</td>
+    <td>2026-10-30</td>
+    <td>CHECKED_OUT</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-14.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>13</td>
+    <td>Hakan Polat</td>
+    <td>106 Standard Single</td>
+    <td>2026-10-25</td>
+    <td>2026-10-26</td>
+    <td>CHECKED_OUT</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-13.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>12</td>
+    <td>Sofia Rossi</td>
+    <td>501 Honeymoon Suite</td>
+    <td>2026-10-23</td>
+    <td>2026-10-25</td>
+    <td>CHECKED_OUT</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-12.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>11</td>
+    <td>Can Ozturk</td>
+    <td>401 Junior Suite</td>
+    <td>2026-10-20</td>
+    <td>2026-10-24</td>
+    <td>CHECKED_OUT</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-11.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>10</td>
+    <td>Emre Sahin</td>
+    <td>205 Triple</td>
+    <td>2026-10-17</td>
+    <td>2026-10-19</td>
+    <td>CHECKED_OUT</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-10.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>9</td>
+    <td>Elif Arslan</td>
+    <td>101 Standard Double</td>
+    <td>2026-10-15</td>
+    <td>2026-10-18</td>
+    <td>CHECKED_OUT</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-9.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>8</td>
+    <td>Zeynep Kaya</td>
+    <td>402 Suite</td>
+    <td>2026-10-12</td>
+    <td>2026-10-14</td>
+    <td>CHECKED_OUT</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-8.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>7</td>
+    <td>Serkan Aydin</td>
+    <td>202 Superior Double</td>
+    <td>2026-10-09</td>
+    <td>2026-10-14</td>
+    <td>CHECKED_OUT</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-7.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>6</td>
+    <td>Onur Bulut</td>
+    <td>001 Economy Single</td>
+    <td>2026-10-06</td>
+    <td>2026-10-08</td>
+    <td>CHECKED_OUT</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-6.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>5</td>
+    <td>Merve Aslan</td>
+    <td>302 Deluxe Double</td>
+    <td>2026-10-03</td>
+    <td>2026-10-06</td>
+    <td>CHECKED_OUT</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-5.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>4</td>
+    <td>Tolga Kurt</td>
+    <td>105 Standard Twin</td>
+    <td>2026-10-01</td>
+    <td>2026-10-02</td>
+    <td>CHECKED_OUT</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-4.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>3</td>
+    <td>Gizem Yilmaz</td>
+    <td>304 Family Room</td>
+    <td>2026-09-27</td>
+    <td>2026-10-01</td>
+    <td>CHECKED_OUT</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-3.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>2</td>
+    <td>Burak Celik</td>
+    <td>201 Superior Double</td>
+    <td>2026-09-25</td>
+    <td>2026-09-27</td>
+    <td>CHECKED_OUT</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-2.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>1</td>
+    <td>Irem Sari</td>
+    <td>102 Standard Double</td>
+    <td>2026-09-22</td>
+    <td>2026-09-25</td>
+    <td>CHECKED_OUT</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-1.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  </tbody>
+</table>
+
+</main>
+<footer class="site-footer mt-4 py-3">
+  <div class="container d-flex align-items-center gap-3">
+    <img class="flex-shrink-0" src="../static/university.png" alt="Sivas University of Science and Technology" width="104" height="104">
+    <div>
+      <div class="team">Mehmet Yasin UZUN, Ömer Osman KARATAŞ</div>
+      SBTÜ Hotel, term project<br>
+      Computer Engineering<br>
+      Sivas University of Science and Technology
+    </div>
+  </div>
+</footer>
+<script src="../data.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>

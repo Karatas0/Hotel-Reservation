@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bookings | SBTÜ Hotel</title>
+  <link rel="icon" href="../static/logo.svg">
+  <link rel="stylesheet" href="../static/bootstrap.min.css">
+  <link rel="stylesheet" href="../static/style.css">
+  <link rel="stylesheet" href="../phone.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container d-flex flex-wrap align-items-center py-2">
+    <a class="brand me-4" href="front-desk.html"><img src="../static/logo.svg" alt="">SBTÜ Hotel</a>
+    <nav class="nav me-auto">
+      
+      <a class="nav-link" href="front-desk.html">Front Desk</a>
+      <a class="nav-link" href="search.html">New Booking</a>
+      <a class="nav-link" href="bookings.html">Bookings</a>
+      <a class="nav-link" href="rooms.html">Rooms</a>
+      <a class="nav-link" href="guests.html">Guests</a>
+      
+    </nav>
+    
+    <form class="d-flex align-items-center gap-3" action="../index.html">
+      <span>Omer Karatas (staff)</span>
+      <button class="btn btn-sm btn-outline-secondary">Logout</button>
+    </form>
+    
+  </div>
+</header>
+
+<main class="container py-4">
+  
+  
+<h1 class="h3">Bookings</h1>
+
+<p><a href="bookings.html">All</a> | <a href="bookings-pet.html">With a pet</a></p>
+
+<table class="table table-striped align-middle bg-white">
+  <thead><tr><th>#</th><th>Guest</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  
+  <tr>
+    <td>44</td>
+    <td>Sofia Rossi</td>
+    <td>501 Honeymoon Suite</td>
+    <td>2027-01-03</td>
+    <td>2027-01-07</td>
+    <td>CONFIRMED</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-44.html">Open</a>
+        <button class="btn btn-sm btn-outline-danger">Cancel</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>39</td>
+    <td>Can Ozturk</td>
+    <td>102 Standard Double</td>
+    <td>2026-12-26</td>
+    <td>2026-12-29</td>
+    <td>CONFIRMED</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-39.html">Open</a>
+        <button class="btn btn-sm btn-outline-danger">Cancel</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>36</td>
+    <td>Mehmet Yasin Uzun</td>
+    <td>101 Standard Double</td>
+    <td>2026-12-25</td>
+    <td>2026-12-28</td>
+    <td>CHECKED_IN</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-36.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>18</td>
+    <td>Ayse Demir</td>
+    <td>101 Standard Double</td>
+    <td>2026-11-08</td>
+    <td>2026-11-11</td>
+    <td>CHECKED_OUT</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-18.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>7</td>
+    <td>Serkan Aydin</td>
+    <td>202 Superior Double</td>
+    <td>2026-10-09</td>
+    <td>2026-10-14</td>
+    <td>CHECKED_OUT</td>
+    <td>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-7.html">Open</a>
+        
+      </form>
+    </td>
+  </tr>
+  
+  </tbody>
+</table>
+
+</main>
+<footer class="site-footer mt-4 py-3">
+  <div class="container d-flex align-items-center gap-3">
+    <img class="flex-shrink-0" src="../static/university.png" alt="Sivas University of Science and Technology" width="104" height="104">
+    <div>
+      <div class="team">Mehmet Yasin UZUN, Ömer Osman KARATAŞ</div>
+      SBTÜ Hotel, term project<br>
+      Computer Engineering<br>
+      Sivas University of Science and Technology
+    </div>
+  </div>
+</footer>
+<script src="../data.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>

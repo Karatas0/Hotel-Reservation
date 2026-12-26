@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile | SBTÜ Hotel</title>
+  <link rel="icon" href="../static/logo.svg">
+  <link rel="stylesheet" href="../static/bootstrap.min.css">
+  <link rel="stylesheet" href="../static/style.css">
+  <link rel="stylesheet" href="../phone.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container d-flex flex-wrap align-items-center py-2">
+    <a class="brand me-4" href="my-bookings.html"><img src="../static/logo.svg" alt="">SBTÜ Hotel</a>
+    <nav class="nav me-auto">
+      
+      <a class="nav-link" href="search.html">Search Rooms</a>
+      <a class="nav-link" href="my-bookings.html">My Bookings</a>
+      <a class="nav-link" href="profile.html">Profile</a>
+      
+    </nav>
+    
+    <form class="d-flex align-items-center gap-3" action="../index.html">
+      <span>Mehmet Yasin Uzun (guest)</span>
+      <button class="btn btn-sm btn-outline-secondary">Logout</button>
+    </form>
+    
+  </div>
+</header>
+
+<main class="container py-4">
+  
+  
+<h1 class="h3">My Profile</h1>
+<div class="row g-4">
+  <div class="col-md-6">
+    <form class="card card-body" method="post">
+      <h2 class="h5">My details</h2>
+      <label class="form-label" for="full_name">Full name</label>
+      <input class="form-control mb-3" id="full_name" name="full_name" type="text" autocomplete="name" value="Mehmet Yasin Uzun" required>
+      <label class="form-label" for="email">Email</label>
+      <input class="form-control mb-3" id="email" name="email" type="email" autocomplete="email" value="yasin.uzun@mail.example" required>
+      <label class="form-label" for="phone">Phone</label>
+      <input class="form-control mb-3" id="phone" name="phone" type="tel" autocomplete="tel" pattern="\+?([0-9] ?){10,15}" title="Only numbers, for example 0541 220 10 01" placeholder="0541 220 10 01" value="0541 220 10 01">
+      <div><button class="btn btn-dark">Save changes</button></div>
+    </form>
+  </div>
+  <div class="col-md-6">
+    <form class="card card-body" method="post">
+      <h2 class="h5">Change password</h2>
+      <label class="form-label" for="current_password">Current password</label>
+      <input class="form-control mb-3" id="current_password" name="current_password" type="password" autocomplete="current-password" required>
+      <label class="form-label" for="new_password">New password</label>
+      <input class="form-control" id="new_password" name="new_password" type="password" autocomplete="new-password" minlength="8" required>
+      <div class="form-text mb-3">At least 8 characters</div>
+      <label class="form-label" for="new_password_again">New password again</label>
+      <input class="form-control mb-3" id="new_password_again" name="new_password_again" type="password" autocomplete="new-password" minlength="8" required>
+      <div><button class="btn btn-dark">Change password</button></div>
+    </form>
+  </div>
+</div>
+
+</main>
+<footer class="site-footer mt-4 py-3">
+  <div class="container d-flex align-items-center gap-3">
+    <img class="flex-shrink-0" src="../static/university.png" alt="Sivas University of Science and Technology" width="104" height="104">
+    <div>
+      <div class="team">Mehmet Yasin UZUN, Ömer Osman KARATAŞ</div>
+      SBTÜ Hotel, term project<br>
+      Computer Engineering<br>
+      Sivas University of Science and Technology
+    </div>
+  </div>
+</footer>
+<script src="../data.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>

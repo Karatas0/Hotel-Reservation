@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Services | SBTÜ Hotel</title>
+  <link rel="icon" href="../static/logo.svg">
+  <link rel="stylesheet" href="../static/bootstrap.min.css">
+  <link rel="stylesheet" href="../static/style.css">
+  <link rel="stylesheet" href="../phone.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container d-flex flex-wrap align-items-center py-2">
+    <a class="brand me-4" href="rooms.html"><img src="../static/logo.svg" alt="">SBTÜ Hotel</a>
+    <nav class="nav me-auto">
+      
+      <a class="nav-link" href="room-types.html">Room Types</a>
+      <a class="nav-link" href="rooms.html">Rooms</a>
+      <a class="nav-link" href="services.html">Services</a>
+      <a class="nav-link" href="staff.html">Staff</a>
+      <a class="nav-link" href="bookings.html">Bookings</a>
+      <a class="nav-link" href="reports.html">Reports</a>
+      
+    </nav>
+    
+    <form class="d-flex align-items-center gap-3" action="../index.html">
+      <span>Selin Aksoy (admin)</span>
+      <button class="btn btn-sm btn-outline-secondary">Logout</button>
+    </form>
+    
+  </div>
+</header>
+
+<main class="container py-4">
+  
+  
+<h1 class="h3">Manage Services</h1>
+<form class="card card-body mb-4" method="post">
+  <div class="row g-3">
+    <div class="col-md-5">
+      <label class="form-label" for="service_name">Service name</label>
+      <input class="form-control" id="service_name" name="service_name" type="text" value="Minibar Package" required>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label" for="unit_price">Unit price</label>
+      <input class="form-control" id="unit_price" name="unit_price" type="number" step="0.01" value="350.00" required>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label" for="is_active">Active</label>
+      <select class="form-select" id="is_active" name="is_active">
+        <option value="true">Yes</option>
+        <option value="false" >No</option>
+      </select>
+    </div>
+  </div>
+  <div class="mt-3">
+    <button class="btn btn-dark">Save changes</button>
+  </div>
+</form>
+<table class="table table-striped align-middle bg-white">
+  <thead><tr><th>Service</th><th>Unit price</th><th>Active</th><th></th></tr></thead>
+  <tbody>
+  
+  <tr>
+    <td>DVD Rental</td>
+    <td>40.00</td>
+    <td>No</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="services-edit-17.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>Fax Service</td>
+    <td>25.00</td>
+    <td>No</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="services-edit-16.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>Room Decoration</td>
+    <td>900.00</td>
+    <td>Yes</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="services-edit-15.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>Pet Fee</td>
+    <td>300.00</td>
+    <td>Yes</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="services-edit-14.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>Minibar Package</td>
+    <td>350.00</td>
+    <td>Yes</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="services-edit-13.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>Parking (per night)</td>
+    <td>150.00</td>
+    <td>Yes</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="services-edit-12.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>City Tour</td>
+    <td>950.00</td>
+    <td>Yes</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="services-edit-11.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>Turkish Bath</td>
+    <td>750.00</td>
+    <td>Yes</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="services-edit-10.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>Spa Entrance</td>
+    <td>600.00</td>
+    <td>Yes</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="services-edit-9.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>Late Check-out</td>
+    <td>500.00</td>
+    <td>Yes</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="services-edit-8.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>Baby Cot</td>
+    <td>0.00</td>
+    <td>Yes</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="services-edit-7.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>Extra Bed</td>
+    <td>400.00</td>
+    <td>Yes</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="services-edit-6.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>Dry Cleaning (item)</td>
+    <td>120.00</td>
+    <td>Yes</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="services-edit-5.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>Laundry (per bag)</td>
+    <td>180.00</td>
+    <td>Yes</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="services-edit-4.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>Airport Transfer</td>
+    <td>800.00</td>
+    <td>Yes</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="services-edit-3.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>Half Board Dinner</td>
+    <td>450.00</td>
+    <td>Yes</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="services-edit-2.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>Breakfast Buffet</td>
+    <td>250.00</td>
+    <td>Yes</td>
+    <td class="text-end">
+      <form method="post" onsubmit="return confirm('Delete this record?')">
+        <a class="btn btn-sm btn-outline-secondary" href="services-edit-1.html">Edit</a>
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  
+  </tbody>
+</table>
+
+</main>
+<footer class="site-footer mt-4 py-3">
+  <div class="container d-flex align-items-center gap-3">
+    <img class="flex-shrink-0" src="../static/university.png" alt="Sivas University of Science and Technology" width="104" height="104">
+    <div>
+      <div class="team">Mehmet Yasin UZUN, Ömer Osman KARATAŞ</div>
+      SBTÜ Hotel, term project<br>
+      Computer Engineering<br>
+      Sivas University of Science and Technology
+    </div>
+  </div>
+</footer>
+<script src="../data.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>

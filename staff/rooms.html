@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rooms | SBTÜ Hotel</title>
+  <link rel="icon" href="../static/logo.svg">
+  <link rel="stylesheet" href="../static/bootstrap.min.css">
+  <link rel="stylesheet" href="../static/style.css">
+  <link rel="stylesheet" href="../phone.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container d-flex flex-wrap align-items-center py-2">
+    <a class="brand me-4" href="front-desk.html"><img src="../static/logo.svg" alt="">SBTÜ Hotel</a>
+    <nav class="nav me-auto">
+      
+      <a class="nav-link" href="front-desk.html">Front Desk</a>
+      <a class="nav-link" href="search.html">New Booking</a>
+      <a class="nav-link" href="bookings.html">Bookings</a>
+      <a class="nav-link" href="rooms.html">Rooms</a>
+      <a class="nav-link" href="guests.html">Guests</a>
+      
+    </nav>
+    
+    <form class="d-flex align-items-center gap-3" action="../index.html">
+      <span>Omer Karatas (staff)</span>
+      <button class="btn btn-sm btn-outline-secondary">Logout</button>
+    </form>
+    
+  </div>
+</header>
+
+<main class="container py-4">
+  
+  
+<h1 class="h3">Room Status</h1>
+<table class="table table-striped align-middle bg-white">
+  <thead><tr><th>Room</th><th>Floor</th><th>Type</th><th>Status</th><th>Change status</th></tr></thead>
+  <tbody>
+  
+  <tr>
+    <td>001</td>
+    <td>0</td>
+    <td>Economy Single</td>
+    <td>AVAILABLE</td>
+    <td>
+      
+      <form class="d-flex gap-2" method="post">
+        <select class="form-select form-select-sm w-auto" name="status" aria-label="New status">
+          
+          <option selected>AVAILABLE</option>
+          
+          <option >CLEANING</option>
+          
+          <option >MAINTENANCE</option>
+          
+        </select>
+        <button class="btn btn-sm btn-outline-secondary">Save</button>
+      </form>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td>002</td>
+    <td>0</td>
+    <td>Economy Single</td>
+    <td>MAINTENANCE</td>
+    <td>
+      
+      <form class="d-flex gap-2" method="post">
+        <select class="form-select form-select-sm w-auto" name="status" aria-label="New status">
+          
+          <option >AVAILABLE</option>
+          
+          <option >CLEANING</option>
+          
+          <option selected>MAINTENANCE</option>
+          
+        </select>
+        <button class="btn btn-sm btn-outline-secondary">Save</button>
+      </form>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td>101</td>
+    <td>1</td>
+    <td>Standard Double</td>
+    <td>OCCUPIED</td>
+    <td>
+      
+      Changes at check-out
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td>102</td>
+    <td>1</td>
+    <td>Standard Double</td>
+    <td>AVAILABLE</td>
+    <td>
+      
+      <form class="d-flex gap-2" method="post">
+        <select class="form-select form-select-sm w-auto" name="status" aria-label="New status">
+          
+          <option selected>AVAILABLE</option>
+          
+          <option >CLEANING</option>
+          
+          <option >MAINTENANCE</option>
+          
+        </select>
+        <button class="btn btn-sm btn-outline-secondary">Save</button>
+      </form>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td>103</td>
+    <td>1</td>
+    <td>Standard Double</td>
+    <td>CLEANING</td>
+    <td>
+      
+      <form class="d-flex gap-2" method="post">
+        <select class="form-select form-select-sm w-auto" name="status" aria-label="New status">
+          
+          <option >AVAILABLE</option>
+          
+          <option selected>CLEANING</option>
+          
+          <option >MAINTENANCE</option>
+          
+        </select>
+        <button class="btn btn-sm btn-outline-secondary">Save</button>
+      </form>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td>104</td>
+    <td>1</td>
+    <td>Standard Twin</td>
+    <td>OCCUPIED</td>
+    <td>
+      
+      Changes at check-out
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td>105</td>
+    <td>1</td>
+    <td>Standard Twin</td>
+    <td>AVAILABLE</td>
+    <td>
+      
+      <form class="d-flex gap-2" method="post">
+        <select class="form-select form-select-sm w-auto" name="status" aria-label="New status">
+          
+          <option selected>AVAILABLE</option>
+          
+          <option >CLEANING</option>
+          
+          <option >MAINTENANCE</option>
+          
+        </select>
+        <button class="btn btn-sm btn-outline-secondary">Save</button>
+      </form>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td>106</td>
+    <td>1</td>
+    <td>Standard Single</td>
+    <td>OCCUPIED</td>
+    <td>
+      
+      Changes at check-out
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td>107</td>
+    <td>1</td>
+    <td>Standard Single</td>
+    <td>AVAILABLE</td>
+    <td>
+      
+      <form class="d-flex gap-2" method="post">
+        <select class="form-select form-select-sm w-auto" name="status" aria-label="New status">
+          
+          <option selected>AVAILABLE</option>
+          
+          <option >CLEANING</option>
+          
+          <option >MAINTENANCE</option>
+          
+        </select>
+        <button class="btn btn-sm btn-outline-secondary">Save</button>
+      </form>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td>201</td>
+    <td>2</td>
+    <td>Superior Double</td>
+    <td>OCCUPIED</td>
+    <td>
+      
+      Changes at check-out
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td>202</td>
+    <td>2</td>
+    <td>Superior Double</td>
+    <td>AVAILABLE</td>
+    <td>
+      
+      <form class="d-flex gap-2" method="post">
+        <select class="form-select form-select-sm w-auto" name="status" aria-label="New status">
+          
+          <option selected>AVAILABLE</option>
+          
+          <option >CLEANING</option>
+          
+          <option >MAINTENANCE</option>
+          
+        </select>
+        <button class="btn btn-sm btn-outline-secondary">Save</button>
+      </form>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td>203</td>
+    <td>2</td>
+    <td>Superior Twin</td>
+    <td>OCCUPIED</td>
+    <td>
+      
+      Changes at check-out
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td>204</td>
+    <td>2</td>
+    <td>Superior Twin</td>
+    <td>CLEANING</td>
+    <td>
+      
+      <form class="d-flex gap-2" method="post">
+        <select class="form-select form-select-sm w-auto" name="status" aria-label="New status">
+          
+          <option >AVAILABLE</option>
+          
+          <option selected>CLEANING</option>
+          
+          <option >MAINTENANCE</option>
+          
+        </select>
+        <button class="btn btn-sm btn-outline-secondary">Save</button>
+      </form>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td>205</td>
+    <td>2</td>
+    <td>Triple</td>
+    <td>AVAILABLE</td>
+    <td>
+      
+      <form class="d-flex gap-2" method="post">
+        <select class="form-select form-select-sm w-auto" name="status" aria-label="New status">
+          
+          <option selected>AVAILABLE</option>
+          
+          <option >CLEANING</option>
+          
+          <option >MAINTENANCE</option>
+          
+        </select>
+        <button class="btn btn-sm btn-outline-secondary">Save</button>
+      </form>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td>206</td>
+    <td>2</td>
+    <td>Triple</td>
+    <td>OCCUPIED</td>
+    <td>
+      
+      Changes at check-out
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td>301</td>
+    <td>3</td>
+    <td>Deluxe Double</td>
+    <td>OCCUPIED</td>
+    <td>
+      
+      Changes at check-out
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td>302</td>
+    <td>3</td>
+    <td>Deluxe Double</td>
+    <td>AVAILABLE</td>
+    <td>
+      
+      <form class="d-flex gap-2" method="post">
+        <select class="form-select form-select-sm w-auto" name="status" aria-label="New status">
+          
+          <option selected>AVAILABLE</option>
+          
+          <option >CLEANING</option>
+          
+          <option >MAINTENANCE</option>
+          
+        </select>
+        <button class="btn btn-sm btn-outline-secondary">Save</button>
+      </form>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td>303</td>
+    <td>3</td>
+    <td>Deluxe Garden View</td>
+    <td>AVAILABLE</td>
+    <td>
+      
+      <form class="d-flex gap-2" method="post">
+        <select class="form-select form-select-sm w-auto" name="status" aria-label="New status">
+          
+          <option selected>AVAILABLE</option>
+          
+          <option >CLEANING</option>
+          
+          <option >MAINTENANCE</option>
+          
+        </select>
+        <button class="btn btn-sm btn-outline-secondary">Save</button>
+      </form>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td>304</td>
+    <td>3</td>
+    <td>Family Room</td>
+    <td>OCCUPIED</td>
+    <td>
+      
+      Changes at check-out
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td>305</td>
+    <td>3</td>
+    <td>Family Room</td>
+    <td>AVAILABLE</td>
+    <td>
+      
+      <form class="d-flex gap-2" method="post">
+        <select class="form-select form-select-sm w-auto" name="status" aria-label="New status">
+          
+          <option selected>AVAILABLE</option>
+          
+          <option >CLEANING</option>
+          
+          <option >MAINTENANCE</option>
+          
+        </select>
+        <button class="btn btn-sm btn-outline-secondary">Save</button>
+      </form>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td>306</td>
+    <td>3</td>
+    <td>Connected Family</td>
+    <td>MAINTENANCE</td>
+    <td>
+      
+      <form class="d-flex gap-2" method="post">
+        <select class="form-select form-select-sm w-auto" name="status" aria-label="New status">
+          
+          <option >AVAILABLE</option>
+          
+          <option >CLEANING</option>
+          
+          <option selected>MAINTENANCE</option>
+          
+        </select>
+        <button class="btn btn-sm btn-outline-secondary">Save</button>
+      </form>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td>401</td>
+    <td>4</td>
+    <td>Junior Suite</td>
+    <td>AVAILABLE</td>
+    <td>
+      
+      <form class="d-flex gap-2" method="post">
+        <select class="form-select form-select-sm w-auto" name="status" aria-label="New status">
+          
+          <option selected>AVAILABLE</option>
+          
+          <option >CLEANING</option>
+          
+          <option >MAINTENANCE</option>
+          
+        </select>
+        <button class="btn btn-sm btn-outline-secondary">Save</button>
+      </form>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td>402</td>
+    <td>4</td>
+    <td>Suite</td>
+    <td>AVAILABLE</td>
+    <td>
+      
+      <form class="d-flex gap-2" method="post">
+        <select class="form-select form-select-sm w-auto" name="status" aria-label="New status">
+          
+          <option selected>AVAILABLE</option>
+          
+          <option >CLEANING</option>
+          
+          <option >MAINTENANCE</option>
+          
+        </select>
+        <button class="btn btn-sm btn-outline-secondary">Save</button>
+      </form>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td>501</td>
+    <td>5</td>
+    <td>Honeymoon Suite</td>
+    <td>AVAILABLE</td>
+    <td>
+      
+      <form class="d-flex gap-2" method="post">
+        <select class="form-select form-select-sm w-auto" name="status" aria-label="New status">
+          
+          <option selected>AVAILABLE</option>
+          
+          <option >CLEANING</option>
+          
+          <option >MAINTENANCE</option>
+          
+        </select>
+        <button class="btn btn-sm btn-outline-secondary">Save</button>
+      </form>
+      
+    </td>
+  </tr>
+  
+  </tbody>
+</table>
+
+</main>
+<footer class="site-footer mt-4 py-3">
+  <div class="container d-flex align-items-center gap-3">
+    <img class="flex-shrink-0" src="../static/university.png" alt="Sivas University of Science and Technology" width="104" height="104">
+    <div>
+      <div class="team">Mehmet Yasin UZUN, Ömer Osman KARATAŞ</div>
+      SBTÜ Hotel, term project<br>
+      Computer Engineering<br>
+      Sivas University of Science and Technology
+    </div>
+  </div>
+</footer>
+<script src="../data.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>
