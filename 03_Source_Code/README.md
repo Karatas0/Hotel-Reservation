@@ -1,4 +1,4 @@
-# SBTÜ Otel, Hotel Booking System
+# SBTÜ Hotel, Hotel Booking System
 
 Team: Mehmet Yasin UZUN, Ömer Osman KARATAŞ
 
