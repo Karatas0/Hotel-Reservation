@@ -1,5 +1,7 @@
--- Hotel Booking System, Week 1 schema (PostgreSQL 16)
+-- Hotel Booking System, Week 2 schema (PostgreSQL 16)
 -- Team: Mehmet Yasin UZUN, Omer Osman Karatas
+
+SET client_min_messages = warning;
 
 DROP TABLE IF EXISTS payments CASCADE;
 DROP TABLE IF EXISTS booking_services CASCADE;

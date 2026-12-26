@@ -12,5 +12,5 @@ Team: Mehmet Yasin UZUN, Ömer Osman KARATAŞ
 |------|---------------|
 | `docs/week1/01_ERD_Diagram.pdf` | Tables and relations |
 | `docs/week1/02_Data_Dictionary_and_3NF.pdf` | Every column, 3NF check, screens and tables |
-| `03_schema.sql` | Creates the tables in PostgreSQL 16 |
+| `01_schema_updated.sql` | Creates the tables in PostgreSQL 16 |
 | `docs/week1/04_Wireframes_and_JAD_Log.pdf` | Screens and review log |
