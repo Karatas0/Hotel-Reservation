@@ -1,12 +1,12 @@
 Bookings: 200050
 
 Monthly revenue and change from the month before
-    2021-10-01  14973900.00  None
-    2021-11-01  18614700.00  3640800.00
-    2021-12-01  22521900.00  3907200.00
-    2022-01-01  21090000.00  -1431900.00
-    2022-02-01  19691400.00  -1398600.00
-  PostgreSQL 81.0 ms, DuckDB 10.4 ms, same result: True
+    2021-10-01  13764000.00  None
+    2021-11-01  19080900.00  5316900.00
+    2021-12-01  21789300.00  2708400.00
+    2022-01-01  21911400.00  122100.00
+    2022-02-01  19136400.00  -2775000.00
+  PostgreSQL 58.6 ms, DuckDB 10.8 ms, same result: True
 
 Bookings, nights and revenue by room type
     ALL ROOMS  200046  600150  1230348200.00
@@ -14,4 +14,4 @@ Bookings, nights and revenue by room type
     Deluxe Double  16670  50017  122540600.00
     Triple  16669  50009  112520000.00
     Superior Twin  16671  50007  102512950.00
-  PostgreSQL 96.8 ms, DuckDB 14.4 ms, same result: True
+  PostgreSQL 73.1 ms, DuckDB 12.2 ms, same result: True
