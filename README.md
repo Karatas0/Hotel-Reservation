@@ -6,7 +6,7 @@ Team: Mehmet Yasin UZUN, Ömer Osman KARATAŞ
 
 ![Home page](docs/home.png)
 
-PostgreSQL 16, Python (Flask), Bootstrap 5. How to run it: [03_Source_Code/README.md](03_Source_Code/README.md)
+PostgreSQL 16, Python (Flask), Bootstrap 5. How to run it: `python start.py` inside `03_Source_Code`. Details: [03_Source_Code/README.md](03_Source_Code/README.md)
 
 | Folder or file | What is in it |
 |----------------|---------------|

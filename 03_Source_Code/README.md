@@ -4,44 +4,34 @@ Team: Mehmet Yasin UZUN, Ömer Osman KARATAŞ
 
 PostgreSQL 16, Python 3 (Flask, psycopg2), Bootstrap 5.
 
-## Setup
+## Run
 
-You need Docker Desktop and Python 3.10 or newer. Run every command inside `03_Source_Code`.
+You need Docker Desktop and Python 3.10 or newer. Open a terminal inside `03_Source_Code` and run:
 
-1. Create the settings file. Then open `.env` and change the three passwords and `SECRET_KEY`.
+```powershell
+python start.py
+```
 
-   ```powershell
-   Copy-Item .env.example .env
-   ```
+The website opens at http://127.0.0.1:5000. Use the same command every time. Your bookings are kept.
 
-2. Start PostgreSQL.
+| Step | What `start.py` does |
+|------|----------------------|
+| 1. Settings | Creates `.env` with random passwords, if there is no `.env` |
+| 2. Database | Starts Docker Desktop if it is closed, then PostgreSQL. The first time it also creates the tables, the sample data, the views, the indexes and the roles |
+| 3. Python packages | Creates `.venv` and installs `requirements.txt` |
+| 4. Website | Starts Flask and opens the browser |
 
-   ```powershell
-   docker compose up -d --wait
-   ```
+To delete your changes and get fresh sample data for today:
 
-3. Create the tables, the sample data, the views, the indexes and the roles. Running it again resets the data.
+```powershell
+python start.py --reset
+```
 
-   ```powershell
-   docker compose exec db psql -U postgres -d hotel -v ON_ERROR_STOP=1 -q -f /sql/schema.sql -f /sql/seed.sql -f /sql/views_procedures_triggers.sql -f /sql/indexes_and_rbac.sql
-   ```
-
-4. Install the packages.
-
-   ```powershell
-   python -m venv .venv
-   .venv\Scripts\python -m pip install -r requirements.txt
-   ```
-
-5. Start the application and open http://127.0.0.1:5000
-
-   ```powershell
-   .venv\Scripts\python -m flask --app hotel run
-   ```
+To stop, press `Ctrl+C`. The database stops with `docker compose stop`.
 
 ## Tests
 
-Transaction tests. Run them right after step 3. They do not change the data.
+Transaction tests. Run them after `python start.py --reset`. They do not change the data.
 
 ```powershell
 docker compose exec db psql -U postgres -d hotel -f /sql/transactions_test.sql
@@ -83,6 +73,7 @@ All sample accounts use the password `Hotel2026!`.
 
 | File                  | What it does                                          |
 |-----------------------|-------------------------------------------------------|
+| `start.py`            | Starts everything with one command                    |
 | `hotel/__init__.py`   | Creates the application                               |
 | `hotel/db.py`         | Connects to PostgreSQL, runs SQL, shows error messages |
 | `hotel/auth.py`       | Login, register, logout and role check                |
