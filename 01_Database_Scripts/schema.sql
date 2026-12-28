@@ -20,8 +20,7 @@ CREATE TABLE users (
     email          VARCHAR(120) NOT NULL UNIQUE,
     password_hash  VARCHAR(255) NOT NULL,
     phone          VARCHAR(20),
-    role           VARCHAR(10)  NOT NULL DEFAULT 'GUEST' CHECK (role IN ('ADMIN', 'STAFF', 'GUEST')),
-    created_at     TIMESTAMPTZ  NOT NULL DEFAULT now()
+    role           VARCHAR(10)  NOT NULL DEFAULT 'GUEST' CHECK (role IN ('ADMIN', 'STAFF', 'GUEST'))
 );
 
 CREATE TABLE room_types (
@@ -51,7 +50,6 @@ CREATE TABLE bookings (
     booking_status    VARCHAR(12)   NOT NULL DEFAULT 'CONFIRMED'
                       CHECK (booking_status IN ('CONFIRMED', 'CHECKED_IN', 'CHECKED_OUT', 'CANCELLED')),
     preferences       JSONB         NOT NULL DEFAULT '{}',
-    created_at        TIMESTAMPTZ   NOT NULL DEFAULT now(),
     CHECK (check_out_date > check_in_date),
     CONSTRAINT no_double_booking EXCLUDE USING gist (
         room_id WITH =,
@@ -71,8 +69,7 @@ CREATE TABLE booking_services (
     booking_id             INTEGER       NOT NULL REFERENCES bookings ON DELETE CASCADE ON UPDATE CASCADE,
     service_id             INTEGER       NOT NULL REFERENCES services ON DELETE RESTRICT ON UPDATE CASCADE,
     quantity               SMALLINT      NOT NULL DEFAULT 1 CHECK (quantity > 0),
-    unit_price_at_booking  DECIMAL(10,2) NOT NULL CHECK (unit_price_at_booking >= 0),
-    added_at               TIMESTAMPTZ   NOT NULL DEFAULT now()
+    unit_price_at_booking  DECIMAL(10,2) NOT NULL CHECK (unit_price_at_booking >= 0)
 );
 
 CREATE TABLE payments (
