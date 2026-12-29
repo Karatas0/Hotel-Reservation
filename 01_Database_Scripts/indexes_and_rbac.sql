@@ -35,6 +35,9 @@ $$;
 ALTER ROLE hotel_app PASSWORD :'app_password';
 ALTER ROLE hotel_readonly PASSWORD :'readonly_password';
 
+-- One transaction, so an open website never loses its rights in between
+BEGIN;
+
 REVOKE ALL ON ALL TABLES IN SCHEMA public FROM PUBLIC, hotel_app, hotel_readonly;
 REVOKE ALL ON PROCEDURE check_out_booking FROM PUBLIC;
 
@@ -46,3 +49,5 @@ GRANT EXECUTE ON PROCEDURE check_out_booking TO hotel_app;
 
 GRANT SELECT ON bookings, rooms, room_types, services, booking_services, payments TO hotel_readonly;
 GRANT SELECT ON monthly_revenue, service_ranking TO hotel_readonly;
+
+COMMIT;
