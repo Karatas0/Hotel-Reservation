@@ -20,7 +20,8 @@ CREATE TABLE users (
     email          VARCHAR(120) NOT NULL UNIQUE CHECK (email ~ '^[a-z0-9._+-]+@([a-z0-9-]+\.)+[a-z]{2,}$'),
     password_hash  VARCHAR(255) NOT NULL,
     phone          VARCHAR(20)  NOT NULL
-                   CHECK (phone ~ '^(0 5[0-9]{2} [0-9]{3} [0-9]{2} [0-9]{2}|\+[1-9][0-9]{7,14})$'),
+                   CONSTRAINT phone_with_country_code
+                   CHECK (phone ~ '^(\+90 5[0-9]{2} [0-9]{3} [0-9]{2} [0-9]{2}|\+(?!90 )[1-9][0-9]{0,3} [0-9]{6,12})$'),
     role           VARCHAR(10)  NOT NULL DEFAULT 'GUEST' CHECK (role IN ('ADMIN', 'STAFF', 'GUEST'))
 );
 

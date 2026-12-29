@@ -101,7 +101,7 @@ The browser, the application and the database check the same rules.
 |-------|------|
 | Name | Name and surname, only letters |
 | Email | `name@mail.com`, unique |
-| Phone | `0 5xx xxx xx xx`. The spaces are added while typing. Foreign numbers start with `+` and the country code |
+| Phone | Country and number. It is saved with the country code: `+90 5xx xxx xx xx` or `+49 15112345678` |
 | Password | 8 to 64 characters, no spaces. At least one capital letter, one small letter, one number and one special character |
 | Check-in time | Required. Check-out is at the same time |
 | Room number | 3 or 4 digits, unique |
@@ -140,5 +140,6 @@ Two bookings of the same room are compared with date and time. If check-out is a
 | `hotel/booking.py`    | Free rooms as JSON (`/api/rooms`), book, cancel, check-in, check-out |
 | `hotel/static/rooms.js` | Gets the free rooms with `fetch` and draws the hotel |
 | `hotel/static/stay.js` | Moves check-out to the next day when check-in is changed |
-| `hotel/static/phone.js` | Adds the spaces to the phone number while typing |
+| `hotel/static/phone.js` | Formats the phone number for the chosen country |
+| `hotel/countries.py` | Countries and their phone codes |
 | `hotel/templates/`    | HTML pages                                            |

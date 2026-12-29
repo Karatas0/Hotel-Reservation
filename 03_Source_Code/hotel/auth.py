@@ -6,6 +6,7 @@ from flask import Blueprint, abort, flash, g, redirect, render_template, request
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from . import db
+from .countries import COUNTRIES
 
 bp = Blueprint("auth", __name__)
 
@@ -13,8 +14,8 @@ RULES = {
     "full_name": (r"[A-Za-zÀ-ž]+([ .'\-]+[A-Za-zÀ-ž]+)+", "Please write the name and surname, only with letters."),
     "email": (r"[A-Za-z0-9._+\-]+@([A-Za-z0-9\-]+\.)+[A-Za-z]{2,}", "Please write a correct email, for example name@mail.com."),
     "phone": (
-        r"0 5[0-9]{2} [0-9]{3} [0-9]{2} [0-9]{2}|\+[1-9][0-9]{7,14}",
-        "Please write the phone as 0 5xx xxx xx xx. Foreign numbers start with + and the country code.",
+        r"\+90 5[0-9]{2} [0-9]{3} [0-9]{2} [0-9]{2}|\+(?!90 )[1-9][0-9]{0,3} [0-9]{6,12}",
+        "Please choose your country and write your phone number. A number in Türkiye is like 5xx xxx xx xx.",
     ),
     "password": (
         r"(?=.*[A-ZÇĞİÖŞÜ])(?=.*[a-zçğıöşü])(?=.*[0-9])(?=.*[^A-Za-zÀ-ž0-9\s])\S{8,64}",
@@ -28,7 +29,11 @@ RULES = {
 
 
 def field(name):
-    return request.form.get(name, "").replace("\x00", "").strip() or None
+    text = request.form.get(name, "").replace("\x00", "").strip()
+    if name == "phone":
+        code = request.form.get("country_code")
+        text = f"{code} {text}" if code in COUNTRIES else ""
+    return text or None
 
 
 def is_valid(*names):
@@ -66,7 +71,7 @@ def role_required(*roles):
 
 @bp.app_context_processor
 def add_rules():
-    return {"rules": RULES}
+    return {"rules": RULES, "countries": COUNTRIES}
 
 
 @bp.before_app_request

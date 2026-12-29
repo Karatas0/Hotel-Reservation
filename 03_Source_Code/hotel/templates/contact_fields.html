@@ -8,6 +8,14 @@
 </div>
 <div class="{{ column }}">
   <label class="form-label" for="phone">Phone</label>
-  <input class="form-control" id="phone" name="phone" type="tel" maxlength="20" autocomplete="tel" pattern="{{ rules.phone[0] }}" title="{{ rules.phone[1] }}" placeholder="0 5xx xxx xx xx" value="{{ form.phone }}" required>
+  {% set code, number = (form.country_code, form.phone) if form.country_code else (form.phone or '+90 ').split(' ', 1) %}
+  <div class="input-group">
+    <select class="form-select" id="country_code" name="country_code" aria-label="Country">
+      {% for country_code, country in countries.items() %}
+      <option value="{{ country_code }}"{% if country_code == code %} selected{% endif %}>{{ country }} ({{ country_code }})</option>
+      {% endfor %}
+    </select>
+    <input class="form-control" id="phone" name="phone" type="tel" maxlength="20" autocomplete="tel" title="{{ rules.phone[1] }}" value="{{ number }}" required>
+  </div>
 </div>
 <script src="{{ url_for('static', filename='phone.js') }}" defer></script>
