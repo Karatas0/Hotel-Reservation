@@ -19,7 +19,7 @@
       <input class="form-control mb-3" id="current_password" name="current_password" type="password" maxlength="64" autocomplete="current-password" required>
       <label class="form-label" for="new_password">New password</label>
       <input class="form-control" id="new_password" name="new_password" type="password" maxlength="64" autocomplete="new-password" minlength="8" pattern="{{ rules.password[0] }}" title="{{ rules.password[1] }}" required>
-      <div class="form-text mb-3">At least 8 characters, no spaces</div>
+      <div class="form-text mb-3">{{ rules.password[1] }}</div>
       <label class="form-label" for="new_password_again">New password again</label>
       <input class="form-control mb-3" id="new_password_again" name="new_password_again" type="password" maxlength="64" autocomplete="new-password" minlength="8" pattern="{{ rules.password[0] }}" title="{{ rules.password[1] }}" required>
       <div><button class="btn btn-dark">Change password</button></div>
