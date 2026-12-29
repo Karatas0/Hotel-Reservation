@@ -23,7 +23,7 @@ def front_desk():
     )
     available = db.fetch_one("SELECT COUNT(*) FROM rooms WHERE status = 'AVAILABLE'")
     cleaning = db.fetch_one("SELECT COUNT(*) FROM rooms WHERE status = 'CLEANING'")
-    rows = db.fetch_all("SELECT * FROM front_desk_today ORDER BY type, room_number")
+    rows = db.fetch_all("SELECT * FROM front_desk_today ORDER BY type, time, room_number")
     return render_template(
         "front_desk.html",
         arrivals=arrivals["count"],
@@ -45,7 +45,7 @@ def bookings():
            JOIN rooms r ON r.room_id = b.room_id
            JOIN room_types rt ON rt.room_type_id = r.room_type_id
            WHERE b.preferences @> %s
-           ORDER BY b.check_in_date DESC""",
+           ORDER BY b.check_in_date DESC, b.check_in_time DESC""",
         (Json(wanted),),
     )
     return render_template("bookings.html", rows=rows, title="Bookings")
@@ -120,7 +120,7 @@ def update_booking_service(booking_id, item_id):
     db.execute(
         "UPDATE booking_services SET quantity = %s WHERE booking_service_id = %s AND booking_id = %s",
         (field("quantity"), item_id, booking_id),
-        "Quantity updated.",
+        "The number is changed.",
     )
     return redirect(url_for("staff.booking_detail", booking_id=booking_id))
 

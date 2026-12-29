@@ -101,10 +101,15 @@ def start_database():
 
 
 def load_tables(reset):
-    answer = subprocess.run(
-        PSQL + ["-At", "-c", "SELECT to_regclass('bookings')"], cwd=FOLDER, check=True, capture_output=True, text=True
-    )
-    if reset or not answer.stdout.strip():
+    question = "SELECT column_name FROM information_schema.columns WHERE table_name = 'bookings'"
+    answer = subprocess.run(PSQL + ["-At", "-c", question], cwd=FOLDER, check=True, capture_output=True, text=True)
+    columns = answer.stdout.split()
+    if columns and "check_in_time" not in columns and not reset:
+        sys.exit(
+            "The tables are from an older version. Run: python start.py --reset\n"
+            "This deletes the bookings and accounts you added and loads the sample data again."
+        )
+    if reset or not columns:
         run(
             *PSQL, "-f", "/sql/schema.sql", "-f", "/sql/seed.sql",
             "-f", "/sql/views_procedures_triggers.sql", "-f", "/sql/demo_data.sql",

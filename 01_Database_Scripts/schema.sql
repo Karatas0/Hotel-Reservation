@@ -46,6 +46,7 @@ CREATE TABLE bookings (
     guest_id          INTEGER       NOT NULL REFERENCES users ON DELETE RESTRICT ON UPDATE CASCADE,
     room_id           INTEGER       NOT NULL REFERENCES rooms ON DELETE RESTRICT ON UPDATE CASCADE,
     check_in_date     DATE          NOT NULL,
+    check_in_time     TIME          NOT NULL,
     check_out_date    DATE          NOT NULL,
     total_room_price  DECIMAL(10,2) NOT NULL CHECK (total_room_price >= 0),
     booking_status    VARCHAR(12)   NOT NULL DEFAULT 'CONFIRMED'
@@ -54,7 +55,7 @@ CREATE TABLE bookings (
     CHECK (check_out_date > check_in_date),
     CONSTRAINT no_double_booking EXCLUDE USING gist (
         room_id WITH =,
-        daterange(check_in_date, check_out_date) WITH &&
+        tsrange(check_in_date + check_in_time, check_out_date + check_in_time) WITH &&
     ) WHERE (booking_status IN ('CONFIRMED', 'CHECKED_IN'))
 );
 

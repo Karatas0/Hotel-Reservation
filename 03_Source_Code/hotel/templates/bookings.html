@@ -13,8 +13,8 @@
     <td>{{ row.booking_id }}</td>
     {% if g.user.role != 'GUEST' %}<td>{{ row.full_name }}</td>{% endif %}
     <td>{{ row.room_number }} {{ row.type_name }}</td>
-    <td>{{ row.check_in_date }}</td>
-    <td>{{ row.check_out_date }}</td>
+    <td>{{ row.check_in_date }} {{ row.check_in_time.strftime('%H:%M') }}</td>
+    <td>{{ row.check_out_date }} {{ row.check_in_time.strftime('%H:%M') }}</td>
     <td>{{ row.booking_status }}</td>
     <td>
       <form method="post" action="{{ url_for('booking.cancel', booking_id=row.booking_id) }}" onsubmit="return confirm('Cancel this booking?')">

@@ -16,7 +16,7 @@ def my_bookings():
            JOIN rooms r ON r.room_id = b.room_id
            JOIN room_types rt ON rt.room_type_id = r.room_type_id
            WHERE b.guest_id = %s
-           ORDER BY b.check_in_date DESC""",
+           ORDER BY b.check_in_date DESC, b.check_in_time DESC""",
         (g.user["user_id"],),
     )
     return render_template("bookings.html", rows=rows, title="My Bookings")
@@ -48,7 +48,7 @@ def change_password():
     user = db.fetch_one("SELECT password_hash FROM users WHERE user_id = %s", (g.user["user_id"],))
     new_password = request.form.get("new_password", "")
     if not check_password_hash(user["password_hash"], request.form.get("current_password", "")):
-        flash("Your current password is wrong.", "danger")
+        flash("Your old password is wrong.", "danger")
     elif password_is_valid(new_password, request.form.get("new_password_again", "")):
         db.execute(
             "UPDATE users SET password_hash = %s WHERE user_id = %s",

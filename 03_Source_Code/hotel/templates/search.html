@@ -1,12 +1,16 @@
 {% extends 'base.html' %}
 {% block title %}Search Rooms{% endblock %}
 {% block content %}
-<h1 class="h3">Search Available Rooms</h1>
+<h1 class="h3">Search Rooms</h1>
 <form class="card card-body mb-3" id="search">
   <div class="row g-3 align-items-end">
-    <div class="col-6 col-md-3">
+    <div class="col-7 col-md-3">
       <label class="form-label" for="check_in">Check-in</label>
       <input class="form-control" id="check_in" name="check_in" type="date" value="{{ check_in }}" required>
+    </div>
+    <div class="col-5 col-md-2">
+      <label class="form-label" for="check_in_time">Check-in time</label>
+      <input class="form-control" id="check_in_time" name="check_in_time" type="time" value="{{ check_in_time }}" required>
     </div>
     <div class="col-6 col-md-3">
       <label class="form-label" for="check_out">Check-out</label>
@@ -18,8 +22,10 @@
     </div>
     <div class="col-6 col-md-2"><button class="btn btn-dark w-100">Search</button></div>
   </div>
+  <div class="form-text">One day is 24 hours, so check-out is at the same time as check-in. If you leave later, a new day starts and one more day is added to the price.</div>
 </form>
 <p id="result" role="status" class="mb-2"></p>
 {% include 'hotel_plan.html' %}
+<script src="{{ url_for('static', filename='stay.js') }}"></script>
 <script src="{{ url_for('static', filename='rooms.js') }}"></script>
 {% endblock %}

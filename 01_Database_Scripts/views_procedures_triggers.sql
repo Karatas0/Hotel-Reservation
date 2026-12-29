@@ -7,25 +7,43 @@ WITH service_totals AS (
     SELECT booking_id, SUM(quantity * unit_price_at_booking) AS service_total
     FROM booking_services
     GROUP BY booking_id
+),
+stays AS (
+    SELECT b.booking_id,
+           b.check_out_date - b.check_in_date AS days,
+           (b.total_room_price / (b.check_out_date - b.check_in_date))::DECIMAL(10,2) AS day_price,
+           CASE WHEN b.booking_status IN ('CHECKED_IN', 'CHECKED_OUT')
+                THEN GREATEST(0, CEIL(EXTRACT(EPOCH FROM COALESCE(p.payment_date, now())
+                                                         - (b.check_out_date + b.check_in_time)) / 86400))::INTEGER
+                ELSE 0 END AS late_days,
+           p.payment_method,
+           p.payment_date
+    FROM bookings b
+    LEFT JOIN payments p ON p.booking_id = b.booking_id
 )
 SELECT b.booking_id,
+       st.days,
+       st.day_price,
        b.total_room_price,
+       st.late_days,
+       st.late_days * st.day_price AS late_fee,
        COALESCE(s.service_total, 0) AS service_total,
-       b.total_room_price + COALESCE(s.service_total, 0) AS total,
-       p.payment_method,
-       p.payment_date
+       b.total_room_price + st.late_days * st.day_price + COALESCE(s.service_total, 0) AS total,
+       st.payment_method,
+       st.payment_date
 FROM bookings b
-LEFT JOIN service_totals s ON s.booking_id = b.booking_id
-LEFT JOIN payments p ON p.booking_id = b.booking_id;
+JOIN stays st ON st.booking_id = b.booking_id
+LEFT JOIN service_totals s ON s.booking_id = b.booking_id;
 
 CREATE OR REPLACE VIEW front_desk_today AS
 SELECT b.booking_id,
        u.full_name,
        r.room_number,
        CASE WHEN b.booking_status = 'CONFIRMED' THEN 'Arrival'
-            WHEN b.check_out_date < CURRENT_DATE THEN 'Overdue'
+            WHEN b.check_out_date + b.check_in_time < LOCALTIMESTAMP THEN 'Late'
             ELSE 'Departure' END AS type,
-       b.preferences -> 'arrival' ->> 'time' AS arrival_time,
+       b.check_in_time AS time,
+       b.preferences ->> 'pet' AS pet,
        i.total
 FROM bookings b
 JOIN users u ON u.user_id = b.guest_id

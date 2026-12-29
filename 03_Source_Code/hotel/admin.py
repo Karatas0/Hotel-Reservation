@@ -215,7 +215,7 @@ def reports():
     room_types = db.fetch_all(
         """SELECT rt.type_name,
                   COUNT(*) AS bookings,
-                  SUM(b.check_out_date - b.check_in_date) AS nights,
+                  SUM(b.check_out_date - b.check_in_date) AS days,
                   SUM(b.total_room_price) AS revenue
            FROM bookings b
            JOIN rooms r ON r.room_id = b.room_id

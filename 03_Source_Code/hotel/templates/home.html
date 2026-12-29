@@ -7,30 +7,35 @@
       <h1>A quiet room in the middle of Sivas</h1>
       <p class="mb-4">Choose your dates and see which rooms are free. You only need an account when you book.</p>
       <form class="row g-2 align-items-end" action="{{ url_for('booking.search') }}">
-        <div class="col-sm-4">
+        <div class="col-7 col-sm-4">
           <label class="form-label" for="check_in">Check-in</label>
           <input class="form-control" id="check_in" name="check_in" type="date" value="{{ today }}" required>
         </div>
-        <div class="col-sm-4">
+        <div class="col-5 col-sm-4">
+          <label class="form-label" for="check_in_time">Check-in time</label>
+          <input class="form-control" id="check_in_time" name="check_in_time" type="time" value="{{ arrival }}" required>
+        </div>
+        <div class="col-7 col-sm-4">
           <label class="form-label" for="check_out">Check-out</label>
           <input class="form-control" id="check_out" name="check_out" type="date" value="{{ tomorrow }}" required>
         </div>
-        <div class="col-sm-2">
+        <div class="col-5 col-sm-4">
           <label class="form-label" for="people">Guests</label>
           <input class="form-control" id="people" name="people" type="number" max="20" min="1" value="2" required>
         </div>
-        <div class="col-sm-2"><button class="btn btn-light w-100">Search</button></div>
+        <div class="col-12 col-sm-4"><button class="btn btn-light w-100">Search</button></div>
       </form>
     </div>
   </div>
 </section>
+<script src="{{ url_for('static', filename='stay.js') }}"></script>
 {% endblock %}
 {% block content %}
 <div class="row g-4 py-3">
   <div class="col-lg-8">
     <h2 class="h3">Free tonight</h2>
     <table class="table align-middle bg-white">
-      <thead><tr><th>Room</th><th>Guests</th><th>Free</th><th class="text-end">One night</th></tr></thead>
+      <thead><tr><th>Room</th><th>Guests</th><th>Free</th><th class="text-end">One day</th></tr></thead>
       <tbody>
       {% for row in room_types %}
       <tr>

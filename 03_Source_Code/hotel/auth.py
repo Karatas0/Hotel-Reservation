@@ -1,6 +1,6 @@
 import functools
 import re
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 
 from flask import Blueprint, abort, flash, g, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -91,7 +91,8 @@ def home():
                    AND b.booking_status IN ('CONFIRMED', 'CHECKED_IN')
                    AND b.check_in_date <= CURRENT_DATE
                    AND (b.check_out_date > CURRENT_DATE
-                        OR (b.booking_status = 'CHECKED_IN' AND b.check_out_date < CURRENT_DATE))
+                        OR (b.booking_status = 'CHECKED_IN'
+                            AND b.check_out_date + b.check_in_time < LOCALTIMESTAMP))
              )
            GROUP BY rt.room_type_id
            ORDER BY rt.base_price"""
@@ -99,7 +100,8 @@ def home():
     services = db.fetch_all("SELECT service_name, unit_price FROM services WHERE is_active ORDER BY service_name")
     today = date.today()
     return render_template(
-        "home.html", room_types=room_types, services=services, today=today, tomorrow=today + timedelta(days=1)
+        "home.html", room_types=room_types, services=services, today=today, tomorrow=today + timedelta(days=1),
+        arrival=max("14:00", f"{datetime.now():%H}:00"),
     )
 
 

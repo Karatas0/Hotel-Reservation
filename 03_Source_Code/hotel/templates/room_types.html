@@ -10,11 +10,11 @@
       <input class="form-control" id="type_name" name="type_name" type="text" maxlength="50" pattern="{{ rules.type_name[0] }}" title="{{ rules.type_name[1] }}" placeholder="Standard Double" value="{{ form.type_name }}" required>
     </div>
     <div class="col-md-2">
-      <label class="form-label" for="base_price">Base price</label>
+      <label class="form-label" for="base_price">Price for one day</label>
       <input class="form-control" id="base_price" name="base_price" type="number" min="0.01" max="100000" step="0.01" value="{{ form.base_price }}" required>
     </div>
     <div class="col-md-2">
-      <label class="form-label" for="capacity">Capacity</label>
+      <label class="form-label" for="capacity">Guests</label>
       <input class="form-control" id="capacity" name="capacity" type="number" min="1" max="20" value="{{ form.capacity }}" required>
     </div>
     <div class="col-md-5">
@@ -27,7 +27,7 @@
   </div>
 </form>
 <table class="table table-striped align-middle bg-white">
-  <thead><tr><th>Type</th><th>Base price</th><th>Capacity</th><th>Description</th><th></th></tr></thead>
+  <thead><tr><th>Type</th><th>Price for one day</th><th>Guests</th><th>Description</th><th></th></tr></thead>
   <tbody>
   {% for row in rows %}
   <tr>

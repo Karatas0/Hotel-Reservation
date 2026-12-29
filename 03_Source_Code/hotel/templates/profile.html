@@ -15,7 +15,7 @@
   <div class="col-md-6">
     <form class="card card-body" method="post" action="{{ url_for('guest.change_password') }}">
       <h2 class="h5">Change password</h2>
-      <label class="form-label" for="current_password">Current password</label>
+      <label class="form-label" for="current_password">Old password</label>
       <input class="form-control mb-3" id="current_password" name="current_password" type="password" maxlength="64" autocomplete="current-password" required>
       <label class="form-label" for="new_password">New password</label>
       <input class="form-control" id="new_password" name="new_password" type="password" maxlength="64" autocomplete="new-password" minlength="8" pattern="{{ rules.password[0] }}" title="{{ rules.password[1] }}" required>

@@ -103,6 +103,7 @@ The browser, the application and the database check the same rules.
 | Email | `name@mail.com`, unique |
 | Phone | `0 5xx xxx xx xx`. The spaces are added while typing. Foreign numbers start with `+` and the country code |
 | Password | 8 to 64 characters, no spaces. At least one capital letter, one small letter, one number and one special character |
+| Check-in time | Required. Check-out is at the same time |
 | Room number | 3 or 4 digits, unique |
 | Room type and service name | Starts with a letter, unique |
 
@@ -110,10 +111,18 @@ All of them are required. The patterns are in `RULES` in `hotel/auth.py` and in 
 
 Passwords are saved as a hash, so the database cannot check them. The browser and `hotel/auth.py` check them when an account is made or a password is changed. The login page only compares the password, so the demo password `12345678` works.
 
+## Days and price
+
+One day is 24 hours. Tuesday 10:00 to Thursday 10:00 is 2 days. The guest only chooses the check-in time, and check-out is at the same time on the last day. The table keeps one time column, check_in_time, because the check-out time is never different.
+
+If the guest leaves later, a new day starts and one more day is added. The booking_invoices view calculates it when staff do the check-out, and the invoice shows it as Late check-out. Every line of the invoice shows its calculation, for example 3 days × 1,950 TL.
+
+Two bookings of the same room are compared with date and time. If check-out is at 11:30, the next guest can book from 11:30 on the same day, but not from 10:00.
+
 ## What each role can do
 
 - Visitor (no account): see the home page, the free rooms and the prices, search by date
-- Guest: register, search a room, book it with preferences, cancel it, see the invoice, change the profile
+- Guest: register, search a room, book it with a check-in time, cancel it, see the invoice, change the profile
 - Staff: book for a guest, check-in, add extra services, take the payment at check-out, change the room status, add a guest
 - Admin: add, edit and delete room types, rooms, services and staff accounts, see the bookings and reports
 
@@ -130,5 +139,6 @@ Passwords are saved as a hash, so the database cannot check them. The browser an
 | `hotel/guest.py`      | Guest pages                                           |
 | `hotel/booking.py`    | Free rooms as JSON (`/api/rooms`), book, cancel, check-in, check-out |
 | `hotel/static/rooms.js` | Gets the free rooms with `fetch` and draws the hotel |
+| `hotel/static/stay.js` | Moves check-out to the next day when check-in is changed |
 | `hotel/static/phone.js` | Adds the spaces to the phone number while typing |
 | `hotel/templates/`    | HTML pages                                            |

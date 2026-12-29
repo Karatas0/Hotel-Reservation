@@ -31,11 +31,11 @@ ROLLBACK;
 --   A: SELECT room_number FROM rooms WHERE room_id = 7 FOR UPDATE;
 --   B: BEGIN;
 --   B: SELECT room_number FROM rooms WHERE room_id = 7 FOR UPDATE;     (B waits)
---   A: INSERT INTO bookings (guest_id, room_id, check_in_date, check_out_date, total_room_price)
---      VALUES (7, 7, CURRENT_DATE + 90, CURRENT_DATE + 92, 3100.00);
+--   A: INSERT INTO bookings (guest_id, room_id, check_in_date, check_in_time, check_out_date, total_room_price)
+--      VALUES (7, 7, CURRENT_DATE + 90, '14:00', CURRENT_DATE + 92, 3100.00);
 --   A: COMMIT;                                                        (B continues)
---   B: INSERT INTO bookings (guest_id, room_id, check_in_date, check_out_date, total_room_price)
---      VALUES (8, 7, CURRENT_DATE + 91, CURRENT_DATE + 93, 3100.00);  (error, dates overlap)
+--   B: INSERT INTO bookings (guest_id, room_id, check_in_date, check_in_time, check_out_date, total_room_price)
+--      VALUES (8, 7, CURRENT_DATE + 91, '14:00', CURRENT_DATE + 93, 3100.00);  (error, dates overlap)
 --   B: ROLLBACK;
 --
 -- 4. READ COMMITTED and REPEATABLE READ

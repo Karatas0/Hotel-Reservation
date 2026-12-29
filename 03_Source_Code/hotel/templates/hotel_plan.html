@@ -60,7 +60,7 @@
         <g class="curtain right"><path d="M139 0h141v170H139z" fill="#a65433"/><path d="M168 0v170M196 0v170M224 0v170M252 0v170" stroke="#8c4228" stroke-width="6"/></g>
       </svg>
     </div>
-    <p id="hint" class="mt-3 mb-0">Click a lit window to see where the room is, what it looks at and when it gets sun.</p>
+    <p id="hint" class="mt-3 mb-0">Click a yellow window to see the room, its view and when it gets sun.</p>
     <div id="details" hidden>
       <h2>Room <span id="room_number"></span></h2>
       <div id="type_name"></div>
@@ -69,9 +69,13 @@
         <dt>View</dt><dd id="side"></dd>
         <dt>Sun</dt><dd id="sunlight"></dd>
         <dt>Guests</dt><dd id="capacity"></dd>
-        <dt>One night</dt><dd id="price"></dd>
+        <dt>Check-in</dt><dd id="arrival"></dd>
+        <dt>Check-out</dt><dd id="departure"></dd>
+        <dt>Days</dt><dd id="days"></dd>
+        <dt>One day</dt><dd id="price"></dd>
         <dt>Total</dt><dd class="total" id="total"></dd>
       </dl>
+      <p class="late">If you leave after this check-out time, a new day starts and <strong id="extra"></strong> is added.</p>
       {% if not g.user %}
       <a class="btn btn-dark w-100" href="{{ url_for('auth.login') }}">Log in to book</a>
       {% endif %}
@@ -81,6 +85,7 @@
   <form class="plan-book" id="book" method="post" action="{{ url_for('booking.book') }}" hidden>
     <input type="hidden" name="room_id">
     <input type="hidden" name="check_in">
+    <input type="hidden" name="check_in_time">
     <input type="hidden" name="check_out">
     <input type="hidden" name="people">
     {% if g.user.role == 'STAFF' %}
@@ -94,10 +99,6 @@
       </select>
     </div>
     {% endif %}
-    <div>
-      <label class="form-label" for="arrival_time">Arrival time</label>
-      <input class="form-control" id="arrival_time" name="arrival_time" type="time">
-    </div>
     <label class="py-2"><input type="checkbox" name="pet" value="yes"> I have a pet</label>
     <button class="btn btn-dark">Book this room</button>
   </form>

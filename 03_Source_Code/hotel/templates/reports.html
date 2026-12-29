@@ -8,10 +8,10 @@
 </form>
 <h2 class="h5">Bookings by room type, {{ month }}</h2>
 <table class="table table-striped bg-white">
-  <thead><tr><th>Type</th><th>Bookings</th><th>Nights</th><th>Room revenue</th></tr></thead>
+  <thead><tr><th>Type</th><th>Bookings</th><th>Days</th><th>Total</th></tr></thead>
   <tbody>
   {% for row in room_types %}
-  <tr><td>{{ row.type_name }}</td><td>{{ row.bookings }}</td><td>{{ row.nights }}</td><td>{{ row.revenue }}</td></tr>
+  <tr><td>{{ row.type_name }}</td><td>{{ row.bookings }}</td><td>{{ row.days }}</td><td>{{ row.revenue }}</td></tr>
   {% else %}
   <tr><td colspan="4">No bookings in this month.</td></tr>
   {% endfor %}
@@ -19,7 +19,7 @@
 </table>
 <h2 class="h5">Payments by month</h2>
 <table class="table table-striped bg-white">
-  <thead><tr><th>Month</th><th>Payments</th><th>Revenue</th><th>Running total</th></tr></thead>
+  <thead><tr><th>Month</th><th>Payments</th><th>Total</th><th>Total so far</th></tr></thead>
   <tbody>
   {% for row in months %}
   <tr><td>{{ row.month }}</td><td>{{ row.payments }}</td><td>{{ row.revenue }}</td><td>{{ row.running_total }}</td></tr>
@@ -28,7 +28,7 @@
 </table>
 <h2 class="h5">Most used extra services</h2>
 <table class="table table-striped bg-white">
-  <thead><tr><th>Place</th><th>Service</th><th>Quantity</th><th>Revenue</th></tr></thead>
+  <thead><tr><th>Place</th><th>Service</th><th>Number</th><th>Total</th></tr></thead>
   <tbody>
   {% for row in services %}
   <tr><td>{{ row.place }}</td><td>{{ row.service_name }}</td><td>{{ row.quantity }}</td><td>{{ row.revenue }}</td></tr>

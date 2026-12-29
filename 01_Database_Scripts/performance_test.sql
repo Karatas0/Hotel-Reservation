@@ -4,16 +4,16 @@ SET client_min_messages = warning;
 SET max_parallel_workers_per_gather = 0;
 
 ALTER TABLE bookings DISABLE TRIGGER booking_status_log;
-INSERT INTO bookings (guest_id, room_id, check_in_date, check_out_date, total_room_price, booking_status, preferences)
+INSERT INTO bookings
+    (guest_id, room_id, check_in_date, check_in_time, check_out_date, total_room_price, booking_status, preferences)
 SELECT 7 + n % 19,
        1 + n % 24,
        CURRENT_DATE - 100 - n % 1800,
+       '14:00',
        CURRENT_DATE - 100 - n % 1800 + 1 + n % 5,
        (1 + n % 5) * (900 + n % 24 * 100),
        'CHECKED_OUT',
-       CASE WHEN n % 200 = 0 THEN '{"pet": true}'::jsonb
-            WHEN n % 3 = 0 THEN '{"arrival": {"time": "14:00"}}'::jsonb
-            ELSE '{}'::jsonb END
+       CASE WHEN n % 200 = 0 THEN '{"pet": true}'::jsonb ELSE '{}'::jsonb END
 FROM generate_series(1, 200000) AS n;
 ALTER TABLE bookings ENABLE TRIGGER booking_status_log;
 
