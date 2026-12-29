@@ -11,10 +11,10 @@ SELECT CAST(month AS DATE) AS month, revenue, revenue - LAG(revenue) OVER (ORDER
 FROM months
 ORDER BY month;
 
--- name: Bookings, nights and revenue by room type
+-- name: Bookings, days and revenue by room type
 SELECT COALESCE(rt.type_name, 'ALL ROOMS') AS type_name,
        COUNT(*) AS bookings,
-       SUM(b.check_out_date - b.check_in_date) AS nights,
+       SUM(b.check_out_date - b.check_in_date) AS days,
        SUM(b.total_room_price) AS revenue
 FROM bookings b
 JOIN rooms r ON r.room_id = b.room_id
