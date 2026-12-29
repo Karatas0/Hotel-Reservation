@@ -27,6 +27,7 @@ def run(*command):
 
 def is_free(port):
     with socket.socket() as connection:
+        connection.settimeout(0.5)
         if connection.connect_ex(("127.0.0.1", port)) == 0:
             return False
     try:
@@ -52,6 +53,8 @@ def programs_on(port):
 
 
 def close_old(port, name):
+    if is_free(port):
+        return True
     for number, command in programs_on(port):
         if name in command:
             os.kill(int(number), signal.SIGTERM)
@@ -139,8 +142,12 @@ def is_reachable(address):
         return False
 
 
-def tunnel_address(port):
-    status = f"http://127.0.0.1:{port + 20000}"
+def tunnel_ports(port):
+    return [port + 20000, port + 20001, port + 20002]
+
+
+def tunnel_address(tunnel_port):
+    status = f"http://127.0.0.1:{tunnel_port}"
     try:
         urllib.request.urlopen(status + "/ready", timeout=3)
         return "https://" + json.load(urllib.request.urlopen(status + "/quicktunnel", timeout=3))["hostname"]
@@ -148,41 +155,57 @@ def tunnel_address(port):
         return None
 
 
-def open_tunnel(port, program):
-    address = tunnel_address(port)
-    if address:
-        return address
-    close_old(port + 20000, "cloudflared")
+def start_tunnel(port, tunnel_port, program):
+    close_old(tunnel_port, "cloudflared")
     subprocess.Popen(
         [
-            program, "tunnel", "--no-autoupdate", "--metrics", f"127.0.0.1:{port + 20000}",
+            program, "tunnel", "--no-autoupdate", "--metrics", f"127.0.0.1:{tunnel_port}",
             "--url", f"http://127.0.0.1:{port}",
         ],
         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0), start_new_session=True,
     )
-    for _ in range(60):
-        time.sleep(1)
-        address = tunnel_address(port)
-        if address:
-            return address
-    return None
+
+
+def find_addresses(port):
+    addresses = {tunnel_port: tunnel_address(tunnel_port) for tunnel_port in tunnel_ports(port)}
+    return {tunnel_port: address for tunnel_port, address in addresses.items() if address}
+
+
+def close_tunnels(port, keep=None):
+    for tunnel_port in tunnel_ports(port):
+        if tunnel_port != keep:
+            close_old(tunnel_port, "cloudflared")
 
 
 def announce(port, program):
-    address = open_tunnel(port, program)
-    if address is None:
+    addresses = find_addresses(port)
+    if not any(is_reachable(address) for address in addresses.values()):
+        for tunnel_port in tunnel_ports(port):
+            if tunnel_port not in addresses:
+                start_tunnel(port, tunnel_port, program)
+        for _ in range(15):
+            addresses = find_addresses(port)
+            if len(addresses) == 3:
+                break
+            time.sleep(1)
+    if not addresses:
         print("Cloudflare did not give a public address. The website opens only on this computer.")
         return
-    print("\n" + "=" * 70)
-    print(f"  THIS COMPUTER:  http://127.0.0.1:{port}")
-    print("  PUBLIC ADDRESS: " + address)
-    print("=" * 70)
-    print("The public address opens in the browser when Cloudflare is ready. Do not close this window.\n")
-    while not is_reachable(address):
-        time.sleep(10)
-    print("The public address is ready: " + address)
-    webbrowser.open(address)
+    print("\nWaiting for Cloudflare. The first address that works is kept, the others are closed:")
+    for address in addresses.values():
+        print("  " + address)
+    while True:
+        for tunnel_port, address in addresses.items():
+            if is_reachable(address):
+                close_tunnels(port, keep=tunnel_port)
+                print("\n" + "=" * 70)
+                print(f"  THIS COMPUTER:  http://127.0.0.1:{port}")
+                print("  PUBLIC ADDRESS: " + address)
+                print("=" * 70 + "\n")
+                webbrowser.open(address)
+                return
+        time.sleep(5)
 
 
 def main():
@@ -200,14 +223,14 @@ def main():
     if program:
         threading.Thread(target=announce, args=[port, program], daemon=True).start()
     else:
-        close_old(port + 20000, "cloudflared")
+        close_tunnels(port)
         print("There is no public address. The website opens only on this computer.")
     threading.Timer(2, webbrowser.open, [f"http://127.0.0.1:{port}"]).start()
     try:
         subprocess.run([PYTHON, "-m", "flask", "--app", "hotel", "run", "--port", str(port)], cwd=FOLDER)
         print("The website in this window is closed.")
     except KeyboardInterrupt:
-        close_old(port + 20000, "cloudflared")
+        close_tunnels(port)
         raise
 
 
