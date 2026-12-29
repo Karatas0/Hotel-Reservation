@@ -10,11 +10,13 @@ import time
 import urllib.request
 import venv
 import webbrowser
+from http.client import HTTPException
 from pathlib import Path
 
 FOLDER = Path(__file__).resolve().parent
 PYTHON = FOLDER / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
 SITE = "http://127.0.0.1:5000"
+CLOUDFLARED = "https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-windows-amd64.exe"
 PSQL = ["docker", "compose", "exec", "-T", "db", "psql", "-U", "postgres", "-d", "hotel", "-v", "ON_ERROR_STOP=1", "-q"]
 
 
@@ -61,6 +63,19 @@ def site_is_open():
 
 def find_cloudflared():
     return shutil.which("cloudflared", path=str(FOLDER) + os.pathsep + os.environ["PATH"])
+
+
+def download_cloudflared():
+    if os.name != "nt":
+        return None
+    print("Downloading cloudflared.exe from Cloudflare. This is done only once.")
+    program = FOLDER / "cloudflared.exe"
+    try:
+        program.write_bytes(urllib.request.urlopen(CLOUDFLARED, timeout=30).read())
+    except (OSError, HTTPException):
+        print("cloudflared.exe could not be downloaded.")
+        return None
+    return str(program)
 
 
 def is_reachable(address):
@@ -120,7 +135,7 @@ def main():
     install_packages()
     print("4/4 Website:", SITE)
     print("Accounts: admin@hotel.com, omer@hotel.com (staff), yasin@hotel.com (guest). Password: 12345678")
-    cloudflared = None if "--local" in sys.argv else find_cloudflared()
+    cloudflared = None if "--local" in sys.argv else find_cloudflared() or download_cloudflared()
     if cloudflared is None:
         print("There is no public address. The website opens only on this computer.")
     open_website(cloudflared)
