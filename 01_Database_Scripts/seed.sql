@@ -1,5 +1,5 @@
 -- Hotel Booking System, sample data. Run after schema.sql.
--- Team: Mehmet Yasin UZUN, Omer Osman Karatas
+-- Team: Mehmet Yasin UZUN, Ömer Osman KARATAŞ
 
 SET client_min_messages = warning;
 
