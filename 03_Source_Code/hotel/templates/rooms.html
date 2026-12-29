@@ -7,11 +7,11 @@
   <div class="row g-3">
     <div class="col-md-3">
       <label class="form-label" for="room_number">Room number</label>
-      <input class="form-control" id="room_number" name="room_number" type="text" value="{{ form.room_number }}" required>
+      <input class="form-control" id="room_number" name="room_number" type="text" maxlength="10" value="{{ form.room_number }}" required>
     </div>
     <div class="col-md-2">
       <label class="form-label" for="floor">Floor</label>
-      <input class="form-control" id="floor" name="floor" type="number" value="{{ form.floor }}" required>
+      <input class="form-control" id="floor" name="floor" type="number" min="0" max="20" value="{{ form.floor }}" required>
     </div>
     <div class="col-md-4">
       <label class="form-label" for="room_type_id">Type</label>

@@ -15,8 +15,8 @@ def field(name):
 
 
 def password_is_valid(password, password_again):
-    if len(password) < 8:
-        flash("Password must have at least 8 characters.", "danger")
+    if not 8 <= len(password) <= 64:
+        flash("Password must have 8 to 64 characters.", "danger")
         return False
     if password != password_again:
         flash("The two passwords are not the same.", "danger")

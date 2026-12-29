@@ -17,9 +17,9 @@ CREATE EXTENSION IF NOT EXISTS btree_gist;
 CREATE TABLE users (
     user_id        INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     full_name      VARCHAR(100) NOT NULL,
-    email          VARCHAR(120) NOT NULL UNIQUE,
+    email          VARCHAR(120) NOT NULL UNIQUE CHECK (email LIKE '%_@_%._%'),
     password_hash  VARCHAR(255) NOT NULL,
-    phone          VARCHAR(20),
+    phone          VARCHAR(20)  CHECK (phone ~ '^\+?([0-9] ?){10,15}$'),
     role           VARCHAR(10)  NOT NULL DEFAULT 'GUEST' CHECK (role IN ('ADMIN', 'STAFF', 'GUEST'))
 );
 
@@ -27,15 +27,15 @@ CREATE TABLE room_types (
     room_type_id   INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     type_name      VARCHAR(50)   NOT NULL UNIQUE,
     base_price     DECIMAL(10,2) NOT NULL CHECK (base_price > 0 AND base_price <> 'NaN'),
-    capacity       SMALLINT      NOT NULL CHECK (capacity > 0),
-    description    TEXT
+    capacity       SMALLINT      NOT NULL CHECK (capacity BETWEEN 1 AND 20),
+    description    TEXT          CHECK (length(description) <= 200)
 );
 
 CREATE TABLE rooms (
     room_id        INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     room_type_id   INTEGER     NOT NULL REFERENCES room_types ON DELETE RESTRICT ON UPDATE CASCADE,
     room_number    VARCHAR(10) NOT NULL UNIQUE,
-    floor          SMALLINT    NOT NULL,
+    floor          SMALLINT    NOT NULL CHECK (floor BETWEEN 0 AND 20),
     status         VARCHAR(12) NOT NULL DEFAULT 'AVAILABLE'
                    CHECK (status IN ('AVAILABLE', 'OCCUPIED', 'CLEANING', 'MAINTENANCE'))
 );
@@ -68,7 +68,7 @@ CREATE TABLE booking_services (
     booking_service_id     INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     booking_id             INTEGER       NOT NULL REFERENCES bookings ON DELETE CASCADE ON UPDATE CASCADE,
     service_id             INTEGER       NOT NULL REFERENCES services ON DELETE RESTRICT ON UPDATE CASCADE,
-    quantity               SMALLINT      NOT NULL DEFAULT 1 CHECK (quantity > 0),
+    quantity               SMALLINT      NOT NULL DEFAULT 1 CHECK (quantity BETWEEN 1 AND 100),
     unit_price_at_booking  DECIMAL(10,2) NOT NULL CHECK (unit_price_at_booking >= 0)
 );
 
