@@ -1,7 +1,9 @@
+import json
 import os
 import re
 import secrets
 import shutil
+import signal
 import socket
 import subprocess
 import sys
@@ -15,13 +17,57 @@ from pathlib import Path
 
 FOLDER = Path(__file__).resolve().parent
 PYTHON = FOLDER / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
-SITE = "http://127.0.0.1:5000"
 CLOUDFLARED = "https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-windows-amd64.exe"
 PSQL = ["docker", "compose", "exec", "-T", "db", "psql", "-U", "postgres", "-d", "hotel", "-v", "ON_ERROR_STOP=1", "-q"]
 
 
 def run(*command):
     subprocess.run(command, cwd=FOLDER, check=True)
+
+
+def is_free(port):
+    with socket.socket() as connection:
+        if connection.connect_ex(("127.0.0.1", port)) == 0:
+            return False
+    try:
+        socket.create_server(("127.0.0.1", port)).close()
+        return True
+    except OSError:
+        return False
+
+
+def programs_on(port):
+    if os.name == "nt":
+        command = [
+            "powershell", "-NoProfile", "-Command",
+            f"Get-NetTCPConnection -State Listen -LocalPort {port} -ErrorAction SilentlyContinue | "
+            "ForEach-Object { Get-CimInstance Win32_Process -Filter ('ProcessId=' + $_.OwningProcess) } | "
+            "ForEach-Object { '' + $_.ProcessId + ' ' + $_.CommandLine }",
+        ]
+    else:
+        list_programs = f"for p in $(lsof -ti tcp:{port} -sTCP:LISTEN); do echo $p $(ps -o command= -p $p); done"
+        command = ["sh", "-c", list_programs]
+    lines = subprocess.run(command, capture_output=True, text=True, errors="replace").stdout.splitlines()
+    return [line.split(" ", 1) for line in lines if " " in line]
+
+
+def close_old(port, name):
+    for number, command in programs_on(port):
+        if name in command:
+            os.kill(int(number), signal.SIGTERM)
+    for _ in range(20):
+        if is_free(port):
+            return True
+        time.sleep(0.25)
+    return False
+
+
+def choose_port():
+    for port in range(5000, 5010):
+        if is_free(port) or close_old(port, "--app hotel"):
+            return port
+        print(f"Port {port} is used by another program. Trying the next one.")
+    sys.exit("Ports 5000 to 5009 are all in use. Close one of those programs and run this command again.")
 
 
 def create_settings():
@@ -32,9 +78,22 @@ def create_settings():
     (FOLDER / ".env").write_text("\n".join(lines) + "\n")
 
 
+def choose_database_port():
+    settings = (FOLDER / ".env").read_text()
+    port = int(re.search(r"DB_PORT=(\d+)", settings)[1])
+    while not is_free(port):
+        port += 1
+    (FOLDER / ".env").write_text(re.sub(r"DB_PORT=\d+", f"DB_PORT={port}", settings))
+
+
 def start_database():
     if subprocess.run(["docker", "info"], capture_output=True).returncode != 0:
         run("docker", "desktop", "start")
+    running = subprocess.run(
+        ["docker", "compose", "ps", "-q", "--status", "running", "db"], cwd=FOLDER, capture_output=True, text=True
+    )
+    if not running.stdout.strip():
+        choose_database_port()
     run("docker", "compose", "up", "-d", "--wait")
 
 
@@ -54,11 +113,6 @@ def install_packages():
     if not PYTHON.exists():
         venv.create(FOLDER / ".venv", with_pip=True)
     run(PYTHON, "-m", "pip", "install", "-q", "--disable-pip-version-check", "-r", "requirements.txt")
-
-
-def site_is_open():
-    with socket.socket() as connection:
-        return connection.connect_ex(("127.0.0.1", 5000)) == 0
 
 
 def find_cloudflared():
@@ -85,52 +139,54 @@ def is_reachable(address):
         return False
 
 
-def announce(address):
+def tunnel_address(port):
+    status = f"http://127.0.0.1:{port + 20000}"
+    try:
+        urllib.request.urlopen(status + "/ready", timeout=3)
+        return "https://" + json.load(urllib.request.urlopen(status + "/quicktunnel", timeout=3))["hostname"]
+    except OSError:
+        return None
+
+
+def open_tunnel(port, program):
+    address = tunnel_address(port)
+    if address:
+        return address
+    close_old(port + 20000, "cloudflared")
+    subprocess.Popen(
+        [
+            program, "tunnel", "--no-autoupdate", "--metrics", f"127.0.0.1:{port + 20000}",
+            "--url", f"http://127.0.0.1:{port}",
+        ],
+        stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0), start_new_session=True,
+    )
+    for _ in range(60):
+        time.sleep(1)
+        address = tunnel_address(port)
+        if address:
+            return address
+    return None
+
+
+def announce(port, program):
+    address = open_tunnel(port, program)
+    if address is None:
+        print("Cloudflare did not give a public address. The website opens only on this computer.")
+        return
     print("\n" + "=" * 70)
-    print("  THIS COMPUTER:  " + SITE)
+    print(f"  THIS COMPUTER:  http://127.0.0.1:{port}")
     print("  PUBLIC ADDRESS: " + address)
     print("=" * 70)
-    print("The public address opens in the browser when it is ready, usually in a few minutes. Do not close this window.\n")
+    print("The public address opens in the browser when Cloudflare is ready. Do not close this window.\n")
     while not is_reachable(address):
         time.sleep(10)
     print("The public address is ready: " + address)
     webbrowser.open(address)
 
 
-def read_tunnel_log(tunnel):
-    for line in tunnel.stderr:
-        found = re.search(r"https://(?!api\.)[a-z0-9-]+\.trycloudflare\.com", line)
-        if found:
-            threading.Thread(target=announce, args=[found[0]], daemon=True).start()
-        if " ERR " in line:
-            print(line.strip())
-
-
-def open_tunnel(program):
-    tunnel = subprocess.Popen(
-        [program, "tunnel", "--no-autoupdate", "--url", SITE], stderr=subprocess.PIPE, text=True, encoding="utf-8"
-    )
-    threading.Thread(target=read_tunnel_log, args=[tunnel], daemon=True).start()
-    return tunnel
-
-
-def open_website(cloudflared):
-    tunnel = open_tunnel(cloudflared) if cloudflared else None
-    try:
-        if site_is_open():
-            print("The website is already open in another window. Close that window first to see code changes.")
-            webbrowser.open(SITE)
-            if tunnel:
-                tunnel.wait()
-        else:
-            threading.Timer(2, webbrowser.open, [SITE]).start()
-            run(PYTHON, "-m", "flask", "--app", "hotel", "run")
-    finally:
-        if tunnel:
-            tunnel.terminate()
-
-
 def main():
+    port = choose_port()
     print("1/4 Settings")
     create_settings()
     print("2/4 Database")
@@ -138,12 +194,21 @@ def main():
     load_tables(reset="--reset" in sys.argv)
     print("3/4 Python packages")
     install_packages()
-    print("4/4 Website:", SITE)
+    print(f"4/4 Website: http://127.0.0.1:{port}")
     print("Accounts: admin@hotel.com, omer@hotel.com (staff), yasin@hotel.com (guest). Password: 12345678")
-    cloudflared = None if "--local" in sys.argv else find_cloudflared() or download_cloudflared()
-    if cloudflared is None:
+    program = None if "--local" in sys.argv else find_cloudflared() or download_cloudflared()
+    if program:
+        threading.Thread(target=announce, args=[port, program], daemon=True).start()
+    else:
+        close_old(port + 20000, "cloudflared")
         print("There is no public address. The website opens only on this computer.")
-    open_website(cloudflared)
+    threading.Timer(2, webbrowser.open, [f"http://127.0.0.1:{port}"]).start()
+    try:
+        subprocess.run([PYTHON, "-m", "flask", "--app", "hotel", "run", "--port", str(port)], cwd=FOLDER)
+        print("The website in this window is closed.")
+    except KeyboardInterrupt:
+        close_old(port + 20000, "cloudflared")
+        raise
 
 
 if __name__ == "__main__":

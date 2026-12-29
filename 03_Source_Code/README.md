@@ -14,6 +14,8 @@ python start.py
 
 The website opens at http://127.0.0.1:5000. Use the same command every time. Your bookings are kept.
 
+If the website is already open in another window, the new one closes it and takes its place. If another program uses port 5000, `start.py` takes the next free port and prints it.
+
 | Step | What `start.py` does |
 |------|----------------------|
 | 1. Settings | Creates `.env` with random passwords, if there is no `.env` |
@@ -31,7 +33,7 @@ To stop, press `Ctrl+C`. The database stops with `docker compose stop`.
 
 ## Public address
 
-The same command also opens the website to the internet with Cloudflare Tunnel. On Windows, `start.py` downloads `cloudflared.exe` the first time. On Mac and Linux, [install cloudflared](https://github.com/cloudflare/cloudflared/releases) first. The database and the website still run on this computer. Cloudflare gives a temporary address. `start.py` prints it as `PUBLIC ADDRESS` right away and opens it in the browser when it is ready. This usually takes a few minutes. The address is different every time and closes with `Ctrl+C`.
+The same command also opens the website to the internet with Cloudflare Tunnel. On Windows, `start.py` downloads `cloudflared.exe` the first time. On Mac and Linux, [install cloudflared](https://github.com/cloudflare/cloudflared/releases) first. The database and the website still run on this computer. Cloudflare gives a temporary address. `start.py` prints it as `PUBLIC ADDRESS` right away and opens it in the browser when it is ready. Cloudflare decides how long this takes. It can be 2 minutes or more than 10, so start early. If you run `start.py` again without `Ctrl+C`, the address stays the same. `Ctrl+C` closes the website and the address.
 
 Everybody who has the address and the password can log in. To open the website only on this computer:
 
