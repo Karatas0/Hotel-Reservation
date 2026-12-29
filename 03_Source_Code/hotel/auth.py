@@ -16,7 +16,11 @@ RULES = {
         r"0 5[0-9]{2} [0-9]{3} [0-9]{2} [0-9]{2}|\+[1-9][0-9]{7,14}",
         "Please write the phone as 0 5xx xxx xx xx. Foreign numbers start with + and the country code.",
     ),
-    "password": (r"\S{8,64}", "Password must have 8 to 64 characters and no spaces."),
+    "password": (
+        r"(?=.*[A-ZÇĞİÖŞÜ])(?=.*[a-zçğıöşü])(?=.*[0-9])(?=.*[^A-Za-zÀ-ž0-9\s])\S{8,64}",
+        "Password must have 8 to 64 characters with a capital letter, a small letter, a number and a special character. "
+        "Spaces are not allowed.",
+    ),
     "type_name": (r"[A-Za-zÀ-ž][A-Za-zÀ-ž0-9 \(\).,&\-]+", "The type name must start with a letter."),
     "service_name": (r"[A-Za-zÀ-ž][A-Za-zÀ-ž0-9 \(\).,&\-]+", "The service name must start with a letter."),
     "room_number": (r"[0-9]{3,4}", "Room number must have 3 or 4 digits, for example 101."),

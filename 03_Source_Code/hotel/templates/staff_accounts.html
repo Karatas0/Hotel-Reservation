@@ -15,6 +15,7 @@
       <label class="form-label" for="password_again">Password again</label>
       <input class="form-control" id="password_again" name="password_again" type="password" maxlength="64" autocomplete="new-password" minlength="8" pattern="{{ rules.password[0] }}" title="{{ rules.password[1] }}" required>
     </div>
+    <div class="col-12 form-text mt-1">{{ rules.password[1] }}</div>
     {% endif %}
   </div>
   <div class="mt-3">

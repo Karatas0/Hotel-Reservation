@@ -19,8 +19,15 @@ def create_app():
     app.register_blueprint(guest.bp)
     app.register_blueprint(booking.bp)
 
+    @app.after_request
+    def add_security_headers(response):
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        return response
+
     @app.errorhandler(403)
     @app.errorhandler(404)
+    @app.errorhandler(405)
     @app.errorhandler(413)
     def page_error(error):
         return render_template("message.html", title=error.name, text=error.description), error.code

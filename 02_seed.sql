@@ -1,5 +1,5 @@
 -- Hotel Booking System, Week 2 sample data. Run after 01_schema_updated.sql.
--- Team: Mehmet Yasin UZUN, Omer Osman Karatas
+-- Team: Mehmet Yasin UZUN, Ömer Osman KARATAŞ
 
 SET client_min_messages = warning;
 

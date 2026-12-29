@@ -204,10 +204,14 @@ def delete_staff(user_id):
     return redirect(url_for("admin.staff_accounts"))
 
 
+def first_day_of_month(value):
+    return date.fromisoformat(value + "-01")
+
+
 @bp.route("/reports")
 @role_required("ADMIN")
 def reports():
-    month = request.args.get("month") or date.today().strftime("%Y-%m")
+    month = request.args.get("month", date.today().replace(day=1), type=first_day_of_month)
     room_types = db.fetch_all(
         """SELECT rt.type_name,
                   COUNT(*) AS bookings,
@@ -216,10 +220,11 @@ def reports():
            FROM bookings b
            JOIN rooms r ON r.room_id = b.room_id
            JOIN room_types rt ON rt.room_type_id = r.room_type_id
-           WHERE b.booking_status <> 'CANCELLED' AND TO_CHAR(b.check_in_date, 'YYYY-MM') = %s
+           WHERE b.booking_status <> 'CANCELLED'
+             AND b.check_in_date >= %s AND b.check_in_date < %s + INTERVAL '1 month'
            GROUP BY rt.type_name
            ORDER BY revenue DESC""",
-        (month,),
+        (month, month),
     )
     services = db.fetch_all(
         """SELECT s.service_name,
@@ -233,4 +238,6 @@ def reports():
            ORDER BY quantity DESC, revenue DESC
            LIMIT 10"""
     )
-    return render_template("reports.html", month=month, room_types=room_types, services=services)
+    return render_template(
+        "reports.html", month=month.strftime("%Y-%m"), room_types=room_types, services=services
+    )

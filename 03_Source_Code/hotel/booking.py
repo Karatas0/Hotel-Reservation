@@ -8,12 +8,15 @@ from .auth import field, role_required
 bp = Blueprint("booking", __name__)
 
 
-def dates_are_valid(check_in, check_out):
+def search_is_valid(check_in, check_out, people):
     if not check_in or not check_out or not date.today() <= check_in < check_out:
         flash("Check-in cannot be in the past and check-out must be after check-in.", "danger")
         return False
     if check_out > date.today() + timedelta(days=365):
         flash("Rooms can be booked for the next 365 days only.", "danger")
+        return False
+    if not 1 <= people <= 20:
+        flash("The number of guests must be between 1 and 20.", "danger")
         return False
     return True
 
@@ -26,7 +29,7 @@ def search():
 
     rooms = []
     nights = 0
-    if request.args and dates_are_valid(check_in, check_out):
+    if request.args and search_is_valid(check_in, check_out, people):
         nights = (check_out - check_in).days
         rooms = db.fetch_all(
             """SELECT r.room_id, r.room_number, rt.type_name, rt.capacity, rt.base_price
@@ -65,12 +68,11 @@ def book():
     room_id = request.form.get("room_id", type=int)
     check_in = request.form.get("check_in", type=date.fromisoformat)
     check_out = request.form.get("check_out", type=date.fromisoformat)
-    if not dates_are_valid(check_in, check_out):
+    people = request.form.get("people", 1, type=int)
+    if not search_is_valid(check_in, check_out, people):
         return redirect(url_for("booking.search"))
 
-    search_page = url_for(
-        "booking.search", check_in=check_in, check_out=check_out, people=request.form.get("people", 1, type=int)
-    )
+    search_page = url_for("booking.search", check_in=check_in, check_out=check_out, people=people)
     guest_id = g.user["user_id"]
     if g.user["role"] == "STAFF":
         guest_id = request.form.get("guest_id", type=int)
@@ -83,13 +85,14 @@ def book():
             """SELECT rt.base_price
                FROM rooms r
                JOIN room_types rt ON rt.room_type_id = r.room_type_id
-               WHERE r.room_id = %s AND r.status <> 'MAINTENANCE'
+               WHERE r.room_id = %s AND r.status <> 'MAINTENANCE' AND rt.capacity >= %s
                FOR UPDATE OF r""",
-            (room_id,),
+            (room_id, people),
         )
         room = cursor.fetchone()
         if room is None:
-            abort(404)
+            flash("This room is closed or too small. Please choose another one.", "danger")
+            return redirect(search_page)
 
         cursor.execute(
             """SELECT booking_id FROM bookings
@@ -120,8 +123,8 @@ def book():
 @bp.route("/bookings/<int:booking_id>/cancel", methods=["POST"])
 @role_required("GUEST", "STAFF")
 def cancel(booking_id):
-    booking = db.fetch_one("SELECT guest_id, booking_status FROM bookings WHERE booking_id = %s", (booking_id,))
-    if booking is None or booking["booking_status"] != "CONFIRMED":
+    booking = db.fetch_one("SELECT guest_id FROM bookings WHERE booking_id = %s", (booking_id,))
+    if booking is None:
         abort(404)
     if g.user["role"] == "GUEST" and booking["guest_id"] != g.user["user_id"]:
         abort(404)
@@ -148,8 +151,8 @@ def check_in(booking_id):
         )
         booking = cursor.fetchone()
         if booking is None:
-            abort(404)
-        if booking["status"] == "AVAILABLE":
+            flash("This booking cannot be checked in now.", "danger")
+        elif booking["status"] == "AVAILABLE":
             cursor.execute("UPDATE bookings SET booking_status = 'CHECKED_IN' WHERE booking_id = %s", (booking_id,))
             cursor.execute("UPDATE rooms SET status = 'OCCUPIED' WHERE room_id = %s", (booking["room_id"],))
             flash("The guest is checked in.", "success")
@@ -173,7 +176,8 @@ def check_out(booking_id):
         )
         booking = cursor.fetchone()
         if booking is None:
-            abort(404)
+            flash("This booking is not checked in.", "danger")
+            return redirect(url_for("staff.booking_detail", booking_id=booking_id))
         cursor.execute(
             """SELECT COALESCE(SUM(quantity * unit_price_at_booking), 0) AS total
                FROM booking_services WHERE booking_id = %s""",
