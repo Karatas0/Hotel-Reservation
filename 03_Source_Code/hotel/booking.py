@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, timedelta
 
 from flask import Blueprint, abort, flash, g, redirect, render_template, request, session, url_for
 from psycopg2.extras import Json
@@ -10,10 +10,13 @@ bp = Blueprint("booking", __name__)
 
 
 def dates_are_valid(check_in, check_out):
-    if check_in and check_out and date.today() <= check_in < check_out:
-        return True
-    flash("Check-in cannot be in the past and check-out must be after check-in.", "danger")
-    return False
+    if not check_in or not check_out or not date.today() <= check_in < check_out:
+        flash("Check-in cannot be in the past and check-out must be after check-in.", "danger")
+        return False
+    if check_out > date.today() + timedelta(days=365):
+        flash("Rooms can be booked for the next 365 days only.", "danger")
+        return False
+    return True
 
 
 def read_preferences():
@@ -48,10 +51,12 @@ def search():
                      WHERE b.room_id = r.room_id
                        AND b.booking_status IN ('CONFIRMED', 'CHECKED_IN')
                        AND b.check_in_date < %s
-                       AND b.check_out_date > %s
+                       AND (b.check_out_date > %s
+                            OR (b.booking_status = 'CHECKED_IN' AND b.check_out_date < CURRENT_DATE
+                                AND %s = CURRENT_DATE))
                  )
                ORDER BY rt.base_price, r.room_number""",
-            (people, check_out, check_in),
+            (people, check_out, check_in, check_in),
         )
 
     if g.user is None:
@@ -103,8 +108,10 @@ def book():
                WHERE room_id = %s
                  AND booking_status IN ('CONFIRMED', 'CHECKED_IN')
                  AND check_in_date < %s
-                 AND check_out_date > %s""",
-            (room_id, check_out, check_in),
+                 AND (check_out_date > %s
+                      OR (booking_status = 'CHECKED_IN' AND check_out_date < CURRENT_DATE
+                          AND %s = CURRENT_DATE))""",
+            (room_id, check_out, check_in, check_in),
         )
         if cursor.fetchone():
             flash("Somebody else has just booked this room. Please choose another one.", "danger")

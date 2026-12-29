@@ -1,7 +1,7 @@
 import secrets
 from datetime import date
 
-from flask import Blueprint, abort, g, redirect, render_template, request, url_for
+from flask import Blueprint, abort, flash, g, redirect, render_template, request, url_for
 from psycopg2.extras import Json
 from werkzeug.security import generate_password_hash
 
@@ -15,10 +15,11 @@ bp = Blueprint("staff", __name__)
 @role_required("STAFF")
 def front_desk():
     arrivals = db.fetch_one(
-        "SELECT COUNT(*) FROM bookings WHERE booking_status = 'CONFIRMED' AND check_in_date = CURRENT_DATE"
+        "SELECT COUNT(*) FROM bookings WHERE booking_status = 'CONFIRMED' "
+        "AND check_in_date <= CURRENT_DATE AND check_out_date > CURRENT_DATE"
     )
     departures = db.fetch_one(
-        "SELECT COUNT(*) FROM bookings WHERE booking_status = 'CHECKED_IN' AND check_out_date = CURRENT_DATE"
+        "SELECT COUNT(*) FROM bookings WHERE booking_status = 'CHECKED_IN' AND check_out_date <= CURRENT_DATE"
     )
     available = db.fetch_one("SELECT COUNT(*) FROM rooms WHERE status = 'AVAILABLE'")
     cleaning = db.fetch_one("SELECT COUNT(*) FROM rooms WHERE status = 'CLEANING'")
@@ -99,7 +100,7 @@ def add_booking_service(booking_id):
     check_booking_is_open(booking_id)
     service = db.fetch_one(
         "SELECT service_id, unit_price FROM services WHERE service_id = %s AND is_active",
-        (field("service_id"),),
+        (request.form.get("service_id", type=int),),
     )
     if service is None:
         abort(404)
@@ -151,6 +152,12 @@ def rooms():
 @bp.route("/rooms/<int:room_id>/status", methods=["POST"])
 @role_required("STAFF")
 def update_room_status(room_id):
+    room = db.fetch_one("SELECT status FROM rooms WHERE room_id = %s", (room_id,))
+    if room is None:
+        abort(404)
+    if "OCCUPIED" in (room["status"], field("status")):
+        flash("OCCUPIED is set at check-in and it only changes at check-out.", "danger")
+        return redirect(url_for("staff.rooms"))
     db.execute(
         "UPDATE rooms SET status = %s WHERE room_id = %s AND status <> 'OCCUPIED'",
         (field("status"), room_id),

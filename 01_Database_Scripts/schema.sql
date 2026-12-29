@@ -26,7 +26,7 @@ CREATE TABLE users (
 CREATE TABLE room_types (
     room_type_id   INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     type_name      VARCHAR(50)   NOT NULL UNIQUE,
-    base_price     DECIMAL(10,2) NOT NULL CHECK (base_price > 0),
+    base_price     DECIMAL(10,2) NOT NULL CHECK (base_price > 0 AND base_price <> 'NaN'),
     capacity       SMALLINT      NOT NULL CHECK (capacity > 0),
     description    TEXT
 );
@@ -60,7 +60,7 @@ CREATE TABLE bookings (
 CREATE TABLE services (
     service_id     INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     service_name   VARCHAR(60)   NOT NULL UNIQUE,
-    unit_price     DECIMAL(10,2) NOT NULL CHECK (unit_price >= 0),
+    unit_price     DECIMAL(10,2) NOT NULL CHECK (unit_price >= 0 AND unit_price <> 'NaN'),
     is_active      BOOLEAN       NOT NULL DEFAULT TRUE
 );
 
