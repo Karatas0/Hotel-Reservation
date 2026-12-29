@@ -143,7 +143,7 @@ def is_reachable(address):
 
 
 def tunnel_ports(port):
-    return [port + 20000, port + 20001, port + 20002]
+    return [port + 20000, port + 20010, port + 20020]
 
 
 def tunnel_address(tunnel_port):
