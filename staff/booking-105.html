@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Booking 105 | SBTÜ Hotel</title>
+  <link rel="icon" href="../static/logo.svg?v=202612291803">
+  <link rel="stylesheet" href="../static/bootstrap.min.css?v=202612291803">
+  <link rel="stylesheet" href="../static/style.css?v=202612291803">
+  <link rel="stylesheet" href="../phone.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container d-flex flex-wrap align-items-center py-2">
+    <a class="brand me-4" href="front-desk.html"><img src="../static/logo.svg?v=202612291803" alt="">SBTÜ Hotel</a>
+    <nav class="nav me-auto">
+      
+      <a class="nav-link" href="front-desk.html">Front Desk</a>
+      <a class="nav-link" href="search.html">New Booking</a>
+      <a class="nav-link" href="bookings.html">Bookings</a>
+      <a class="nav-link" href="rooms.html">Rooms</a>
+      <a class="nav-link" href="guests.html">Guests</a>
+      
+    </nav>
+    
+    <form class="d-flex align-items-center gap-3" action="../index.html">
+      <span>Omer Karatas (staff)</span>
+      <button class="btn btn-sm btn-outline-secondary">Logout</button>
+    </form>
+    
+  </div>
+</header>
+
+<main class="container py-4">
+  
+  
+<h1 class="h3">Booking 105 / Room 201 / James Miller</h1>
+<p>Superior Double, 2027-01-24 to 2027-01-28, CONFIRMED</p>
+
+
+
+<h2 class="h5">Extra services</h2>
+
+<form class="row g-2 mb-3" method="post">
+  <div class="col-md-5">
+    <select class="form-select" name="service_id" aria-label="Service">
+      
+      <option value="3">Airport Transfer (800.00)</option>
+      
+      <option value="7">Baby Cot (0.00)</option>
+      
+      <option value="1">Breakfast Buffet (250.00)</option>
+      
+      <option value="11">City Tour (950.00)</option>
+      
+      <option value="5">Dry Cleaning (item) (120.00)</option>
+      
+      <option value="6">Extra Bed (400.00)</option>
+      
+      <option value="2">Half Board Dinner (450.00)</option>
+      
+      <option value="8">Late Check-out (500.00)</option>
+      
+      <option value="4">Laundry (per bag) (180.00)</option>
+      
+      <option value="13">Minibar Package (350.00)</option>
+      
+      <option value="12">Parking (per night) (150.00)</option>
+      
+      <option value="14">Pet Fee (300.00)</option>
+      
+      <option value="15">Room Decoration (900.00)</option>
+      
+      <option value="9">Spa Entrance (600.00)</option>
+      
+      <option value="10">Turkish Bath (750.00)</option>
+      
+    </select>
+  </div>
+  <div class="col-md-2"><input class="form-control" name="quantity" type="number" min="1" max="100" value="1" aria-label="Quantity" required></div>
+  <div class="col-md-2"><button class="btn btn-dark">Add</button></div>
+</form>
+
+<table class="table align-middle bg-white">
+  <thead><tr><th>Service</th><th>Qty</th><th>Unit price</th><th>Total</th><th></th></tr></thead>
+  <tbody>
+  
+  </tbody>
+</table>
+
+<h2 class="h5">Invoice</h2>
+<table class="table bg-white">
+  <tr><td>Room</td><td>7800.00</td></tr>
+  <tr><td>Extra services</td><td>0</td></tr>
+  <tr><th>Total</th><th>7800.00</th></tr>
+  <tr><td>Status</td><td>NOT PAID</td></tr>
+</table>
+
+
+<h2 class="h5 mt-4">Status history</h2>
+<table class="table bg-white">
+  <thead><tr><th>Time</th><th>Old status</th><th>New status</th></tr></thead>
+  <tbody>
+  
+  <tr><td>2026-12-29 18:03</td><td>-</td><td>CONFIRMED</td></tr>
+  
+  </tbody>
+</table>
+
+
+</main>
+<footer class="site-footer mt-4 py-3">
+  <div class="container d-flex align-items-center gap-3">
+    <img class="flex-shrink-0" src="../static/university.png?v=202612291803" alt="Sivas University of Science and Technology" width="104" height="104">
+    <div>
+      <div class="team">Mehmet Yasin UZUN, Ömer Osman KARATAŞ</div>
+      SBTÜ Hotel, term project<br>
+      Computer Engineering<br>
+      Sivas University of Science and Technology
+    </div>
+  </div>
+</footer>
+<script src="../data.js?v=202612291803"></script>
+<script src="../site.js?v=202612291803"></script>
+</body>
+</html>

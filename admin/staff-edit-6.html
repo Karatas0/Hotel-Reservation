@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Staff | SBTÜ Hotel</title>
-  <link rel="icon" href="../static/logo.svg">
-  <link rel="stylesheet" href="../static/bootstrap.min.css">
-  <link rel="stylesheet" href="../static/style.css">
+  <link rel="icon" href="../static/logo.svg?v=202612291803">
+  <link rel="stylesheet" href="../static/bootstrap.min.css?v=202612291803">
+  <link rel="stylesheet" href="../static/style.css?v=202612291803">
   <link rel="stylesheet" href="../phone.css">
 </head>
 <body>
 <header class="site-header">
   <div class="container d-flex flex-wrap align-items-center py-2">
-    <a class="brand me-4" href="rooms.html"><img src="../static/logo.svg" alt="">SBTÜ Hotel</a>
+    <a class="brand me-4" href="rooms.html"><img src="../static/logo.svg?v=202612291803" alt="">SBTÜ Hotel</a>
     <nav class="nav me-auto">
       
       <a class="nav-link" href="room-types.html">Room Types</a>
@@ -39,17 +39,18 @@
 <form class="card card-body mb-4" method="post">
   <div class="row g-3">
     <div class="col-md-4">
-      <label class="form-label" for="full_name">Full name</label>
-      <input class="form-control" id="full_name" name="full_name" type="text" value="Buse Tan" required>
-    </div>
-    <div class="col-md-4">
-      <label class="form-label" for="email">Email</label>
-      <input class="form-control" id="email" name="email" type="email" value="buse.tan@hotel.example" required>
-    </div>
-    <div class="col-md-4">
-      <label class="form-label" for="phone">Phone</label>
-      <input class="form-control" id="phone" name="phone" type="tel" autocomplete="tel" pattern="\+?([0-9] ?){10,15}" title="Only numbers, for example 0541 220 10 01" placeholder="0541 220 10 01" value="">
-    </div>
+  <label class="form-label" for="full_name">Full name</label>
+  <input class="form-control" id="full_name" name="full_name" type="text" maxlength="100" autocomplete="name" pattern="[A-Za-zÀ-ž]+([ .&#39;\-]+[A-Za-zÀ-ž]+)+" title="Please write the name and surname, only with letters." placeholder="Name Surname" value="Buse Tan" required>
+</div>
+<div class="col-md-4">
+  <label class="form-label" for="email">Email</label>
+  <input class="form-control" id="email" name="email" type="email" maxlength="120" autocomplete="email" pattern="[A-Za-z0-9._+\-]+@([A-Za-z0-9\-]+\.)+[A-Za-z]{2,}" title="Please write a correct email, for example name@mail.com." placeholder="name@mail.com" value="buse@hotel.com" required>
+</div>
+<div class="col-md-4">
+  <label class="form-label" for="phone">Phone</label>
+  <input class="form-control" id="phone" name="phone" type="tel" maxlength="20" autocomplete="tel" pattern="0 5[0-9]{2} [0-9]{3} [0-9]{2} [0-9]{2}|\+[1-9][0-9]{7,14}" title="Please write the phone as 0 5xx xxx xx xx. Foreign numbers start with + and the country code." placeholder="0 5xx xxx xx xx" value="0 533 410 12 04" required>
+</div>
+<script src="../static/phone.js?v=202612291803" defer></script>
     
   </div>
   <div class="mt-3">
@@ -62,8 +63,8 @@
   
   <tr>
     <td>Buse Tan</td>
-    <td>buse.tan@hotel.example</td>
-    <td>-</td>
+    <td>buse@hotel.com</td>
+    <td>0 533 410 12 04</td>
     <td class="text-end">
       <form method="post" onsubmit="return confirm('Delete this record?')">
         <a class="btn btn-sm btn-outline-secondary" href="staff-edit-6.html">Edit</a>
@@ -74,8 +75,8 @@
   
   <tr>
     <td>Kerem Acar</td>
-    <td>kerem.acar@hotel.example</td>
-    <td>0533 410 12 03</td>
+    <td>kerem@hotel.com</td>
+    <td>0 533 410 12 03</td>
     <td class="text-end">
       <form method="post" onsubmit="return confirm('Delete this record?')">
         <a class="btn btn-sm btn-outline-secondary" href="staff-edit-5.html">Edit</a>
@@ -86,8 +87,8 @@
   
   <tr>
     <td>Derya Yildiz</td>
-    <td>derya.yildiz@hotel.example</td>
-    <td>0533 410 12 02</td>
+    <td>derya@hotel.com</td>
+    <td>0 533 410 12 02</td>
     <td class="text-end">
       <form method="post" onsubmit="return confirm('Delete this record?')">
         <a class="btn btn-sm btn-outline-secondary" href="staff-edit-4.html">Edit</a>
@@ -98,8 +99,8 @@
   
   <tr>
     <td>Omer Karatas</td>
-    <td>omer.karatas@hotel.example</td>
-    <td>0533 410 12 01</td>
+    <td>omer@hotel.com</td>
+    <td>0 533 410 12 01</td>
     <td class="text-end">
       <form method="post" onsubmit="return confirm('Delete this record?')">
         <a class="btn btn-sm btn-outline-secondary" href="staff-edit-3.html">Edit</a>
@@ -114,7 +115,7 @@
 </main>
 <footer class="site-footer mt-4 py-3">
   <div class="container d-flex align-items-center gap-3">
-    <img class="flex-shrink-0" src="../static/university.png" alt="Sivas University of Science and Technology" width="104" height="104">
+    <img class="flex-shrink-0" src="../static/university.png?v=202612291803" alt="Sivas University of Science and Technology" width="104" height="104">
     <div>
       <div class="team">Mehmet Yasin UZUN, Ömer Osman KARATAŞ</div>
       SBTÜ Hotel, term project<br>
@@ -123,7 +124,7 @@
     </div>
   </div>
 </footer>
-<script src="../data.js?v=202612262108"></script>
-<script src="../site.js?v=202612262108"></script>
+<script src="../data.js?v=202612291803"></script>
+<script src="../site.js?v=202612291803"></script>
 </body>
 </html>

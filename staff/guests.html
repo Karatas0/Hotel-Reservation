@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Guests | SBTÜ Hotel</title>
-  <link rel="icon" href="../static/logo.svg">
-  <link rel="stylesheet" href="../static/bootstrap.min.css">
-  <link rel="stylesheet" href="../static/style.css">
+  <link rel="icon" href="../static/logo.svg?v=202612291803">
+  <link rel="stylesheet" href="../static/bootstrap.min.css?v=202612291803">
+  <link rel="stylesheet" href="../static/style.css?v=202612291803">
   <link rel="stylesheet" href="../phone.css">
 </head>
 <body>
 <header class="site-header">
   <div class="container d-flex flex-wrap align-items-center py-2">
-    <a class="brand me-4" href="front-desk.html"><img src="../static/logo.svg" alt="">SBTÜ Hotel</a>
+    <a class="brand me-4" href="front-desk.html"><img src="../static/logo.svg?v=202612291803" alt="">SBTÜ Hotel</a>
     <nav class="nav me-auto">
       
       <a class="nav-link" href="front-desk.html">Front Desk</a>
@@ -38,17 +38,18 @@
 <form class="card card-body mb-4" method="post">
   <div class="row g-3">
     <div class="col-md-4">
-      <label class="form-label" for="full_name">Full name</label>
-      <input class="form-control" id="full_name" name="full_name" type="text" value="" required>
-    </div>
-    <div class="col-md-4">
-      <label class="form-label" for="email">Email</label>
-      <input class="form-control" id="email" name="email" type="email" value="" required>
-    </div>
-    <div class="col-md-4">
-      <label class="form-label" for="phone">Phone</label>
-      <input class="form-control" id="phone" name="phone" type="tel" autocomplete="tel" pattern="\+?([0-9] ?){10,15}" title="Only numbers, for example 0541 220 10 01" placeholder="0541 220 10 01" value="">
-    </div>
+  <label class="form-label" for="full_name">Full name</label>
+  <input class="form-control" id="full_name" name="full_name" type="text" maxlength="100" autocomplete="name" pattern="[A-Za-zÀ-ž]+([ .&#39;\-]+[A-Za-zÀ-ž]+)+" title="Please write the name and surname, only with letters." placeholder="Name Surname" value="" required>
+</div>
+<div class="col-md-4">
+  <label class="form-label" for="email">Email</label>
+  <input class="form-control" id="email" name="email" type="email" maxlength="120" autocomplete="email" pattern="[A-Za-z0-9._+\-]+@([A-Za-z0-9\-]+\.)+[A-Za-z]{2,}" title="Please write a correct email, for example name@mail.com." placeholder="name@mail.com" value="" required>
+</div>
+<div class="col-md-4">
+  <label class="form-label" for="phone">Phone</label>
+  <input class="form-control" id="phone" name="phone" type="tel" maxlength="20" autocomplete="tel" pattern="0 5[0-9]{2} [0-9]{3} [0-9]{2} [0-9]{2}|\+[1-9][0-9]{7,14}" title="Please write the phone as 0 5xx xxx xx xx. Foreign numbers start with + and the country code." placeholder="0 5xx xxx xx xx" value="" required>
+</div>
+<script src="../static/phone.js?v=202612291803" defer></script>
   </div>
   <div class="mt-3"><button class="btn btn-dark">Add guest</button></div>
 </form>
@@ -56,43 +57,63 @@
   <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Last booking</th></tr></thead>
   <tbody>
   
-  <tr><td>Anna Schmidt</td><td>anna.schmidt@mail.example</td><td>+49 30 5550101</td><td>2026-12-22, CHECKED_IN</td></tr>
+  <tr><td>Ali Yildirim</td><td>ali@hotel.com</td><td>0 541 220 20 01</td><td>2027-01-22, CONFIRMED</td></tr>
   
-  <tr><td>Ayse Demir</td><td>ayse.demir@mail.example</td><td>0541 220 10 02</td><td>2026-12-23, CHECKED_IN</td></tr>
+  <tr><td>Anna Schmidt</td><td>anna@hotel.com</td><td>+49305550101</td><td>2027-01-10, CONFIRMED</td></tr>
   
-  <tr><td>Burak Celik</td><td>burak.celik@mail.example</td><td>0543 220 10 07</td><td>2026-12-04, CHECKED_OUT</td></tr>
+  <tr><td>Aylin Gul</td><td>aylin@hotel.com</td><td>0 544 220 20 07</td><td>2027-01-26, CONFIRMED</td></tr>
   
-  <tr><td>Can Ozturk</td><td>can.ozturk@mail.example</td><td>0541 220 10 03</td><td>2027-01-03, CANCELLED</td></tr>
+  <tr><td>Ayse Demir</td><td>ayse@hotel.com</td><td>0 541 220 10 02</td><td>2027-01-06, CONFIRMED</td></tr>
   
-  <tr><td>Ece Korkmaz</td><td>ece.korkmaz@mail.example</td><td>0544 220 10 10</td><td>2026-12-24, CHECKED_OUT</td></tr>
+  <tr><td>Burak Celik</td><td>burak@hotel.com</td><td>0 543 220 10 07</td><td>2027-01-22, CONFIRMED</td></tr>
   
-  <tr><td>Elif Arslan</td><td>elif.arslan@mail.example</td><td>-</td><td>2026-11-26, CHECKED_OUT</td></tr>
+  <tr><td>Can Ozturk</td><td>can@hotel.com</td><td>0 541 220 10 03</td><td>2027-01-24, CONFIRMED</td></tr>
   
-  <tr><td>Emre Sahin</td><td>emre.sahin@mail.example</td><td>0542 220 10 05</td><td>2026-11-23, CHECKED_OUT</td></tr>
+  <tr><td>Deniz Koc</td><td>deniz@hotel.com</td><td>0 541 220 20 02</td><td>2027-01-25, CONFIRMED</td></tr>
   
-  <tr><td>Fatma Dogan</td><td>fatma.dogan@mail.example</td><td>0543 220 10 08</td><td>2026-12-26, CHECKED_IN</td></tr>
+  <tr><td>Ece Korkmaz</td><td>ece@hotel.com</td><td>0 544 220 10 10</td><td>2027-01-06, CONFIRMED</td></tr>
   
-  <tr><td>Gizem Yilmaz</td><td>gizem.yilmaz@mail.example</td><td>0545 220 10 15</td><td>2027-02-24, CONFIRMED</td></tr>
+  <tr><td>Elif Arslan</td><td>elif@hotel.com</td><td>0 542 220 10 06</td><td>2027-01-26, CONFIRMED</td></tr>
   
-  <tr><td>Hakan Polat</td><td>hakan.polat@mail.example</td><td>0544 220 10 09</td><td>2027-01-10, CONFIRMED</td></tr>
+  <tr><td>Emre Sahin</td><td>emre@hotel.com</td><td>0 542 220 10 05</td><td>2027-01-21, CONFIRMED</td></tr>
   
-  <tr><td>Irem Sari</td><td>irem.sari@mail.example</td><td>0547 220 10 19</td><td>2026-09-22, CHECKED_OUT</td></tr>
+  <tr><td>Fatma Dogan</td><td>fatma@hotel.com</td><td>0 543 220 10 08</td><td>2027-01-25, CONFIRMED</td></tr>
   
-  <tr><td>James Miller</td><td>james.miller@mail.example</td><td>+44 20 5550102</td><td>2026-12-31, CANCELLED</td></tr>
+  <tr><td>Gizem Yilmaz</td><td>gizem@hotel.com</td><td>0 545 220 10 15</td><td>2027-02-27, CONFIRMED</td></tr>
   
-  <tr><td>Mehmet Yasin Uzun</td><td>yasin.uzun@mail.example</td><td>0541 220 10 01</td><td>2027-01-02, CONFIRMED</td></tr>
+  <tr><td>Hakan Polat</td><td>hakan@hotel.com</td><td>0 544 220 10 09</td><td>2027-01-13, CONFIRMED</td></tr>
   
-  <tr><td>Merve Aslan</td><td>merve.aslan@mail.example</td><td>0546 220 10 17</td><td>2026-12-26, CANCELLED</td></tr>
+  <tr><td>Irem Sari</td><td>irem@hotel.com</td><td>0 547 220 10 19</td><td>2027-01-11, CONFIRMED</td></tr>
   
-  <tr><td>Onur Bulut</td><td>onur.bulut@mail.example</td><td>0546 220 10 18</td><td>2026-12-26, CONFIRMED</td></tr>
+  <tr><td>James Miller</td><td>james@hotel.com</td><td>+44205550102</td><td>2027-01-24, CONFIRMED</td></tr>
   
-  <tr><td>Serkan Aydin</td><td>serkan.aydin@mail.example</td><td>0545 220 10 14</td><td>2026-12-24, CHECKED_IN</td></tr>
+  <tr><td>Kaan Er</td><td>kaan@hotel.com</td><td>0 542 220 20 04</td><td>2027-01-18, CONFIRMED</td></tr>
   
-  <tr><td>Sofia Rossi</td><td>sofia.rossi@mail.example</td><td>+39 06 5550103</td><td>2027-01-03, CONFIRMED</td></tr>
+  <tr><td>Lena Fischer</td><td>lena@hotel.com</td><td>+49305550201</td><td>2027-01-18, CONFIRMED</td></tr>
   
-  <tr><td>Tolga Kurt</td><td>tolga.kurt@mail.example</td><td>-</td><td>2026-12-25, CHECKED_IN</td></tr>
+  <tr><td>Mehmet Yasin Uzun</td><td>yasin@hotel.com</td><td>0 541 220 10 01</td><td>2027-01-05, CONFIRMED</td></tr>
   
-  <tr><td>Zeynep Kaya</td><td>zeynep.kaya@mail.example</td><td>0542 220 10 04</td><td>2026-12-27, CONFIRMED</td></tr>
+  <tr><td>Mert Ozkan</td><td>mert@hotel.com</td><td>0 543 220 20 06</td><td>2027-01-08, CONFIRMED</td></tr>
+  
+  <tr><td>Merve Aslan</td><td>merve@hotel.com</td><td>0 546 220 10 17</td><td>2027-01-21, CONFIRMED</td></tr>
+  
+  <tr><td>Nil Acar</td><td>nil@hotel.com</td><td>0 543 220 20 05</td><td>2027-01-17, CONFIRMED</td></tr>
+  
+  <tr><td>Onur Bulut</td><td>onur@hotel.com</td><td>0 546 220 10 18</td><td>2027-01-17, CONFIRMED</td></tr>
+  
+  <tr><td>Paul Martin</td><td>paul@hotel.com</td><td>+3315550202</td><td>2027-01-16, CONFIRMED</td></tr>
+  
+  <tr><td>Selma Tas</td><td>selma@hotel.com</td><td>0 542 220 20 03</td><td>2027-01-23, CONFIRMED</td></tr>
+  
+  <tr><td>Serkan Aydin</td><td>serkan@hotel.com</td><td>0 545 220 10 14</td><td>2027-01-16, CONFIRMED</td></tr>
+  
+  <tr><td>Sofia Rossi</td><td>sofia@hotel.com</td><td>+39065550103</td><td>2027-01-23, CONFIRMED</td></tr>
+  
+  <tr><td>Tolga Kurt</td><td>tolga@hotel.com</td><td>0 546 220 10 16</td><td>2027-01-15, CONFIRMED</td></tr>
+  
+  <tr><td>Umut Ak</td><td>umut@hotel.com</td><td>0 544 220 20 08</td><td>2027-01-11, CONFIRMED</td></tr>
+  
+  <tr><td>Zeynep Kaya</td><td>zeynep@hotel.com</td><td>0 542 220 10 04</td><td>2027-01-14, CONFIRMED</td></tr>
   
   </tbody>
 </table>
@@ -100,7 +121,7 @@
 </main>
 <footer class="site-footer mt-4 py-3">
   <div class="container d-flex align-items-center gap-3">
-    <img class="flex-shrink-0" src="../static/university.png" alt="Sivas University of Science and Technology" width="104" height="104">
+    <img class="flex-shrink-0" src="../static/university.png?v=202612291803" alt="Sivas University of Science and Technology" width="104" height="104">
     <div>
       <div class="team">Mehmet Yasin UZUN, Ömer Osman KARATAŞ</div>
       SBTÜ Hotel, term project<br>
@@ -109,7 +130,7 @@
     </div>
   </div>
 </footer>
-<script src="../data.js?v=202612262108"></script>
-<script src="../site.js?v=202612262108"></script>
+<script src="../data.js?v=202612291803"></script>
+<script src="../site.js?v=202612291803"></script>
 </body>
 </html>

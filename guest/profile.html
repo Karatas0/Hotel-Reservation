@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Profile | SBTÜ Hotel</title>
-  <link rel="icon" href="../static/logo.svg">
-  <link rel="stylesheet" href="../static/bootstrap.min.css">
-  <link rel="stylesheet" href="../static/style.css">
+  <link rel="icon" href="../static/logo.svg?v=202612291803">
+  <link rel="stylesheet" href="../static/bootstrap.min.css?v=202612291803">
+  <link rel="stylesheet" href="../static/style.css?v=202612291803">
   <link rel="stylesheet" href="../phone.css">
 </head>
 <body>
 <header class="site-header">
   <div class="container d-flex flex-wrap align-items-center py-2">
-    <a class="brand me-4" href="my-bookings.html"><img src="../static/logo.svg" alt="">SBTÜ Hotel</a>
+    <a class="brand me-4" href="my-bookings.html"><img src="../static/logo.svg?v=202612291803" alt="">SBTÜ Hotel</a>
     <nav class="nav me-auto">
       
       <a class="nav-link" href="search.html">Search Rooms</a>
@@ -37,12 +37,21 @@
   <div class="col-md-6">
     <form class="card card-body" method="post">
       <h2 class="h5">My details</h2>
-      <label class="form-label" for="full_name">Full name</label>
-      <input class="form-control mb-3" id="full_name" name="full_name" type="text" autocomplete="name" value="Mehmet Yasin Uzun" required>
-      <label class="form-label" for="email">Email</label>
-      <input class="form-control mb-3" id="email" name="email" type="email" autocomplete="email" value="yasin.uzun@mail.example" required>
-      <label class="form-label" for="phone">Phone</label>
-      <input class="form-control mb-3" id="phone" name="phone" type="tel" autocomplete="tel" pattern="\+?([0-9] ?){10,15}" title="Only numbers, for example 0541 220 10 01" placeholder="0541 220 10 01" value="0541 220 10 01">
+      <div class="row g-3 mb-3">
+        <div class="col-12">
+  <label class="form-label" for="full_name">Full name</label>
+  <input class="form-control" id="full_name" name="full_name" type="text" maxlength="100" autocomplete="name" pattern="[A-Za-zÀ-ž]+([ .&#39;\-]+[A-Za-zÀ-ž]+)+" title="Please write the name and surname, only with letters." placeholder="Name Surname" value="Mehmet Yasin Uzun" required>
+</div>
+<div class="col-12">
+  <label class="form-label" for="email">Email</label>
+  <input class="form-control" id="email" name="email" type="email" maxlength="120" autocomplete="email" pattern="[A-Za-z0-9._+\-]+@([A-Za-z0-9\-]+\.)+[A-Za-z]{2,}" title="Please write a correct email, for example name@mail.com." placeholder="name@mail.com" value="yasin@hotel.com" required>
+</div>
+<div class="col-12">
+  <label class="form-label" for="phone">Phone</label>
+  <input class="form-control" id="phone" name="phone" type="tel" maxlength="20" autocomplete="tel" pattern="0 5[0-9]{2} [0-9]{3} [0-9]{2} [0-9]{2}|\+[1-9][0-9]{7,14}" title="Please write the phone as 0 5xx xxx xx xx. Foreign numbers start with + and the country code." placeholder="0 5xx xxx xx xx" value="0 541 220 10 01" required>
+</div>
+<script src="../static/phone.js?v=202612291803" defer></script>
+      </div>
       <div><button class="btn btn-dark">Save changes</button></div>
     </form>
   </div>
@@ -50,12 +59,12 @@
     <form class="card card-body" method="post">
       <h2 class="h5">Change password</h2>
       <label class="form-label" for="current_password">Current password</label>
-      <input class="form-control mb-3" id="current_password" name="current_password" type="password" autocomplete="current-password" required>
+      <input class="form-control mb-3" id="current_password" name="current_password" type="password" maxlength="64" autocomplete="current-password" required>
       <label class="form-label" for="new_password">New password</label>
-      <input class="form-control" id="new_password" name="new_password" type="password" autocomplete="new-password" minlength="8" required>
-      <div class="form-text mb-3">At least 8 characters</div>
+      <input class="form-control" id="new_password" name="new_password" type="password" maxlength="64" autocomplete="new-password" minlength="8" pattern="\S{8,64}" title="Password must have 8 to 64 characters and no spaces." required>
+      <div class="form-text mb-3">At least 8 characters, no spaces</div>
       <label class="form-label" for="new_password_again">New password again</label>
-      <input class="form-control mb-3" id="new_password_again" name="new_password_again" type="password" autocomplete="new-password" minlength="8" required>
+      <input class="form-control mb-3" id="new_password_again" name="new_password_again" type="password" maxlength="64" autocomplete="new-password" minlength="8" pattern="\S{8,64}" title="Password must have 8 to 64 characters and no spaces." required>
       <div><button class="btn btn-dark">Change password</button></div>
     </form>
   </div>
@@ -64,7 +73,7 @@
 </main>
 <footer class="site-footer mt-4 py-3">
   <div class="container d-flex align-items-center gap-3">
-    <img class="flex-shrink-0" src="../static/university.png" alt="Sivas University of Science and Technology" width="104" height="104">
+    <img class="flex-shrink-0" src="../static/university.png?v=202612291803" alt="Sivas University of Science and Technology" width="104" height="104">
     <div>
       <div class="team">Mehmet Yasin UZUN, Ömer Osman KARATAŞ</div>
       SBTÜ Hotel, term project<br>
@@ -73,7 +82,7 @@
     </div>
   </div>
 </footer>
-<script src="../data.js?v=202612262108"></script>
-<script src="../site.js?v=202612262108"></script>
+<script src="../data.js?v=202612291803"></script>
+<script src="../site.js?v=202612291803"></script>
 </body>
 </html>

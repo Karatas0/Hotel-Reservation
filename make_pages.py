@@ -13,19 +13,15 @@ sys.path.insert(0, str(source))
 
 from hotel import create_app, db
 
-PASSWORD = "Hotel2026!"
+PASSWORD = "12345678"
 VERSION = datetime.now().strftime("%Y%m%d%H%M")
 ACCOUNTS = {
-    "guest": ("yasin.uzun@mail.example", "my-bookings.html"),
-    "staff": ("omer.karatas@hotel.example", "front-desk.html"),
-    "admin": ("selin.aksoy@hotel.example", "rooms.html"),
+    "guest": ("yasin@hotel.com", "my-bookings.html"),
+    "staff": ("omer@hotel.com", "front-desk.html"),
+    "admin": ("admin@hotel.com", "rooms.html"),
 }
-SITE_NAMES = {
-    "Selin Aksoy": "Mehmet Kul",
-    "selin.aksoy@hotel.example": "mehmet.kul@hotel.example",
-}
-FAR_DAYS = [str(date.today() + timedelta(days=days)) for days in (700, 701)]
-ALL_ROOMS = f"/search?check_in={FAR_DAYS[0]}&check_out={FAR_DAYS[1]}&people=1"
+SITE_NAMES = {"Selin Aksoy": "Mehmet Kul"}
+EMPTY_DAYS = [str(date.today() + timedelta(days=days)) for days in (300, 301)]
 
 app = create_app()
 
@@ -53,19 +49,20 @@ def make_static(html, folder):
 
     for name, site_name in SITE_NAMES.items():
         html = html.replace(name, site_name)
-    html = html.replace('"/static/', f'"{up}static/')
+    data = f'<script src="{up}data.js?v={VERSION}"></script>\n'
+    html = re.sub(r'"/static/([^"]+)"', rf'"{up}static/\1?v={VERSION}"', html)
+    rooms_script = f'<script src="{up}static/rooms.js?v={VERSION}"></script>'
+    has_plan = rooms_script in html
+    html = html.replace(rooms_script, f'{data}<script src="{up}api.js?v={VERSION}"></script>\n{rooms_script}')
     html = html.replace('method="post" action="/logout"', f'action="{up}index.html"')
     html = html.replace('method="post" action="/login"', 'id="login" method="post"')
     html = html.replace('action="/search"', 'action="search.html"')
-    html = html.replace('<form method="post" action="/book">', '<form id="results" method="post" hidden>')
     html = html.replace('<form class="d-flex gap-2 mb-3" method="get">', '<form id="report" class="d-flex gap-2 mb-3">')
-    for day in FAR_DAYS:
-        html = html.replace(f'value="{day}"', 'value=""')
     html = re.sub(r'\s+action="/[^"]*"', "", html)
     html = re.sub(r'href="(/[^"]*)"', change_link, html)
     if 'id="login"' in html:
         buttons = "".join(
-            f'\n      <button class="btn btn-outline-secondary" type="button" data-email="{SITE_NAMES.get(email, email)}">{role.title()}</button>'
+            f'\n      <button class="btn btn-outline-secondary" type="button" data-email="{email}">{role.title()}</button>'
             for role, (email, page) in ACCOUNTS.items()
         )
         html = html.replace(
@@ -73,7 +70,7 @@ def make_static(html, folder):
             f'</form>\n    <p class="mt-3 mb-2">Or open the site with a sample account:</p>\n    <div class="d-flex gap-2">{buttons}\n    </div>',
             1,
         )
-    scripts = f'<script src="{up}data.js?v={VERSION}"></script>\n<script src="{up}site.js?v={VERSION}"></script>\n</body>'
+    scripts = ("" if has_plan else data) + f'<script src="{up}site.js?v={VERSION}"></script>\n</body>'
     html = html.replace("</head>", f'  <link rel="stylesheet" href="{up}phone.css">\n</head>')
     return html.replace("</body>", scripts), links
 
@@ -89,7 +86,7 @@ def save_pages(folder, first_urls):
         if name in seen or (url == "/" and folder):
             continue
         seen.add(name)
-        response = client.get(ALL_ROOMS if url == "/search" else url)
+        response = client.get(url)
         if response.status_code != 200:
             raise SystemExit(f"{folder} {url} returned {response.status_code}")
         html, links = make_static(response.text, folder)
@@ -110,6 +107,9 @@ with app.app_context():
     )
     months = db.fetch_all("SELECT DISTINCT TO_CHAR(check_in_date, 'YYYY-MM') AS month FROM bookings ORDER BY month")
 
+rooms = app.test_client().get(
+    "/api/rooms", query_string={"check_in": EMPTY_DAYS[0], "check_out": EMPTY_DAYS[1], "people": 1}
+).get_json()["rooms"]
 report_months = [row["month"] for row in months]
 for folder in ACCOUNTS:
     for old_page in (output / folder).glob("*.html"):
@@ -122,8 +122,9 @@ save_pages("admin", ["/admin/rooms"] + [f"/admin/reports?month={month}" for mont
 
 data = {
     "samplePassword": PASSWORD,
-    "startPages": {SITE_NAMES.get(email, email): f"{role}/{page}" for role, (email, page) in ACCOUNTS.items()},
+    "startPages": {email: f"{role}/{page}" for role, (email, page) in ACCOUNTS.items()},
     "reportMonths": report_months,
+    "allRooms": rooms,
     "bookedDates": [[str(value) for value in row.values()] for row in booked],
 }
 (output / "data.js").write_text(

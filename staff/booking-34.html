@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Booking 34 | SBTÜ Hotel</title>
-  <link rel="icon" href="../static/logo.svg">
-  <link rel="stylesheet" href="../static/bootstrap.min.css">
-  <link rel="stylesheet" href="../static/style.css">
+  <link rel="icon" href="../static/logo.svg?v=202612291803">
+  <link rel="stylesheet" href="../static/bootstrap.min.css?v=202612291803">
+  <link rel="stylesheet" href="../static/style.css?v=202612291803">
   <link rel="stylesheet" href="../phone.css">
 </head>
 <body>
 <header class="site-header">
   <div class="container d-flex flex-wrap align-items-center py-2">
-    <a class="brand me-4" href="front-desk.html"><img src="../static/logo.svg" alt="">SBTÜ Hotel</a>
+    <a class="brand me-4" href="front-desk.html"><img src="../static/logo.svg?v=202612291803" alt="">SBTÜ Hotel</a>
     <nav class="nav me-auto">
       
       <a class="nav-link" href="front-desk.html">Front Desk</a>
@@ -35,7 +35,7 @@
   
   
 <h1 class="h3">Booking 34 / Room 104 / Serkan Aydin</h1>
-<p>Standard Twin, 2026-12-24 to 2026-12-28, CHECKED_IN</p>
+<p>Standard Twin, 2026-12-27 to 2026-12-31, CHECKED_IN</p>
 
 
 
@@ -77,7 +77,7 @@
       
     </select>
   </div>
-  <div class="col-md-2"><input class="form-control" name="quantity" type="number" value="1" aria-label="Quantity" required></div>
+  <div class="col-md-2"><input class="form-control" name="quantity" type="number" min="1" max="100" value="1" aria-label="Quantity" required></div>
   <div class="col-md-2"><button class="btn btn-dark">Add</button></div>
 </form>
 
@@ -90,7 +90,7 @@
     <td>
       
       <form class="d-flex gap-2" method="post">
-        <input class="form-control form-control-sm w-auto" name="quantity" type="number" value="8" aria-label="Quantity" required>
+        <input class="form-control form-control-sm w-auto" name="quantity" type="number" min="1" max="100" value="8" aria-label="Quantity" required>
         <button class="btn btn-sm btn-outline-secondary">Save</button>
       </form>
       
@@ -111,7 +111,7 @@
     <td>
       
       <form class="d-flex gap-2" method="post">
-        <input class="form-control form-control-sm w-auto" name="quantity" type="number" value="2" aria-label="Quantity" required>
+        <input class="form-control form-control-sm w-auto" name="quantity" type="number" min="1" max="100" value="2" aria-label="Quantity" required>
         <button class="btn btn-sm btn-outline-secondary">Save</button>
       </form>
       
@@ -151,7 +151,7 @@
 </main>
 <footer class="site-footer mt-4 py-3">
   <div class="container d-flex align-items-center gap-3">
-    <img class="flex-shrink-0" src="../static/university.png" alt="Sivas University of Science and Technology" width="104" height="104">
+    <img class="flex-shrink-0" src="../static/university.png?v=202612291803" alt="Sivas University of Science and Technology" width="104" height="104">
     <div>
       <div class="team">Mehmet Yasin UZUN, Ömer Osman KARATAŞ</div>
       SBTÜ Hotel, term project<br>
@@ -160,7 +160,7 @@
     </div>
   </div>
 </footer>
-<script src="../data.js?v=202612262108"></script>
-<script src="../site.js?v=202612262108"></script>
+<script src="../data.js?v=202612291803"></script>
+<script src="../site.js?v=202612291803"></script>
 </body>
 </html>
