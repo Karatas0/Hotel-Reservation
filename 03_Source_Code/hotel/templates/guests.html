@@ -4,18 +4,7 @@
 <h1 class="h3">Guests</h1>
 <form class="card card-body mb-4" method="post" action="{{ url_for('staff.add_guest') }}">
   <div class="row g-3">
-    <div class="col-md-4">
-      <label class="form-label" for="full_name">Full name</label>
-      <input class="form-control" id="full_name" name="full_name" type="text" value="{{ form.full_name }}" required>
-    </div>
-    <div class="col-md-4">
-      <label class="form-label" for="email">Email</label>
-      <input class="form-control" id="email" name="email" type="email" value="{{ form.email }}" required>
-    </div>
-    <div class="col-md-4">
-      <label class="form-label" for="phone">Phone</label>
-      <input class="form-control" id="phone" name="phone" type="tel" autocomplete="tel" pattern="\+?([0-9] ?){10,15}" title="Only numbers, for example 0541 220 10 01" placeholder="0541 220 10 01" value="{{ form.phone }}">
-    </div>
+    {% with column = 'col-md-4' %}{% include 'contact_fields.html' %}{% endwith %}
   </div>
   <div class="mt-3"><button class="btn btn-dark">Add guest</button></div>
 </form>

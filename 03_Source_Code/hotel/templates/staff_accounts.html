@@ -5,26 +5,15 @@
 <form class="card card-body mb-4" method="post"
       action="{{ url_for('admin.update_staff', user_id=edit.user_id) if edit else url_for('admin.add_staff') }}">
   <div class="row g-3">
-    <div class="col-md-4">
-      <label class="form-label" for="full_name">Full name</label>
-      <input class="form-control" id="full_name" name="full_name" type="text" value="{{ form.full_name }}" required>
-    </div>
-    <div class="col-md-4">
-      <label class="form-label" for="email">Email</label>
-      <input class="form-control" id="email" name="email" type="email" value="{{ form.email }}" required>
-    </div>
-    <div class="col-md-4">
-      <label class="form-label" for="phone">Phone</label>
-      <input class="form-control" id="phone" name="phone" type="tel" autocomplete="tel" pattern="\+?([0-9] ?){10,15}" title="Only numbers, for example 0541 220 10 01" placeholder="0541 220 10 01" value="{{ form.phone or '' }}">
-    </div>
+    {% with column = 'col-md-4' %}{% include 'contact_fields.html' %}{% endwith %}
     {% if not edit %}
     <div class="col-md-4">
       <label class="form-label" for="password">Password</label>
-      <input class="form-control" id="password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+      <input class="form-control" id="password" name="password" type="password" maxlength="64" autocomplete="new-password" minlength="8" pattern="{{ rules.password[0] }}" title="{{ rules.password[1] }}" required>
     </div>
     <div class="col-md-4">
       <label class="form-label" for="password_again">Password again</label>
-      <input class="form-control" id="password_again" name="password_again" type="password" autocomplete="new-password" minlength="8" required>
+      <input class="form-control" id="password_again" name="password_again" type="password" maxlength="64" autocomplete="new-password" minlength="8" pattern="{{ rules.password[0] }}" title="{{ rules.password[1] }}" required>
     </div>
     {% endif %}
   </div>

@@ -10,6 +10,7 @@ def create_app():
     app = Flask(__name__)
     app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
     app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+    app.config["MAX_CONTENT_LENGTH"] = 64 * 1024
 
     app.teardown_appcontext(db.close_db)
     app.register_blueprint(auth.bp)
@@ -20,6 +21,7 @@ def create_app():
 
     @app.errorhandler(403)
     @app.errorhandler(404)
+    @app.errorhandler(413)
     def page_error(error):
         return render_template("message.html", title=error.name, text=error.description), error.code
 

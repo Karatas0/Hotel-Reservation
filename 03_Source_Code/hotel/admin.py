@@ -4,7 +4,7 @@ from flask import Blueprint, flash, redirect, render_template, request, url_for
 from werkzeug.security import generate_password_hash
 
 from . import db
-from .auth import contact_is_valid, field, password_is_valid, role_required
+from .auth import field, is_valid, password_is_valid, role_required
 
 bp = Blueprint("admin", __name__, url_prefix="/admin")
 
@@ -22,27 +22,29 @@ def room_types(room_type_id=None):
 @bp.route("/room-types/add", methods=["POST"])
 @role_required("ADMIN")
 def add_room_type():
-    saved = db.execute(
-        "INSERT INTO room_types (type_name, base_price, capacity, description) VALUES (%s, %s, %s, %s)",
-        (field("type_name"), field("base_price"), field("capacity"), field("description")),
-        "Room type added.",
-    )
-    if saved:
-        return redirect(url_for("admin.room_types"))
+    if is_valid("type_name"):
+        saved = db.execute(
+            "INSERT INTO room_types (type_name, base_price, capacity, description) VALUES (%s, %s, %s, %s)",
+            (field("type_name"), field("base_price"), field("capacity"), field("description")),
+            "Room type added.",
+        )
+        if saved:
+            return redirect(url_for("admin.room_types"))
     return room_types()
 
 
 @bp.route("/room-types/<int:room_type_id>/update", methods=["POST"])
 @role_required("ADMIN")
 def update_room_type(room_type_id):
-    saved = db.execute(
-        """UPDATE room_types SET type_name = %s, base_price = %s, capacity = %s, description = %s
-           WHERE room_type_id = %s""",
-        (field("type_name"), field("base_price"), field("capacity"), field("description"), room_type_id),
-        "Room type updated.",
-    )
-    if saved:
-        return redirect(url_for("admin.room_types"))
+    if is_valid("type_name"):
+        saved = db.execute(
+            """UPDATE room_types SET type_name = %s, base_price = %s, capacity = %s, description = %s
+               WHERE room_type_id = %s""",
+            (field("type_name"), field("base_price"), field("capacity"), field("description"), room_type_id),
+            "Room type updated.",
+        )
+        if saved:
+            return redirect(url_for("admin.room_types"))
     return room_types(room_type_id)
 
 
@@ -73,13 +75,14 @@ def add_room():
     if field("status") == "OCCUPIED":
         flash("OCCUPIED is set at check-in and it only changes at check-out.", "danger")
         return rooms()
-    saved = db.execute(
-        "INSERT INTO rooms (room_number, floor, room_type_id, status) VALUES (%s, %s, %s, %s)",
-        (field("room_number"), field("floor"), field("room_type_id"), field("status")),
-        "Room added.",
-    )
-    if saved:
-        return redirect(url_for("admin.rooms"))
+    if is_valid("room_number"):
+        saved = db.execute(
+            "INSERT INTO rooms (room_number, floor, room_type_id, status) VALUES (%s, %s, %s, %s)",
+            (field("room_number"), field("floor"), field("room_type_id"), field("status")),
+            "Room added.",
+        )
+        if saved:
+            return redirect(url_for("admin.rooms"))
     return rooms()
 
 
@@ -90,13 +93,14 @@ def update_room(room_id):
     if room and (room["status"] == "OCCUPIED") != (field("status") == "OCCUPIED"):
         flash("OCCUPIED is set at check-in and it only changes at check-out.", "danger")
         return rooms(room_id)
-    saved = db.execute(
-        "UPDATE rooms SET room_number = %s, floor = %s, room_type_id = %s, status = %s WHERE room_id = %s",
-        (field("room_number"), field("floor"), field("room_type_id"), field("status"), room_id),
-        "Room updated.",
-    )
-    if saved:
-        return redirect(url_for("admin.rooms"))
+    if is_valid("room_number"):
+        saved = db.execute(
+            "UPDATE rooms SET room_number = %s, floor = %s, room_type_id = %s, status = %s WHERE room_id = %s",
+            (field("room_number"), field("floor"), field("room_type_id"), field("status"), room_id),
+            "Room updated.",
+        )
+        if saved:
+            return redirect(url_for("admin.rooms"))
     return rooms(room_id)
 
 
@@ -118,26 +122,28 @@ def services(service_id=None):
 @bp.route("/services/add", methods=["POST"])
 @role_required("ADMIN")
 def add_service():
-    saved = db.execute(
-        "INSERT INTO services (service_name, unit_price, is_active) VALUES (%s, %s, %s)",
-        (field("service_name"), field("unit_price"), field("is_active")),
-        "Service added.",
-    )
-    if saved:
-        return redirect(url_for("admin.services"))
+    if is_valid("service_name"):
+        saved = db.execute(
+            "INSERT INTO services (service_name, unit_price, is_active) VALUES (%s, %s, %s)",
+            (field("service_name"), field("unit_price"), field("is_active")),
+            "Service added.",
+        )
+        if saved:
+            return redirect(url_for("admin.services"))
     return services()
 
 
 @bp.route("/services/<int:service_id>/update", methods=["POST"])
 @role_required("ADMIN")
 def update_service(service_id):
-    saved = db.execute(
-        "UPDATE services SET service_name = %s, unit_price = %s, is_active = %s WHERE service_id = %s",
-        (field("service_name"), field("unit_price"), field("is_active"), service_id),
-        "Service updated.",
-    )
-    if saved:
-        return redirect(url_for("admin.services"))
+    if is_valid("service_name"):
+        saved = db.execute(
+            "UPDATE services SET service_name = %s, unit_price = %s, is_active = %s WHERE service_id = %s",
+            (field("service_name"), field("unit_price"), field("is_active"), service_id),
+            "Service updated.",
+        )
+        if saved:
+            return redirect(url_for("admin.services"))
     return services(service_id)
 
 
@@ -165,7 +171,7 @@ def staff_accounts(user_id=None):
 @role_required("ADMIN")
 def add_staff():
     password = request.form.get("password", "")
-    if contact_is_valid() and password_is_valid(password, request.form.get("password_again", "")):
+    if is_valid("full_name", "email", "phone") and password_is_valid(password, request.form.get("password_again", "")):
         saved = db.execute(
             """INSERT INTO users (full_name, email, phone, password_hash, role)
                VALUES (%s, LOWER(%s), %s, %s, 'STAFF')""",
@@ -180,7 +186,7 @@ def add_staff():
 @bp.route("/staff/<int:user_id>/update", methods=["POST"])
 @role_required("ADMIN")
 def update_staff(user_id):
-    if contact_is_valid():
+    if is_valid("full_name", "email", "phone"):
         saved = db.execute(
             "UPDATE users SET full_name = %s, email = LOWER(%s), phone = %s WHERE user_id = %s AND role = 'STAFF'",
             (field("full_name"), field("email"), field("phone"), user_id),

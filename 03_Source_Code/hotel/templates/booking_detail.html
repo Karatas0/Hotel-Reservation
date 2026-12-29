@@ -19,7 +19,7 @@
       {% endfor %}
     </select>
   </div>
-  <div class="col-md-2"><input class="form-control" name="quantity" type="number" value="1" aria-label="Quantity" required></div>
+  <div class="col-md-2"><input class="form-control" name="quantity" type="number" min="1" max="100" value="1" aria-label="Quantity" required></div>
   <div class="col-md-2"><button class="btn btn-dark">Add</button></div>
 </form>
 {% endif %}
@@ -32,7 +32,7 @@
     <td>
       {% if can_edit %}
       <form class="d-flex gap-2" method="post" action="{{ url_for('staff.update_booking_service', booking_id=booking.booking_id, item_id=item.booking_service_id) }}">
-        <input class="form-control form-control-sm w-auto" name="quantity" type="number" value="{{ item.quantity }}" aria-label="Quantity" required>
+        <input class="form-control form-control-sm w-auto" name="quantity" type="number" min="1" max="100" value="{{ item.quantity }}" aria-label="Quantity" required>
         <button class="btn btn-sm btn-outline-secondary">Save</button>
       </form>
       {% else %}

@@ -6,12 +6,9 @@
   <div class="col-md-6">
     <form class="card card-body" method="post" action="{{ url_for('guest.update_profile') }}">
       <h2 class="h5">My details</h2>
-      <label class="form-label" for="full_name">Full name</label>
-      <input class="form-control mb-3" id="full_name" name="full_name" type="text" autocomplete="name" value="{{ form.full_name }}" required>
-      <label class="form-label" for="email">Email</label>
-      <input class="form-control mb-3" id="email" name="email" type="email" autocomplete="email" value="{{ form.email }}" required>
-      <label class="form-label" for="phone">Phone</label>
-      <input class="form-control mb-3" id="phone" name="phone" type="tel" autocomplete="tel" pattern="\+?([0-9] ?){10,15}" title="Only numbers, for example 0541 220 10 01" placeholder="0541 220 10 01" value="{{ form.phone or '' }}">
+      <div class="row g-3 mb-3">
+        {% with column = 'col-12' %}{% include 'contact_fields.html' %}{% endwith %}
+      </div>
       <div><button class="btn btn-dark">Save changes</button></div>
     </form>
   </div>
@@ -19,12 +16,12 @@
     <form class="card card-body" method="post" action="{{ url_for('guest.change_password') }}">
       <h2 class="h5">Change password</h2>
       <label class="form-label" for="current_password">Current password</label>
-      <input class="form-control mb-3" id="current_password" name="current_password" type="password" autocomplete="current-password" required>
+      <input class="form-control mb-3" id="current_password" name="current_password" type="password" maxlength="64" autocomplete="current-password" required>
       <label class="form-label" for="new_password">New password</label>
-      <input class="form-control" id="new_password" name="new_password" type="password" autocomplete="new-password" minlength="8" required>
-      <div class="form-text mb-3">At least 8 characters</div>
+      <input class="form-control" id="new_password" name="new_password" type="password" maxlength="64" autocomplete="new-password" minlength="8" pattern="{{ rules.password[0] }}" title="{{ rules.password[1] }}" required>
+      <div class="form-text mb-3">At least 8 characters, no spaces</div>
       <label class="form-label" for="new_password_again">New password again</label>
-      <input class="form-control mb-3" id="new_password_again" name="new_password_again" type="password" autocomplete="new-password" minlength="8" required>
+      <input class="form-control mb-3" id="new_password_again" name="new_password_again" type="password" maxlength="64" autocomplete="new-password" minlength="8" pattern="{{ rules.password[0] }}" title="{{ rules.password[1] }}" required>
       <div><button class="btn btn-dark">Change password</button></div>
     </form>
   </div>

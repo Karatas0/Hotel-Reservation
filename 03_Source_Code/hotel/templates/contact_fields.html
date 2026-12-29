@@ -1,0 +1,13 @@
+<div class="{{ column }}">
+  <label class="form-label" for="full_name">Full name</label>
+  <input class="form-control" id="full_name" name="full_name" type="text" maxlength="100" autocomplete="name" pattern="{{ rules.full_name[0] }}" title="{{ rules.full_name[1] }}" placeholder="Name Surname" value="{{ form.full_name }}" required>
+</div>
+<div class="{{ column }}">
+  <label class="form-label" for="email">Email</label>
+  <input class="form-control" id="email" name="email" type="email" maxlength="120" autocomplete="email" pattern="{{ rules.email[0] }}" title="{{ rules.email[1] }}" placeholder="name@mail.com" value="{{ form.email }}" required>
+</div>
+<div class="{{ column }}">
+  <label class="form-label" for="phone">Phone</label>
+  <input class="form-control" id="phone" name="phone" type="tel" maxlength="20" autocomplete="tel" pattern="{{ rules.phone[0] }}" title="{{ rules.phone[1] }}" placeholder="0 5xx xxx xx xx" value="{{ form.phone }}" required>
+</div>
+<script src="{{ url_for('static', filename='phone.js') }}" defer></script>

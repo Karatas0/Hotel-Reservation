@@ -9,27 +9,40 @@ from . import db
 
 bp = Blueprint("auth", __name__)
 
+RULES = {
+    "full_name": (r"[A-Za-zÀ-ž]+([ .'\-]+[A-Za-zÀ-ž]+)+", "Please write the name and surname, only with letters."),
+    "email": (r"[A-Za-z0-9._+\-]+@([A-Za-z0-9\-]+\.)+[A-Za-z]{2,}", "Please write a correct email, for example name@mail.com."),
+    "phone": (
+        r"0 5[0-9]{2} [0-9]{3} [0-9]{2} [0-9]{2}|\+[1-9][0-9]{7,14}",
+        "Please write the phone as 0 5xx xxx xx xx. Foreign numbers start with + and the country code.",
+    ),
+    "password": (r"\S{8,64}", "Password must have 8 to 64 characters and no spaces."),
+    "type_name": (r"[A-Za-zÀ-ž][A-Za-zÀ-ž0-9 \(\).,&\-]+", "The type name must start with a letter."),
+    "service_name": (r"[A-Za-zÀ-ž][A-Za-zÀ-ž0-9 \(\).,&\-]+", "The service name must start with a letter."),
+    "room_number": (r"[0-9]{3,4}", "Room number must have 3 or 4 digits, for example 101."),
+}
+
 
 def field(name):
     return request.form.get(name, "").replace("\x00", "").strip() or None
 
 
-def password_is_valid(password, password_again):
-    if len(password) < 8:
-        flash("Password must have at least 8 characters.", "danger")
-        return False
-    if password != password_again:
-        flash("The two passwords are not the same.", "danger")
-        return False
+def is_valid(*names):
+    for name in names:
+        pattern, message = RULES[name]
+        if not re.fullmatch(pattern, field(name) or ""):
+            flash(message, "danger")
+            return False
     return True
 
 
-def contact_is_valid():
-    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", field("email") or ""):
-        flash("Please write a correct email, for example name@mail.com.", "danger")
+def password_is_valid(password, password_again):
+    pattern, message = RULES["password"]
+    if not re.fullmatch(pattern, password):
+        flash(message, "danger")
         return False
-    if field("phone") and not re.fullmatch(r"\+?([0-9] ?){10,15}", field("phone")):
-        flash("Phone can only have numbers, for example 0541 220 10 01.", "danger")
+    if password != password_again:
+        flash("The two passwords are not the same.", "danger")
         return False
     return True
 
@@ -45,6 +58,11 @@ def role_required(*roles):
             return page(*args, **kwargs)
         return check_role
     return decorator
+
+
+@bp.app_context_processor
+def add_rules():
+    return {"rules": RULES}
 
 
 @bp.before_app_request
@@ -109,7 +127,7 @@ def login():
 @bp.route("/register", methods=["POST"])
 def register():
     password = request.form.get("password", "")
-    if contact_is_valid() and password_is_valid(password, request.form.get("password_again", "")):
+    if is_valid("full_name", "email", "phone") and password_is_valid(password, request.form.get("password_again", "")):
         saved = db.execute(
             """INSERT INTO users (full_name, email, phone, password_hash, role)
                VALUES (%s, LOWER(%s), %s, %s, 'GUEST')""",

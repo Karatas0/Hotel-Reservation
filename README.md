@@ -1,4 +1,4 @@
-# SBTÜ Otel
+# SBTÜ Hotel
 
 Hotel booking system. Term project for Database Systems and Applications.
 

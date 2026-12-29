@@ -41,13 +41,39 @@ You need Docker Desktop and Python 3.10 or newer. Run every command inside `03_S
 
 ## Demo accounts
 
-All sample accounts use the password `Hotel2026!`.
+**The password of every account is `12345678`.**
 
-| Role  | Email                      |
-|-------|----------------------------|
-| Admin | selin.aksoy@hotel.example  |
-| Staff | omer.karatas@hotel.example |
-| Guest | yasin.uzun@mail.example    |
+| Role | Name | Email |
+|------|------|-------|
+| Admin | Selin Aksoy | `admin@hotel.com` |
+| Admin | Murat Eren | `murat@hotel.com` |
+| Staff | Omer Karatas | `omer@hotel.com` |
+| Staff | Derya Yildiz | `derya@hotel.com` |
+| Staff | Kerem Acar | `kerem@hotel.com` |
+| Staff | Buse Tan | `buse@hotel.com` |
+| Guest | Mehmet Yasin Uzun | `yasin@hotel.com` |
+| Guest | Ayse Demir | `ayse@hotel.com` |
+
+The other guests are also `name@hotel.com`: can, zeynep, emre, elif, burak, fatma, hakan, ece, anna, james, sofia, serkan, gizem, tolga, merve, onur, irem.
+
+- The admin accounts come with the setup, in `02_seed.sql`. There is no page that creates an admin.
+- The admin creates the staff accounts on the **Staff** page.
+- Everybody who registers on the website is a guest. A guest account cannot be changed to a staff account.
+
+## Form rules
+
+The browser, the application and the database check the same rules.
+
+| Field | Rule |
+|-------|------|
+| Name | Name and surname, only letters |
+| Email | `name@mail.com`, unique |
+| Phone | `0 5xx xxx xx xx`. The spaces are added while typing. Foreign numbers start with `+` and the country code |
+| Password | 8 to 64 characters, no spaces. Saved as a hash |
+| Room number | 3 or 4 digits, unique |
+| Room type and service name | Starts with a letter, unique |
+
+All of them are required. The patterns are in `RULES` in `hotel/auth.py` and in the `CHECK` lines of `01_schema_updated.sql`.
 
 ## What each role can do
 
@@ -68,3 +94,4 @@ All sample accounts use the password `Hotel2026!`.
 | `hotel/guest.py`      | Guest pages                                           |
 | `hotel/booking.py`    | Search, book, cancel, check-in, check-out             |
 | `hotel/templates/`    | HTML pages                                            |
+| `hotel/static/phone.js` | Adds the spaces to the phone number while typing |
