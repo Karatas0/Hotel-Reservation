@@ -16,7 +16,7 @@ CREATE INDEX IF NOT EXISTS idx_history_booking ON booking_history (booking_id);
 -- ROLES
 -- postgres       : owner, creates and changes the tables
 -- hotel_app      : used by the website, only reads and writes rows
--- hotel_readonly : used for reports, cannot see the users table
+-- hotel_readonly : used for DuckDB and read-only queries, cannot see the users table
 
 DO $$
 BEGIN

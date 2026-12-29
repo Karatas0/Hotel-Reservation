@@ -1,4 +1,4 @@
--- Hotel Booking System: transaction tests. Run on a fresh database. All changes are taken back at the end.
+-- Hotel Booking System: transaction tests. Run on a fresh database. Parts 1 and 2 are rolled back.
 
 \set ON_ERROR_STOP off
 

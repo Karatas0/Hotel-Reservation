@@ -41,7 +41,7 @@ python start.py --local
 
 ## Tests
 
-Transaction tests. Run them after `python start.py --reset`. They do not change the data.
+Transaction tests. Run them after `python start.py --reset`. The file runs parts 1 and 2 and rolls them back. Parts 3 and 4 need two windows and are typed by hand. They save data, so run `--reset` after them.
 
 ```powershell
 docker compose exec db psql -U postgres -d hotel -f /sql/transactions_test.sql
@@ -96,11 +96,13 @@ The browser, the application and the database check the same rules.
 | Name | Name and surname, only letters |
 | Email | `name@mail.com`, unique |
 | Phone | `0 5xx xxx xx xx`. The spaces are added while typing. Foreign numbers start with `+` and the country code |
-| Password | 8 to 64 characters, no spaces. Saved as a hash |
+| Password | 8 to 64 characters, no spaces. At least one capital letter, one small letter, one number and one special character |
 | Room number | 3 or 4 digits, unique |
 | Room type and service name | Starts with a letter, unique |
 
 All of them are required. The patterns are in `RULES` in `hotel/auth.py` and in the `CHECK` lines of `schema.sql`.
+
+Passwords are saved as a hash, so the database cannot check them. The browser and `hotel/auth.py` check them when an account is made or a password is changed. The login page only compares the password, so the demo password `12345678` works.
 
 ## What each role can do
 

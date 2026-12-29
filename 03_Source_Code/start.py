@@ -89,7 +89,10 @@ def announce(address):
     print("Cloudflare is preparing the public address. This can take 10 minutes. Do not close this window.")
     while not is_reachable(address):
         time.sleep(10)
-    print("\n" + "=" * 70 + "\n  PUBLIC ADDRESS: " + address + "\n" + "=" * 70 + "\n")
+    print("\n" + "=" * 70)
+    print("  THIS COMPUTER:  " + SITE)
+    print("  PUBLIC ADDRESS: " + address)
+    print("=" * 70 + "\n")
 
 
 def read_tunnel_log(tunnel):
