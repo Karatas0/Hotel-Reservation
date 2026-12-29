@@ -22,15 +22,17 @@ CREATE OR REPLACE VIEW front_desk_today AS
 SELECT b.booking_id,
        u.full_name,
        r.room_number,
-       CASE WHEN b.booking_status = 'CONFIRMED' THEN 'Arrival' ELSE 'Departure' END AS type,
+       CASE WHEN b.booking_status = 'CONFIRMED' THEN 'Arrival'
+            WHEN b.check_out_date < CURRENT_DATE THEN 'Overdue'
+            ELSE 'Departure' END AS type,
        b.preferences -> 'arrival' ->> 'time' AS arrival_time,
        i.total
 FROM bookings b
 JOIN users u ON u.user_id = b.guest_id
 JOIN rooms r ON r.room_id = b.room_id
 JOIN booking_invoices i ON i.booking_id = b.booking_id
-WHERE (b.booking_status = 'CONFIRMED' AND b.check_in_date = CURRENT_DATE)
-   OR (b.booking_status = 'CHECKED_IN' AND b.check_out_date = CURRENT_DATE);
+WHERE (b.booking_status = 'CONFIRMED' AND b.check_in_date <= CURRENT_DATE AND b.check_out_date > CURRENT_DATE)
+   OR (b.booking_status = 'CHECKED_IN' AND b.check_out_date <= CURRENT_DATE);
 
 CREATE OR REPLACE VIEW monthly_revenue AS
 WITH months AS (

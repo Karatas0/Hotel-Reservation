@@ -1,4 +1,5 @@
 -- Hotel Booking System: indexes and database roles. Run after views_procedures_triggers.sql.
+-- Run it with psql, not with pgAdmin: \getenv is a psql command and reads the passwords.
 
 -- INDEXES
 

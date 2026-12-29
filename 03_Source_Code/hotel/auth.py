@@ -11,7 +11,7 @@ bp = Blueprint("auth", __name__)
 
 
 def field(name):
-    return request.form.get(name, "").strip() or None
+    return request.form.get(name, "").replace("\x00", "").strip() or None
 
 
 def password_is_valid(password, password_again):
@@ -68,7 +68,8 @@ def home():
                  WHERE b.room_id = r.room_id
                    AND b.booking_status IN ('CONFIRMED', 'CHECKED_IN')
                    AND b.check_in_date <= CURRENT_DATE
-                   AND b.check_out_date > CURRENT_DATE
+                   AND (b.check_out_date > CURRENT_DATE
+                        OR (b.booking_status = 'CHECKED_IN' AND b.check_out_date < CURRENT_DATE))
              )
            GROUP BY rt.room_type_id
            ORDER BY rt.base_price"""

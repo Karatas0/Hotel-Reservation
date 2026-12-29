@@ -24,7 +24,7 @@
     <div class="col-md-3">
       <label class="form-label" for="status">Status</label>
       <select class="form-select" id="status" name="status">
-        {% for status in ['AVAILABLE', 'OCCUPIED', 'CLEANING', 'MAINTENANCE'] %}
+        {% for status in (['OCCUPIED'] if edit and edit.status == 'OCCUPIED' else ['AVAILABLE', 'CLEANING', 'MAINTENANCE']) %}
         <option {{ 'selected' if form.status == status }}>{{ status }}</option>
         {% endfor %}
       </select>

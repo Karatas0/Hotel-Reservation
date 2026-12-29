@@ -1,6 +1,6 @@
 from datetime import date
 
-from flask import Blueprint, redirect, render_template, request, url_for
+from flask import Blueprint, flash, redirect, render_template, request, url_for
 from werkzeug.security import generate_password_hash
 
 from . import db
@@ -70,6 +70,9 @@ def rooms(room_id=None):
 @bp.route("/rooms/add", methods=["POST"])
 @role_required("ADMIN")
 def add_room():
+    if field("status") == "OCCUPIED":
+        flash("OCCUPIED is set at check-in and it only changes at check-out.", "danger")
+        return rooms()
     saved = db.execute(
         "INSERT INTO rooms (room_number, floor, room_type_id, status) VALUES (%s, %s, %s, %s)",
         (field("room_number"), field("floor"), field("room_type_id"), field("status")),
@@ -83,6 +86,10 @@ def add_room():
 @bp.route("/rooms/<int:room_id>/update", methods=["POST"])
 @role_required("ADMIN")
 def update_room(room_id):
+    room = db.fetch_one("SELECT status FROM rooms WHERE room_id = %s", (room_id,))
+    if room and (room["status"] == "OCCUPIED") != (field("status") == "OCCUPIED"):
+        flash("OCCUPIED is set at check-in and it only changes at check-out.", "danger")
+        return rooms(room_id)
     saved = db.execute(
         "UPDATE rooms SET room_number = %s, floor = %s, room_type_id = %s, status = %s WHERE room_id = %s",
         (field("room_number"), field("floor"), field("room_type_id"), field("status"), room_id),
