@@ -19,13 +19,17 @@ window.fetch = async (url) => {
   if (checkOut > dayText(365)) {
     return Response.json({ error: "Rooms can be booked for the next 365 days only." }, { status: 400 });
   }
+  const people = Number(query.get("people"));
+  if (!(people >= 1 && people <= 20)) {
+    return Response.json({ error: "The number of guests must be between 1 and 20." }, { status: 400 });
+  }
   if (document.querySelector('a[href="login.html"]')) sessionStorage.setItem("lastSearch", "?" + query);
   const takenRooms = bookedDates
     .filter(([room, start, end]) => start < checkOut && end > checkIn)
     .map(([room]) => room);
   const rooms = allRooms.map((room) => ({
     ...room,
-    is_free: room.is_free && room.capacity >= Number(query.get("people")) && !takenRooms.includes(room.room_number),
+    is_free: room.is_free && room.capacity >= people && !takenRooms.includes(room.room_number),
   }));
   return Response.json({ nights: Math.round((new Date(checkOut) - new Date(checkIn)) / 86400000), rooms });
 };
