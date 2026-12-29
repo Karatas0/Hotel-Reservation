@@ -21,13 +21,25 @@ The website opens at http://127.0.0.1:5000. Use the same command every time. You
 | 3. Python packages | Creates `.venv` and installs `requirements.txt` |
 | 4. Website | Starts Flask and opens the browser |
 
-To delete your changes and get fresh sample data for today:
+To delete your changes and get fresh sample data from today on:
 
 ```powershell
 python start.py --reset
 ```
 
 To stop, press `Ctrl+C`. The database stops with `docker compose stop`.
+
+## Show the website on the internet
+
+Put `cloudflared.exe` ([download](https://github.com/cloudflare/cloudflared/releases)) next to `start.py` and run:
+
+```powershell
+python start.py --share
+```
+
+The database and the website still run on this computer. Cloudflare Tunnel gives a temporary public address, and `start.py` prints it as `PUBLIC ADDRESS` when it is ready. This can take 10 minutes, so start early. The address is different every time and closes with `Ctrl+C`.
+
+Everybody who has the address can open the website, so share it only during the presentation.
 
 ## Tests
 
@@ -54,13 +66,28 @@ DuckDB comparison. It reads `hotel_test`, so run the index test first.
 
 ## Demo accounts
 
-All sample accounts use the password `Hotel2026!`.
+**The password of every account is `12345678`.**
 
-| Role  | Email                      |
-|-------|----------------------------|
-| Admin | selin.aksoy@hotel.example  |
-| Staff | omer.karatas@hotel.example |
-| Guest | yasin.uzun@mail.example    |
+| Role | Name | Email |
+|------|------|-------|
+| Admin | Selin Aksoy | `admin@hotel.com` |
+| Admin | Murat Eren | `murat@hotel.com` |
+| Staff | Omer Karatas | `omer@hotel.com` |
+| Staff | Derya Yildiz | `derya@hotel.com` |
+| Staff | Kerem Acar | `kerem@hotel.com` |
+| Staff | Buse Tan | `buse@hotel.com` |
+| Guest | Mehmet Yasin Uzun | `yasin@hotel.com` |
+| Guest | Ayse Demir | `ayse@hotel.com` |
+
+The other guests are also `name@hotel.com`: can, zeynep, emre, elif, burak, fatma, hakan, ece, anna, james, sofia, serkan, gizem, tolga, merve, onur, irem, ali, deniz, selma, kaan, nil, mert, aylin, umut, lena, paul.
+
+- The admin accounts come with the setup, in `seed.sql`. There is no page that creates an admin.
+- The admin creates the staff accounts on the **Staff** page.
+- Everybody who registers on the website is a guest. A guest account cannot be changed to a staff account.
+
+## Demo data
+
+The setup adds past bookings, today's arrivals and 60 bookings for the next 30 days, counted from the day of the setup (`demo_data.sql`). To move them to today again, run `python start.py --reset`. This deletes the bookings and accounts you added.
 
 ## What each role can do
 
@@ -80,5 +107,6 @@ All sample accounts use the password `Hotel2026!`.
 | `hotel/admin.py`      | Admin pages                                           |
 | `hotel/staff.py`      | Staff pages                                           |
 | `hotel/guest.py`      | Guest pages                                           |
-| `hotel/booking.py`    | Search, book, cancel, check-in, check-out             |
+| `hotel/booking.py`    | Free rooms as JSON (`/api/rooms`), book, cancel, check-in, check-out |
+| `hotel/static/rooms.js` | Gets the free rooms with `fetch` and draws the hotel |
 | `hotel/templates/`    | HTML pages                                            |
