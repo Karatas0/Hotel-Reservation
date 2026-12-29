@@ -1,6 +1,6 @@
 from datetime import date, timedelta
 
-from flask import Blueprint, abort, flash, g, redirect, render_template, request, session, url_for
+from flask import Blueprint, abort, flash, g, jsonify, redirect, render_template, request, session, url_for
 from psycopg2.extras import Json
 
 from . import db
@@ -9,20 +9,16 @@ from .auth import field, role_required
 bp = Blueprint("booking", __name__)
 
 
-def dates_are_valid(check_in, check_out):
+def date_error(check_in, check_out):
     if not check_in or not check_out or not date.today() <= check_in < check_out:
-        flash("Check-in cannot be in the past and check-out must be after check-in.", "danger")
-        return False
+        return "Check-in cannot be in the past and check-out must be after check-in."
     if check_out > date.today() + timedelta(days=365):
-        flash("Rooms can be booked for the next 365 days only.", "danger")
-        return False
-    return True
+        return "Rooms can be booked for the next 365 days only."
+    return None
 
 
 def read_preferences():
     preferences = {}
-    if request.form.get("floor") in ("high", "low"):
-        preferences["floor"] = request.form["floor"]
     if request.form.get("pet"):
         preferences["pet"] = True
     if request.form.get("arrival_time"):
@@ -32,43 +28,49 @@ def read_preferences():
 
 @bp.route("/search")
 def search():
-    check_in = request.args.get("check_in", type=date.fromisoformat)
-    check_out = request.args.get("check_out", type=date.fromisoformat)
-    people = request.args.get("people", 1, type=int)
-
-    rooms = []
-    nights = 0
-    if request.args and dates_are_valid(check_in, check_out):
-        nights = (check_out - check_in).days
-        rooms = db.fetch_all(
-            """SELECT r.room_id, r.room_number, rt.type_name, rt.capacity, rt.base_price
-               FROM rooms r
-               JOIN room_types rt ON rt.room_type_id = r.room_type_id
-               WHERE rt.capacity >= %s
-                 AND r.status <> 'MAINTENANCE'
-                 AND NOT EXISTS (
-                     SELECT 1 FROM bookings b
-                     WHERE b.room_id = r.room_id
-                       AND b.booking_status IN ('CONFIRMED', 'CHECKED_IN')
-                       AND b.check_in_date < %s
-                       AND (b.check_out_date > %s
-                            OR (b.booking_status = 'CHECKED_IN' AND b.check_out_date < CURRENT_DATE
-                                AND %s = CURRENT_DATE))
-                 )
-               ORDER BY rt.base_price, r.room_number""",
-            (people, check_out, check_in, check_in),
-        )
-
-    if g.user is None:
-        session["last_search"] = request.full_path
-
     guests = []
     if g.user and g.user["role"] == "STAFF":
         guests = db.fetch_all("SELECT user_id, full_name, email FROM users WHERE role = 'GUEST' ORDER BY full_name")
     return render_template(
         "search.html",
-        rooms=rooms, nights=nights, guests=guests, check_in=check_in, check_out=check_out, people=people,
+        guests=guests,
+        check_in=request.args.get("check_in", date.today(), type=date.fromisoformat),
+        check_out=request.args.get("check_out", date.today() + timedelta(days=1), type=date.fromisoformat),
+        people=request.args.get("people", 1, type=int),
     )
+
+
+@bp.route("/api/rooms")
+def api_rooms():
+    check_in = request.args.get("check_in", type=date.fromisoformat)
+    check_out = request.args.get("check_out", type=date.fromisoformat)
+    people = request.args.get("people", 1, type=int)
+    error = date_error(check_in, check_out)
+    if error:
+        return jsonify(error=error), 400
+
+    if g.user is None:
+        session["last_search"] = url_for("booking.search", check_in=check_in, check_out=check_out, people=people)
+
+    rooms = db.fetch_all(
+        """SELECT r.room_id, r.room_number, r.floor, rt.type_name, rt.capacity, rt.base_price,
+                  rt.capacity >= %s
+                  AND r.status <> 'MAINTENANCE'
+                  AND NOT EXISTS (
+                      SELECT 1 FROM bookings b
+                      WHERE b.room_id = r.room_id
+                        AND b.booking_status IN ('CONFIRMED', 'CHECKED_IN')
+                        AND b.check_in_date < %s
+                        AND (b.check_out_date > %s
+                             OR (b.booking_status = 'CHECKED_IN' AND b.check_out_date < CURRENT_DATE
+                                 AND %s = CURRENT_DATE))
+                  ) AS is_free
+           FROM rooms r
+           JOIN room_types rt ON rt.room_type_id = r.room_type_id
+           ORDER BY r.room_number""",
+        (people, check_out, check_in, check_in),
+    )
+    return jsonify(nights=(check_out - check_in).days, rooms=rooms)
 
 
 @bp.route("/book", methods=["POST"])
@@ -77,7 +79,9 @@ def book():
     room_id = request.form.get("room_id", type=int)
     check_in = request.form.get("check_in", type=date.fromisoformat)
     check_out = request.form.get("check_out", type=date.fromisoformat)
-    if not dates_are_valid(check_in, check_out):
+    error = date_error(check_in, check_out)
+    if error:
+        flash(error, "danger")
         return redirect(url_for("booking.search"))
 
     search_page = url_for(

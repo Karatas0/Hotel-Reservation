@@ -3,9 +3,8 @@
 {% block content %}
 <h1 class="h3">Booking {{ booking.booking_id }} / Room {{ booking.room_number }} / {{ booking.full_name }}</h1>
 <p>{{ booking.type_name }}, {{ booking.check_in_date }} to {{ booking.check_out_date }}, {{ booking.booking_status }}</p>
-{% if booking.preferences %}
+{% if booking.preferences.pet or booking.preferences.arrival %}
 <p>Preferences:
-  {% if booking.preferences.floor %}{{ booking.preferences.floor }} floor.{% endif %}
   {% if booking.preferences.pet %}Has a pet.{% endif %}
   {% if booking.preferences.arrival %}Arrives at {{ booking.preferences.arrival.time }}.{% endif %}
 </p>
@@ -26,7 +25,7 @@
       {% endfor %}
     </select>
   </div>
-  <div class="col-md-2"><input class="form-control" name="quantity" type="number" value="1" aria-label="Quantity" required></div>
+  <div class="col-md-2"><input class="form-control" name="quantity" type="number" min="1" max="100" value="1" aria-label="Quantity" required></div>
   <div class="col-md-2"><button class="btn btn-dark">Add</button></div>
 </form>
 {% endif %}
@@ -39,7 +38,7 @@
     <td>
       {% if can_edit %}
       <form class="d-flex gap-2" method="post" action="{{ url_for('staff.update_booking_service', booking_id=booking.booking_id, item_id=item.booking_service_id) }}">
-        <input class="form-control form-control-sm w-auto" name="quantity" type="number" value="{{ item.quantity }}" aria-label="Quantity" required>
+        <input class="form-control form-control-sm w-auto" name="quantity" type="number" min="1" max="100" value="{{ item.quantity }}" aria-label="Quantity" required>
         <button class="btn btn-sm btn-outline-secondary">Save</button>
       </form>
       {% else %}

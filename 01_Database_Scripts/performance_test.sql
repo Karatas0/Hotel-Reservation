@@ -12,7 +12,7 @@ SELECT 7 + n % 19,
        (1 + n % 5) * (900 + n % 24 * 100),
        'CHECKED_OUT',
        CASE WHEN n % 200 = 0 THEN '{"pet": true}'::jsonb
-            WHEN n % 3 = 0 THEN '{"floor": "high"}'::jsonb
+            WHEN n % 3 = 0 THEN '{"arrival": {"time": "14:00"}}'::jsonb
             ELSE '{}'::jsonb END
 FROM generate_series(1, 200000) AS n;
 ALTER TABLE bookings ENABLE TRIGGER booking_status_log;

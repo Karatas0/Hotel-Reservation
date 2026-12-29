@@ -53,3 +53,53 @@ a { color: #176a75; }
 }
 
 .form-control, .form-select, .btn { font-variant-numeric: lining-nums; }
+
+.plan { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; background: #fff; border: 1px solid #cfd8d6; border-radius: 3px; overflow: hidden; }
+.plan-picture { display: flex; flex-direction: column; }
+.plan svg { display: block; width: 100%; }
+#hotel { flex: 1 0 auto; }
+.plan-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: .7rem 1rem; border-top: 1px solid #cfd8d6; }
+.plan-bar input { flex: 1 1 5rem; accent-color: #a65433; min-width: 0; }
+.plan-bar output { font-weight: 600; min-width: 3.2rem; }
+.key { display: inline-flex; align-items: center; gap: .4rem; }
+.key::before { content: ""; width: 1.1rem; height: .9rem; border-radius: 2px; background: var(--key); }
+.plan-card { border-left: 1px solid #cfd8d6; padding: 1.25rem; }
+.plan-card h2 { font-size: 1.45rem; margin: 1rem 0 .15rem; }
+.plan-card dl { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; margin: .9rem 0; }
+.plan-card dt { font-weight: 400; color: #55666c; }
+.plan-card dd { margin: 0; text-align: right; }
+.plan-card .total { color: #a65433; font-size: 1.4rem; font-weight: 600; }
+.view { border: 6px solid #143c4a; border-radius: 3px; overflow: hidden; background: #143c4a; }
+
+.floor { animation: rise .7s cubic-bezier(.2, .8, .3, 1) both; animation-delay: calc(var(--floor) * .16s); }
+@keyframes rise { from { transform: translateY(46px); opacity: 0; } }
+.cloud { animation: drift 70s linear infinite alternate; }
+.cloud + .cloud { animation-duration: 95s; animation-direction: alternate-reverse; }
+@keyframes drift { from { transform: translateX(-70px); } to { transform: translateX(110px); } }
+.glass { fill: #30464f; transition: fill .55s; }
+.room text { fill: #c9d5d8; font-size: 21px; font-weight: 600; text-anchor: middle; transition: fill .55s; pointer-events: none; }
+.room .pane { stroke: #143c4a; stroke-width: 2; opacity: .35; }
+.room .frame { fill: none; stroke: #f7f1e1; stroke-width: 3; transition: stroke .2s; }
+.room.free { cursor: pointer; }
+.room.free .glass { fill: #ffd67a; }
+.room.free text { fill: #3f2c08; }
+.room.free:hover .frame, .room.free:focus-visible .frame { stroke: #1c7c86; stroke-width: 5; }
+.room.free.chosen .frame { stroke: #a65433; stroke-width: 6; }
+.room:focus { outline: none; }
+.plan-book { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: end; gap: 1rem 1.5rem; padding: 1rem 1.25rem; border-top: 1px solid #cfd8d6; }
+.plan-book[hidden] { display: none; }
+.plan-book .form-select { width: 17rem; }
+.plan-book .btn { flex: 0 1 12rem; margin-left: auto; }
+.curtain { transition: transform 1.1s cubic-bezier(.4, 0, .2, 1); }
+.view.open .curtain.left { transform: translateX(-122px); }
+.view.open .curtain.right { transform: translateX(122px); }
+
+@media (max-width: 991px) {
+  .plan { grid-template-columns: minmax(0, 1fr); }
+  .plan-card { border-left: 0; border-top: 1px solid #cfd8d6; }
+  .plan-book .btn { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floor, .cloud { animation: none; }
+  .curtain, .glass, .room text { transition: none; }
+}
