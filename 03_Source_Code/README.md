@@ -29,17 +29,15 @@ python start.py --reset
 
 To stop, press `Ctrl+C`. The database stops with `docker compose stop`.
 
-## Show the website on the internet
+## Public address
 
-Put `cloudflared.exe` ([download](https://github.com/cloudflare/cloudflared/releases)) next to `start.py` and run:
+If `cloudflared.exe` ([download](https://github.com/cloudflare/cloudflared/releases)) is next to `start.py`, the same command also opens the website to the internet. The database and the website still run on this computer. Cloudflare Tunnel gives a temporary address, and `start.py` prints it as `PUBLIC ADDRESS` when it is ready. This can take 10 minutes, so start early. The address is different every time and closes with `Ctrl+C`.
+
+Everybody who has the address and the password can log in. To open the website only on this computer:
 
 ```powershell
-python start.py --share
+python start.py --local
 ```
-
-The database and the website still run on this computer. Cloudflare Tunnel gives a temporary public address, and `start.py` prints it as `PUBLIC ADDRESS` when it is ready. This can take 10 minutes, so start early. The address is different every time and closes with `Ctrl+C`.
-
-Everybody who has the address can open the website, so share it only during the presentation.
 
 ## Tests
 
@@ -89,6 +87,21 @@ The other guests are also `name@hotel.com`: can, zeynep, emre, elif, burak, fatm
 
 The setup adds past bookings, today's arrivals and 60 bookings for the next 30 days, counted from the day of the setup (`demo_data.sql`). To move them to today again, run `python start.py --reset`. This deletes the bookings and accounts you added.
 
+## Form rules
+
+The browser, the application and the database check the same rules.
+
+| Field | Rule |
+|-------|------|
+| Name | Name and surname, only letters |
+| Email | `name@mail.com`, unique |
+| Phone | `0 5xx xxx xx xx`. The spaces are added while typing. Foreign numbers start with `+` and the country code |
+| Password | 8 to 64 characters, no spaces. Saved as a hash |
+| Room number | 3 or 4 digits, unique |
+| Room type and service name | Starts with a letter, unique |
+
+All of them are required. The patterns are in `RULES` in `hotel/auth.py` and in the `CHECK` lines of `schema.sql`.
+
 ## What each role can do
 
 - Visitor (no account): see the home page, the free rooms and the prices, search by date
@@ -109,4 +122,5 @@ The setup adds past bookings, today's arrivals and 60 bookings for the next 30 d
 | `hotel/guest.py`      | Guest pages                                           |
 | `hotel/booking.py`    | Free rooms as JSON (`/api/rooms`), book, cancel, check-in, check-out |
 | `hotel/static/rooms.js` | Gets the free rooms with `fetch` and draws the hotel |
+| `hotel/static/phone.js` | Adds the spaces to the phone number while typing |
 | `hotel/templates/`    | HTML pages                                            |

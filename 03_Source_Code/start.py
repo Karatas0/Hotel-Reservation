@@ -60,10 +60,7 @@ def site_is_open():
 
 
 def find_cloudflared():
-    program = shutil.which("cloudflared", path=str(FOLDER) + os.pathsep + os.environ["PATH"])
-    if program is None:
-        sys.exit("cloudflared is not found. Put cloudflared.exe next to start.py and run this command again.")
-    return program
+    return shutil.which("cloudflared", path=str(FOLDER) + os.pathsep + os.environ["PATH"])
 
 
 def is_reachable(address):
@@ -78,7 +75,6 @@ def announce(address):
     while not is_reachable(address):
         time.sleep(10)
     print("\n" + "=" * 70 + "\n  PUBLIC ADDRESS: " + address + "\n" + "=" * 70 + "\n")
-    webbrowser.open(address)
 
 
 def read_tunnel_log(tunnel):
@@ -98,23 +94,23 @@ def open_tunnel(program):
     return tunnel
 
 
-def run_website():
-    run(PYTHON, "-m", "flask", "--app", "hotel", "run")
-
-
-def share_website(program):
-    tunnel = open_tunnel(program)
+def open_website(cloudflared):
+    tunnel = open_tunnel(cloudflared) if cloudflared else None
     try:
         if site_is_open():
-            tunnel.wait()
+            print("The website is already open in another window. Close that window first to see code changes.")
+            webbrowser.open(SITE)
+            if tunnel:
+                tunnel.wait()
         else:
-            run_website()
+            threading.Timer(2, webbrowser.open, [SITE]).start()
+            run(PYTHON, "-m", "flask", "--app", "hotel", "run")
     finally:
-        tunnel.terminate()
+        if tunnel:
+            tunnel.terminate()
 
 
 def main():
-    cloudflared = find_cloudflared() if "--share" in sys.argv else None
     print("1/4 Settings")
     create_settings()
     print("2/4 Database")
@@ -124,13 +120,10 @@ def main():
     install_packages()
     print("4/4 Website:", SITE)
     print("Accounts: admin@hotel.com, omer@hotel.com (staff), yasin@hotel.com (guest). Password: 12345678")
-    if cloudflared:
-        share_website(cloudflared)
-    elif site_is_open():
-        webbrowser.open(SITE)
-    else:
-        threading.Timer(2, webbrowser.open, [SITE]).start()
-        run_website()
+    cloudflared = None if "--local" in sys.argv else find_cloudflared()
+    if cloudflared is None:
+        print("There is no public address. The website opens only on this computer.")
+    open_website(cloudflared)
 
 
 if __name__ == "__main__":
