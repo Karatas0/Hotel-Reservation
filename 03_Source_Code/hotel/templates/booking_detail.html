@@ -3,7 +3,7 @@
 {% block content %}
 <h1 class="h3">Booking {{ booking.booking_id }} / Room {{ booking.room_number }} / {{ booking.full_name }}</h1>
 <p>{{ booking.type_name }}, {{ booking.check_in_date }} to {{ booking.check_out_date }}, {{ booking.booking_status }}</p>
-{% if g.user.role == 'STAFF' and booking.booking_status == 'CONFIRMED' and booking.check_in_date <= today %}
+{% if g.user.role == 'STAFF' and booking.booking_status == 'CONFIRMED' and booking.check_in_date <= today < booking.check_out_date %}
 <form class="mb-3" method="post" action="{{ url_for('booking.check_in', booking_id=booking.booking_id) }}">
   <button class="btn btn-dark">Check-in</button>
 </form>

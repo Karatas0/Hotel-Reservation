@@ -19,14 +19,13 @@ CREATE TABLE users (
     email          VARCHAR(120) NOT NULL UNIQUE,
     password_hash  VARCHAR(255) NOT NULL,
     phone          VARCHAR(20),
-    role           VARCHAR(10)  NOT NULL DEFAULT 'GUEST' CHECK (role IN ('ADMIN', 'STAFF', 'GUEST')),
-    created_at     TIMESTAMPTZ  NOT NULL DEFAULT now()
+    role           VARCHAR(10)  NOT NULL DEFAULT 'GUEST' CHECK (role IN ('ADMIN', 'STAFF', 'GUEST'))
 );
 
 CREATE TABLE room_types (
     room_type_id   INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     type_name      VARCHAR(50)   NOT NULL UNIQUE,
-    base_price     DECIMAL(10,2) NOT NULL CHECK (base_price > 0),
+    base_price     DECIMAL(10,2) NOT NULL CHECK (base_price > 0 AND base_price <> 'NaN'),
     capacity       SMALLINT      NOT NULL CHECK (capacity > 0),
     description    TEXT
 );
@@ -49,7 +48,6 @@ CREATE TABLE bookings (
     total_room_price  DECIMAL(10,2) NOT NULL CHECK (total_room_price >= 0),
     booking_status    VARCHAR(12)   NOT NULL DEFAULT 'CONFIRMED'
                       CHECK (booking_status IN ('CONFIRMED', 'CHECKED_IN', 'CHECKED_OUT', 'CANCELLED')),
-    created_at        TIMESTAMPTZ   NOT NULL DEFAULT now(),
     CHECK (check_out_date > check_in_date),
     CONSTRAINT no_double_booking EXCLUDE USING gist (
         room_id WITH =,
@@ -60,7 +58,7 @@ CREATE TABLE bookings (
 CREATE TABLE services (
     service_id     INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     service_name   VARCHAR(60)   NOT NULL UNIQUE,
-    unit_price     DECIMAL(10,2) NOT NULL CHECK (unit_price >= 0),
+    unit_price     DECIMAL(10,2) NOT NULL CHECK (unit_price >= 0 AND unit_price <> 'NaN'),
     is_active      BOOLEAN       NOT NULL DEFAULT TRUE
 );
 
@@ -69,8 +67,7 @@ CREATE TABLE booking_services (
     booking_id             INTEGER       NOT NULL REFERENCES bookings ON DELETE CASCADE ON UPDATE CASCADE,
     service_id             INTEGER       NOT NULL REFERENCES services ON DELETE RESTRICT ON UPDATE CASCADE,
     quantity               SMALLINT      NOT NULL DEFAULT 1 CHECK (quantity > 0),
-    unit_price_at_booking  DECIMAL(10,2) NOT NULL CHECK (unit_price_at_booking >= 0),
-    added_at               TIMESTAMPTZ   NOT NULL DEFAULT now()
+    unit_price_at_booking  DECIMAL(10,2) NOT NULL CHECK (unit_price_at_booking >= 0)
 );
 
 CREATE TABLE payments (

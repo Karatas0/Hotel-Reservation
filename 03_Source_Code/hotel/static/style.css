@@ -44,8 +44,12 @@ a { color: #176a75; }
 
 .site-footer { border-top: 1px solid #cfd8d6; color: #55666c; font-size: .95rem; }
 
+.team { color: #143c4a; font-size: 1.12rem; font-weight: 600; }
+
 @media (max-width: 991px) {
   .hero { background-image: none; }
   .hero-text { padding: 2rem 0; }
   .hero h1 { font-size: 2.2rem; }
 }
+
+.form-control, .form-select, .btn { font-variant-numeric: lining-nums; }

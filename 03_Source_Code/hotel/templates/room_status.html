@@ -12,14 +12,18 @@
     <td>{{ row.type_name }}</td>
     <td>{{ row.status }}</td>
     <td>
+      {% if row.status == 'OCCUPIED' %}
+      Changes at check-out
+      {% else %}
       <form class="d-flex gap-2" method="post" action="{{ url_for('staff.update_room_status', room_id=row.room_id) }}">
         <select class="form-select form-select-sm w-auto" name="status" aria-label="New status">
-          {% for status in ['AVAILABLE', 'OCCUPIED', 'CLEANING', 'MAINTENANCE'] %}
+          {% for status in ['AVAILABLE', 'CLEANING', 'MAINTENANCE'] %}
           <option {{ 'selected' if row.status == status }}>{{ status }}</option>
           {% endfor %}
         </select>
         <button class="btn btn-sm btn-outline-secondary">Save</button>
       </form>
+      {% endif %}
     </td>
   </tr>
   {% endfor %}

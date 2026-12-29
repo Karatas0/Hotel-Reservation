@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}{% endblock %} | SBTÜ Otel</title>
+  <title>{% block title %}{% endblock %} | SBTÜ Hotel</title>
   <link rel="icon" href="{{ url_for('static', filename='logo.svg') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap.min.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
@@ -11,7 +11,7 @@
 <body>
 <header class="site-header">
   <div class="container d-flex flex-wrap align-items-center py-2">
-    <a class="brand me-4" href="{{ url_for('auth.index') }}"><img src="{{ url_for('static', filename='logo.svg') }}" alt="">SBTÜ Otel</a>
+    <a class="brand me-4" href="{{ url_for('auth.index') }}"><img src="{{ url_for('static', filename='logo.svg') }}" alt="">SBTÜ Hotel</a>
     <nav class="nav me-auto">
       {% if g.user and g.user.role == 'ADMIN' %}
       <a class="nav-link" href="{{ url_for('admin.room_types') }}">Room Types</a>
@@ -51,7 +51,15 @@
   {% block content %}{% endblock %}
 </main>
 <footer class="site-footer mt-4 py-3">
-  <div class="container">SBTÜ Otel is a term project by Mehmet Yasin UZUN and Ömer Osman KARATAŞ, Computer Engineering. It is not a real hotel.</div>
+  <div class="container d-flex align-items-center gap-3">
+    <img class="flex-shrink-0" src="{{ url_for('static', filename='university.png') }}" alt="Sivas University of Science and Technology" width="104" height="104">
+    <div>
+      <div class="team">Mehmet Yasin UZUN, Ömer Osman KARATAŞ</div>
+      SBTÜ Hotel, term project<br>
+      Computer Engineering<br>
+      Sivas University of Science and Technology
+    </div>
+  </div>
 </footer>
 </body>
 </html>

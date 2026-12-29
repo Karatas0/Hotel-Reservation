@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, timedelta
 
 from flask import Blueprint, abort, flash, g, redirect, render_template, request, session, url_for
 
@@ -9,10 +9,13 @@ bp = Blueprint("booking", __name__)
 
 
 def dates_are_valid(check_in, check_out):
-    if check_in and check_out and date.today() <= check_in < check_out:
-        return True
-    flash("Check-in cannot be in the past and check-out must be after check-in.", "danger")
-    return False
+    if not check_in or not check_out or not date.today() <= check_in < check_out:
+        flash("Check-in cannot be in the past and check-out must be after check-in.", "danger")
+        return False
+    if check_out > date.today() + timedelta(days=365):
+        flash("Rooms can be booked for the next 365 days only.", "danger")
+        return False
+    return True
 
 
 @bp.route("/search")
@@ -36,10 +39,12 @@ def search():
                      WHERE b.room_id = r.room_id
                        AND b.booking_status IN ('CONFIRMED', 'CHECKED_IN')
                        AND b.check_in_date < %s
-                       AND b.check_out_date > %s
+                       AND (b.check_out_date > %s
+                            OR (b.booking_status = 'CHECKED_IN' AND b.check_out_date < CURRENT_DATE
+                                AND %s = CURRENT_DATE))
                  )
                ORDER BY rt.base_price, r.room_number""",
-            (people, check_out, check_in),
+            (people, check_out, check_in, check_in),
         )
 
     if g.user is None:
@@ -47,7 +52,7 @@ def search():
 
     guests = []
     if g.user and g.user["role"] == "STAFF":
-        guests = db.fetch_all("SELECT user_id, full_name FROM users WHERE role = 'GUEST' ORDER BY full_name")
+        guests = db.fetch_all("SELECT user_id, full_name, email FROM users WHERE role = 'GUEST' ORDER BY full_name")
     return render_template(
         "search.html",
         rooms=rooms, nights=nights, guests=guests, check_in=check_in, check_out=check_out, people=people,
@@ -63,9 +68,15 @@ def book():
     if not dates_are_valid(check_in, check_out):
         return redirect(url_for("booking.search"))
 
+    search_page = url_for(
+        "booking.search", check_in=check_in, check_out=check_out, people=request.form.get("people", 1, type=int)
+    )
     guest_id = g.user["user_id"]
     if g.user["role"] == "STAFF":
         guest_id = request.form.get("guest_id", type=int)
+        if db.fetch_one("SELECT 1 FROM users WHERE user_id = %s AND role = 'GUEST'", (guest_id,)) is None:
+            flash("Please choose the guest first.", "danger")
+            return redirect(search_page)
 
     with db.get_db() as connection, connection.cursor() as cursor:
         cursor.execute(
@@ -85,12 +96,14 @@ def book():
                WHERE room_id = %s
                  AND booking_status IN ('CONFIRMED', 'CHECKED_IN')
                  AND check_in_date < %s
-                 AND check_out_date > %s""",
-            (room_id, check_out, check_in),
+                 AND (check_out_date > %s
+                      OR (booking_status = 'CHECKED_IN' AND check_out_date < CURRENT_DATE
+                          AND %s = CURRENT_DATE))""",
+            (room_id, check_out, check_in, check_in),
         )
         if cursor.fetchone():
             flash("Somebody else has just booked this room. Please choose another one.", "danger")
-            return redirect(url_for("booking.search"))
+            return redirect(search_page)
 
         cursor.execute(
             """INSERT INTO bookings (guest_id, room_id, check_in_date, check_out_date, total_room_price)
@@ -128,7 +141,8 @@ def check_in(booking_id):
             """SELECT b.room_id, r.status
                FROM bookings b
                JOIN rooms r ON r.room_id = b.room_id
-               WHERE b.booking_id = %s AND b.booking_status = 'CONFIRMED' AND b.check_in_date <= CURRENT_DATE
+               WHERE b.booking_id = %s AND b.booking_status = 'CONFIRMED'
+                 AND b.check_in_date <= CURRENT_DATE AND b.check_out_date > CURRENT_DATE
                FOR UPDATE""",
             (booking_id,),
         )
@@ -147,6 +161,9 @@ def check_in(booking_id):
 @bp.route("/bookings/<int:booking_id>/check-out", methods=["POST"])
 @role_required("STAFF")
 def check_out(booking_id):
+    if field("payment_method") not in ("CASH", "CARD"):
+        flash("Please choose cash or card.", "danger")
+        return redirect(url_for("staff.booking_detail", booking_id=booking_id))
     with db.get_db() as connection, connection.cursor() as cursor:
         cursor.execute(
             """SELECT room_id, total_room_price FROM bookings

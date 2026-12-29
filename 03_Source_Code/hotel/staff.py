@@ -1,11 +1,11 @@
 import secrets
 from datetime import date
 
-from flask import Blueprint, abort, g, redirect, render_template, url_for
+from flask import Blueprint, abort, flash, g, redirect, render_template, request, url_for
 from werkzeug.security import generate_password_hash
 
 from . import db
-from .auth import field, role_required
+from .auth import contact_is_valid, field, role_required
 
 bp = Blueprint("staff", __name__)
 
@@ -14,22 +14,27 @@ bp = Blueprint("staff", __name__)
 @role_required("STAFF")
 def front_desk():
     arrivals = db.fetch_one(
-        "SELECT COUNT(*) FROM bookings WHERE booking_status = 'CONFIRMED' AND check_in_date = CURRENT_DATE"
+        "SELECT COUNT(*) FROM bookings WHERE booking_status = 'CONFIRMED' "
+        "AND check_in_date <= CURRENT_DATE AND check_out_date > CURRENT_DATE"
     )
     departures = db.fetch_one(
-        "SELECT COUNT(*) FROM bookings WHERE booking_status = 'CHECKED_IN' AND check_out_date = CURRENT_DATE"
+        "SELECT COUNT(*) FROM bookings WHERE booking_status = 'CHECKED_IN' AND check_out_date <= CURRENT_DATE"
     )
     available = db.fetch_one("SELECT COUNT(*) FROM rooms WHERE status = 'AVAILABLE'")
     cleaning = db.fetch_one("SELECT COUNT(*) FROM rooms WHERE status = 'CLEANING'")
     rows = db.fetch_all(
         """SELECT b.booking_id, b.booking_status, u.full_name, r.room_number,
+                  CASE WHEN b.booking_status = 'CONFIRMED' THEN 'Arrival'
+                       WHEN b.check_out_date < CURRENT_DATE THEN 'Overdue'
+                       ELSE 'Departure' END AS type,
                   b.total_room_price + COALESCE(SUM(bs.quantity * bs.unit_price_at_booking), 0) AS total
            FROM bookings b
            JOIN users u ON u.user_id = b.guest_id
            JOIN rooms r ON r.room_id = b.room_id
            LEFT JOIN booking_services bs ON bs.booking_id = b.booking_id
-           WHERE (b.booking_status = 'CONFIRMED' AND b.check_in_date = CURRENT_DATE)
-              OR (b.booking_status = 'CHECKED_IN' AND b.check_out_date = CURRENT_DATE)
+           WHERE (b.booking_status = 'CONFIRMED' AND b.check_in_date <= CURRENT_DATE
+                  AND b.check_out_date > CURRENT_DATE)
+              OR (b.booking_status = 'CHECKED_IN' AND b.check_out_date <= CURRENT_DATE)
            GROUP BY b.booking_id, u.full_name, r.room_number
            ORDER BY b.booking_status DESC, r.room_number"""
     )
@@ -109,7 +114,7 @@ def add_booking_service(booking_id):
     check_booking_is_open(booking_id)
     service = db.fetch_one(
         "SELECT service_id, unit_price FROM services WHERE service_id = %s AND is_active",
-        (field("service_id"),),
+        (request.form.get("service_id", type=int),),
     )
     if service is None:
         abort(404)
@@ -161,8 +166,14 @@ def rooms():
 @bp.route("/rooms/<int:room_id>/status", methods=["POST"])
 @role_required("STAFF")
 def update_room_status(room_id):
+    room = db.fetch_one("SELECT status FROM rooms WHERE room_id = %s", (room_id,))
+    if room is None:
+        abort(404)
+    if "OCCUPIED" in (room["status"], field("status")):
+        flash("OCCUPIED is set at check-in and it only changes at check-out.", "danger")
+        return redirect(url_for("staff.rooms"))
     db.execute(
-        "UPDATE rooms SET status = %s WHERE room_id = %s",
+        "UPDATE rooms SET status = %s WHERE room_id = %s AND status <> 'OCCUPIED'",
         (field("status"), room_id),
         "Room status updated.",
     )
@@ -173,17 +184,20 @@ def update_room_status(room_id):
 @role_required("STAFF")
 def guests():
     rows = db.fetch_all("SELECT full_name, email, phone FROM users WHERE role = 'GUEST' ORDER BY full_name")
-    return render_template("guests.html", rows=rows)
+    return render_template("guests.html", rows=rows, form=request.form)
 
 
 @bp.route("/guests/add", methods=["POST"])
 @role_required("STAFF")
 def add_guest():
     random_password = secrets.token_hex(16)
-    db.execute(
-        """INSERT INTO users (full_name, email, phone, password_hash, role)
-           VALUES (%s, LOWER(%s), %s, %s, 'GUEST')""",
-        (field("full_name"), field("email"), field("phone"), generate_password_hash(random_password)),
-        "Guest added.",
-    )
-    return redirect(url_for("staff.guests"))
+    if contact_is_valid():
+        saved = db.execute(
+            """INSERT INTO users (full_name, email, phone, password_hash, role)
+               VALUES (%s, LOWER(%s), %s, %s, 'GUEST')""",
+            (field("full_name"), field("email"), field("phone"), generate_password_hash(random_password)),
+            "Guest added.",
+        )
+        if saved:
+            return redirect(url_for("staff.guests"))
+    return guests()
