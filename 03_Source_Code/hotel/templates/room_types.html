@@ -7,7 +7,7 @@
   <div class="row g-3">
     <div class="col-md-3">
       <label class="form-label" for="type_name">Type name</label>
-      <input class="form-control" id="type_name" name="type_name" type="text" maxlength="50" value="{{ form.type_name }}" required>
+      <input class="form-control" id="type_name" name="type_name" type="text" maxlength="50" pattern="{{ rules.type_name[0] }}" title="{{ rules.type_name[1] }}" placeholder="Standard Double" value="{{ form.type_name }}" required>
     </div>
     <div class="col-md-2">
       <label class="form-label" for="base_price">Base price</label>
@@ -18,7 +18,7 @@
       <input class="form-control" id="capacity" name="capacity" type="number" min="1" max="20" value="{{ form.capacity }}" required>
     </div>
     <div class="col-md-5">
-      <label class="form-label" for="description">Description</label>
+      <label class="form-label" for="description">Description (optional)</label>
       <input class="form-control" id="description" name="description" type="text" maxlength="200" value="{{ form.description or '' }}">
     </div>
   </div>

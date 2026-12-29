@@ -6,16 +6,16 @@ SET client_min_messages = warning;
 INSERT INTO users (full_name, email, password_hash, phone, role)
 SELECT d.full_name, d.name || '@hotel.com', u.password_hash, d.phone, 'GUEST'
 FROM (VALUES
-    ('Ali Yildirim', 'ali', '0541 220 20 01'),
-    ('Deniz Koc', 'deniz', '0541 220 20 02'),
-    ('Selma Tas', 'selma', '0542 220 20 03'),
-    ('Kaan Er', 'kaan', '0542 220 20 04'),
-    ('Nil Acar', 'nil', '0543 220 20 05'),
-    ('Mert Ozkan', 'mert', '0543 220 20 06'),
-    ('Aylin Gul', 'aylin', '0544 220 20 07'),
-    ('Umut Ak', 'umut', '0544 220 20 08'),
-    ('Lena Fischer', 'lena', '+49 30 5550201'),
-    ('Paul Martin', 'paul', '+33 1 5550202')
+    ('Ali Yildirim', 'ali', '0 541 220 20 01'),
+    ('Deniz Koc', 'deniz', '0 541 220 20 02'),
+    ('Selma Tas', 'selma', '0 542 220 20 03'),
+    ('Kaan Er', 'kaan', '0 542 220 20 04'),
+    ('Nil Acar', 'nil', '0 543 220 20 05'),
+    ('Mert Ozkan', 'mert', '0 543 220 20 06'),
+    ('Aylin Gul', 'aylin', '0 544 220 20 07'),
+    ('Umut Ak', 'umut', '0 544 220 20 08'),
+    ('Lena Fischer', 'lena', '+49305550201'),
+    ('Paul Martin', 'paul', '+3315550202')
 ) AS d (full_name, name, phone)
 JOIN users u ON u.email = 'admin@hotel.com';
 

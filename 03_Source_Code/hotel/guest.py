@@ -2,7 +2,7 @@ from flask import Blueprint, flash, g, redirect, render_template, request, url_f
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from . import db
-from .auth import contact_is_valid, field, password_is_valid, role_required
+from .auth import field, is_valid, password_is_valid, role_required
 
 bp = Blueprint("guest", __name__)
 
@@ -31,7 +31,7 @@ def profile():
 @bp.route("/profile/update", methods=["POST"])
 @role_required("GUEST")
 def update_profile():
-    if contact_is_valid():
+    if is_valid("full_name", "email", "phone"):
         saved = db.execute(
             "UPDATE users SET full_name = %s, email = LOWER(%s), phone = %s WHERE user_id = %s",
             (field("full_name"), field("email"), field("phone"), g.user["user_id"]),

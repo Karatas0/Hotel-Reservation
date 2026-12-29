@@ -15,21 +15,18 @@
   <div class="col-md-6">
     <form class="card card-body" method="post" action="{{ url_for('auth.register') }}">
       <h2 class="h4">Register (Guest)</h2>
-      <label class="form-label" for="full_name">Full name</label>
-      <input class="form-control mb-3" id="full_name" name="full_name" type="text" maxlength="100" value="{{ form.full_name }}" required>
-      <label class="form-label" for="email">Email</label>
-      <input class="form-control mb-3" id="email" name="email" type="email" maxlength="120" value="{{ form.email }}" required>
-      <label class="form-label" for="phone">Phone</label>
-      <input class="form-control mb-3" id="phone" name="phone" type="tel" maxlength="20" oninput="this.value = this.value.replace(/[^0-9+ ]/g, '')" autocomplete="tel" pattern="\+?([0-9] ?){10,15}" title="Only numbers, for example 0541 220 10 01" placeholder="0541 220 10 01" value="{{ form.phone }}">
+      <div class="row g-3 mb-3">
+        {% with column = 'col-12' %}{% include 'contact_fields.html' %}{% endwith %}
+      </div>
       <div class="row g-3 mb-3">
         <div class="col-sm-6">
           <label class="form-label" for="password">Password</label>
-          <input class="form-control" id="password" name="password" type="password" maxlength="64" autocomplete="new-password" minlength="8" required>
-          <div class="form-text">At least 8 characters</div>
+          <input class="form-control" id="password" name="password" type="password" maxlength="64" autocomplete="new-password" minlength="8" pattern="{{ rules.password[0] }}" title="{{ rules.password[1] }}" required>
+          <div class="form-text">At least 8 characters, no spaces</div>
         </div>
         <div class="col-sm-6">
           <label class="form-label" for="password_again">Password again</label>
-          <input class="form-control" id="password_again" name="password_again" type="password" maxlength="64" autocomplete="new-password" minlength="8" required>
+          <input class="form-control" id="password_again" name="password_again" type="password" maxlength="64" autocomplete="new-password" minlength="8" pattern="{{ rules.password[0] }}" title="{{ rules.password[1] }}" required>
         </div>
       </div>
       <button class="btn btn-dark">Create account</button>

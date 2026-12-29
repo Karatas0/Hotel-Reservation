@@ -1,4 +1,4 @@
-from datetime import date, timedelta
+from datetime import date, time, timedelta
 
 from flask import Blueprint, abort, flash, g, jsonify, redirect, render_template, request, session, url_for
 from psycopg2.extras import Json
@@ -21,8 +21,9 @@ def read_preferences():
     preferences = {}
     if request.form.get("pet"):
         preferences["pet"] = True
-    if request.form.get("arrival_time"):
-        preferences["arrival"] = {"time": request.form["arrival_time"][:5]}
+    arrival_time = request.form.get("arrival_time", type=time.fromisoformat)
+    if arrival_time:
+        preferences["arrival"] = {"time": arrival_time.strftime("%H:%M")}
     return preferences
 
 

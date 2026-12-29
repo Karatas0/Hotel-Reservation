@@ -6,7 +6,7 @@ from psycopg2.extras import Json
 from werkzeug.security import generate_password_hash
 
 from . import db
-from .auth import contact_is_valid, field, role_required
+from .auth import field, is_valid, role_required
 
 bp = Blueprint("staff", __name__)
 
@@ -177,7 +177,7 @@ def guests():
 @role_required("STAFF")
 def add_guest():
     random_password = secrets.token_hex(16)
-    if contact_is_valid():
+    if is_valid("full_name", "email", "phone"):
         saved = db.execute(
             """INSERT INTO users (full_name, email, phone, password_hash, role)
                VALUES (%s, LOWER(%s), %s, %s, 'GUEST')""",

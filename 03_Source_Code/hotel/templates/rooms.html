@@ -7,7 +7,7 @@
   <div class="row g-3">
     <div class="col-md-3">
       <label class="form-label" for="room_number">Room number</label>
-      <input class="form-control" id="room_number" name="room_number" type="text" maxlength="10" value="{{ form.room_number }}" required>
+      <input class="form-control" id="room_number" name="room_number" type="text" maxlength="4" pattern="{{ rules.room_number[0] }}" title="{{ rules.room_number[1] }}" placeholder="101" value="{{ form.room_number }}" required>
     </div>
     <div class="col-md-2">
       <label class="form-label" for="floor">Floor</label>
