@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Booking 43 | SBTÜ Hotel</title>
-  <link rel="icon" href="../static/logo.svg?v=202612291914">
-  <link rel="stylesheet" href="../static/bootstrap.min.css?v=202612291914">
-  <link rel="stylesheet" href="../static/style.css?v=202612291914">
+  <link rel="icon" href="../static/logo.svg?v=202612292059">
+  <link rel="stylesheet" href="../static/bootstrap.min.css?v=202612292059">
+  <link rel="stylesheet" href="../static/style.css?v=202612292059">
   <link rel="stylesheet" href="../phone.css">
 </head>
 <body>
 <header class="site-header">
   <div class="container d-flex flex-wrap align-items-center py-2">
-    <a class="brand me-4" href="front-desk.html"><img src="../static/logo.svg?v=202612291914" alt="">SBTÜ Hotel</a>
+    <a class="brand me-4" href="front-desk.html"><img src="../static/logo.svg?v=202612292059" alt="">SBTÜ Hotel</a>
     <nav class="nav me-auto">
       
       <a class="nav-link" href="front-desk.html">Front Desk</a>
@@ -34,18 +34,17 @@
 <main class="container py-4">
   
   
-<h1 class="h3">Booking 43 / Room 402 / Mehmet Yasin Uzun</h1>
-<p>Suite, 2027-01-05 to 2027-01-08, CONFIRMED</p>
 
-<p>Preferences:
-  
-  Arrives at 14:00.
-</p>
+<h1 class="h3">Booking 43 / Room 402 / Mehmet Yasin Uzun</h1>
+<p>Suite, 2027-01-05 16:20 to 2027-01-08 16:20, CONFIRMED</p>
+
+
+<p class="text-body-secondary">Check-out is until 2027-01-08 16:20. If the guest leaves later, a new day starts and one more day is added to the price.</p>
+
 
 
 
 <h2 class="h5">Extra services</h2>
-
 <form class="row g-2 mb-3" method="post">
   <div class="col-md-5">
     <select class="form-select" name="service_id" aria-label="Service">
@@ -82,44 +81,59 @@
       
     </select>
   </div>
-  <div class="col-md-2"><input class="form-control" name="quantity" type="number" min="1" max="100" value="1" aria-label="Quantity" required></div>
+  <div class="col-md-2"><input class="form-control" name="quantity" type="number" min="1" max="100" value="1" aria-label="Number" required></div>
   <div class="col-md-2"><button class="btn btn-dark">Add</button></div>
 </form>
 
 <table class="table align-middle bg-white">
-  <thead><tr><th>Service</th><th>Qty</th><th>Unit price</th><th>Total</th><th></th></tr></thead>
+  <thead><tr><th>Service</th><th>Number</th><th></th></tr></thead>
   <tbody>
   
   <tr>
     <td>Airport Transfer</td>
     <td>
-      
       <form class="d-flex gap-2" method="post">
-        <input class="form-control form-control-sm w-auto" name="quantity" type="number" min="1" max="100" value="1" aria-label="Quantity" required>
+        <input class="form-control form-control-sm w-auto" name="quantity" type="number" min="1" max="100" value="1" aria-label="Number" required>
         <button class="btn btn-sm btn-outline-secondary">Save</button>
       </form>
-      
     </td>
-    <td>800.00</td>
-    <td>800.00</td>
-    
-    <td>
+    <td class="text-end">
       <form method="post">
         <button class="btn btn-sm btn-outline-danger">Remove</button>
       </form>
     </td>
-    
   </tr>
   
   </tbody>
 </table>
 
+
+
 <h2 class="h5">Invoice</h2>
-<table class="table bg-white">
-  <tr><td>Room</td><td>10500.00</td></tr>
-  <tr><td>Extra services</td><td>800.00</td></tr>
-  <tr><th>Total</th><th>11300.00</th></tr>
-  <tr><td>Status</td><td>NOT PAID</td></tr>
+<table class="table invoice bg-white">
+  <thead><tr><th>Item</th><th>Price</th><th>Total</th></tr></thead>
+  <tbody>
+  <tr>
+    <td>Room 402, Suite</td>
+    <td>3 days × 3,500 TL</td>
+    <td>10,500 TL</td>
+  </tr>
+  
+  
+  <tr>
+    <td>Airport Transfer</td>
+    <td>1 × 800 TL</td>
+    <td>800 TL</td>
+  </tr>
+  
+  </tbody>
+  <tfoot>
+  <tr><th colspan="2">Total</th><th>11,300 TL</th></tr>
+  <tr>
+    <td colspan="2">Status</td>
+    <td>Not paid</td>
+  </tr>
+  </tfoot>
 </table>
 
 
@@ -127,7 +141,7 @@
 </main>
 <footer class="site-footer mt-4 py-3">
   <div class="container d-flex align-items-center gap-3">
-    <img class="flex-shrink-0" src="../static/university.png?v=202612291914" alt="Sivas University of Science and Technology" width="104" height="104">
+    <img class="flex-shrink-0" src="../static/university.png?v=202612292059" alt="Sivas University of Science and Technology" width="104" height="104">
     <div>
       <div class="team">Mehmet Yasin UZUN, Ömer Osman KARATAŞ</div>
       SBTÜ Hotel, term project<br>
@@ -136,7 +150,7 @@
     </div>
   </div>
 </footer>
-<script src="../data.js?v=202612291914"></script>
-<script src="../site.js?v=202612291914"></script>
+<script src="../data.js?v=202612292059"></script>
+<script src="../site.js?v=202612292059"></script>
 </body>
 </html>

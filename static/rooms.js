@@ -109,14 +109,19 @@ function choose(room, search) {
   $("side").textContent = SIDES[chosenSide].view;
   $("sunlight").textContent = SIDES[chosenSide].sun;
   $("capacity").textContent = room.capacity;
+  $("arrival").textContent = `${search.check_in} ${search.check_in_time}`;
+  $("departure").textContent = `${search.check_out} ${search.check_in_time}`;
+  $("days").textContent = search.days;
   $("price").textContent = money(Number(room.base_price));
-  $("total").textContent = money(room.base_price * search.nights);
+  $("total").textContent = money(room.base_price * search.days);
+  $("extra").textContent = money(Number(room.base_price));
   $("hint").hidden = true;
   $("details").hidden = false;
   if ($("book")) {
     const fields = $("book").elements;
     fields.room_id.value = room.room_id;
     fields.check_in.value = search.check_in;
+    fields.check_in_time.value = search.check_in_time;
     fields.check_out.value = search.check_out;
     fields.people.value = search.people;
     $("book").hidden = false;
@@ -157,11 +162,11 @@ async function searchRooms() {
       if (!calm) await new Promise(done => setTimeout(done, 1300));
       if (thisSearch !== lastSearch) return;
     }
-    search.nights = data.nights;
+    search.days = data.days;
     showFreeRooms(data.rooms, search);
     const free = data.rooms.filter(room => room.is_free).length;
     $("result").textContent = free
-      ? `${free} ${free === 1 ? "room is" : "rooms are"} free for ${data.nights} ${data.nights === 1 ? "night" : "nights"}.`
+      ? `${free} ${free === 1 ? "room is" : "rooms are"} free for ${data.days} ${data.days === 1 ? "day" : "days"}.`
       : "No free room for these dates.";
   } catch {
     $("result").textContent = "The rooms could not be loaded. Please try again.";

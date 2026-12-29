@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Front Desk | SBTÜ Hotel</title>
-  <link rel="icon" href="../static/logo.svg?v=202612291914">
-  <link rel="stylesheet" href="../static/bootstrap.min.css?v=202612291914">
-  <link rel="stylesheet" href="../static/style.css?v=202612291914">
+  <link rel="icon" href="../static/logo.svg?v=202612292059">
+  <link rel="stylesheet" href="../static/bootstrap.min.css?v=202612292059">
+  <link rel="stylesheet" href="../static/style.css?v=202612292059">
   <link rel="stylesheet" href="../phone.css">
 </head>
 <body>
 <header class="site-header">
   <div class="container d-flex flex-wrap align-items-center py-2">
-    <a class="brand me-4" href="front-desk.html"><img src="../static/logo.svg?v=202612291914" alt="">SBTÜ Hotel</a>
+    <a class="brand me-4" href="front-desk.html"><img src="../static/logo.svg?v=202612292059" alt="">SBTÜ Hotel</a>
     <nav class="nav me-auto">
       
       <a class="nav-link" href="front-desk.html">Front Desk</a>
@@ -38,19 +38,35 @@
 <div class="row my-3">
   <div class="col-3"><div class="card card-body text-center">Arrivals<strong class="fs-3">3</strong></div></div>
   <div class="col-3"><div class="card card-body text-center">Departures<strong class="fs-3">2</strong></div></div>
-  <div class="col-3"><div class="card card-body text-center">Available rooms<strong class="fs-3">12</strong></div></div>
+  <div class="col-3"><div class="card card-body text-center">Free rooms<strong class="fs-3">12</strong></div></div>
   <div class="col-3"><div class="card card-body text-center">Cleaning<strong class="fs-3">2</strong></div></div>
 </div>
 <h2 class="h5">Arrivals and departures</h2>
 <table class="table table-striped align-middle bg-white">
-  <thead><tr><th>Guest</th><th>Room</th><th>Type</th><th>Arrival time</th><th>Total</th><th></th></tr></thead>
+  <thead><tr><th>Guest</th><th>Room</th><th>Type</th><th>Time</th><th>Pet</th><th>Total</th><th></th></tr></thead>
   <tbody>
+  
+  <tr>
+    <td>Merve Aslan</td>
+    <td>302</td>
+    <td>Arrival</td>
+    <td>14:00</td>
+    <td>-</td>
+    <td>5700.00</td>
+    <td>
+      <form method="post">
+        <a class="btn btn-sm btn-outline-secondary" href="booking-40.html">Open</a>
+        <button class="btn btn-sm btn-dark">Check-in</button>
+      </form>
+    </td>
+  </tr>
   
   <tr>
     <td>Can Ozturk</td>
     <td>102</td>
     <td>Arrival</td>
     <td>21:30</td>
+    <td>Yes</td>
     <td>4500.00</td>
     <td>
       <form method="post">
@@ -64,6 +80,7 @@
     <td>Onur Bulut</td>
     <td>203</td>
     <td>Arrival</td>
+    <td>22:00</td>
     <td>-</td>
     <td>1950.00</td>
     <td>
@@ -75,23 +92,10 @@
   </tr>
   
   <tr>
-    <td>Merve Aslan</td>
-    <td>302</td>
-    <td>Arrival</td>
-    <td>14:00</td>
-    <td>5700.00</td>
-    <td>
-      <form method="post">
-        <a class="btn btn-sm btn-outline-secondary" href="booking-40.html">Open</a>
-        <button class="btn btn-sm btn-dark">Check-in</button>
-      </form>
-    </td>
-  </tr>
-  
-  <tr>
     <td>Tolga Kurt</td>
     <td>106</td>
     <td>Departure</td>
+    <td>22:30</td>
     <td>-</td>
     <td>1600.00</td>
     <td>
@@ -105,9 +109,10 @@
   <tr>
     <td>Ayse Demir</td>
     <td>203</td>
-    <td>Departure</td>
+    <td>Late</td>
+    <td>14:30</td>
     <td>-</td>
-    <td>10050.00</td>
+    <td>12000.00</td>
     <td>
       <form method="post">
         <a class="btn btn-sm btn-outline-secondary" href="booking-33.html">Open</a>
@@ -122,7 +127,7 @@
 </main>
 <footer class="site-footer mt-4 py-3">
   <div class="container d-flex align-items-center gap-3">
-    <img class="flex-shrink-0" src="../static/university.png?v=202612291914" alt="Sivas University of Science and Technology" width="104" height="104">
+    <img class="flex-shrink-0" src="../static/university.png?v=202612292059" alt="Sivas University of Science and Technology" width="104" height="104">
     <div>
       <div class="team">Mehmet Yasin UZUN, Ömer Osman KARATAŞ</div>
       SBTÜ Hotel, term project<br>
@@ -131,7 +136,7 @@
     </div>
   </div>
 </footer>
-<script src="../data.js?v=202612291914"></script>
-<script src="../site.js?v=202612291914"></script>
+<script src="../data.js?v=202612292059"></script>
+<script src="../site.js?v=202612292059"></script>
 </body>
 </html>

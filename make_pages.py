@@ -99,7 +99,9 @@ def save_pages(folder, first_urls):
 
 with app.app_context():
     booked = db.fetch_all(
-        """SELECT r.room_number, b.check_in_date, b.check_out_date
+        """SELECT r.room_number,
+                  TO_CHAR(b.check_in_date + b.check_in_time, 'YYYY-MM-DD HH24:MI') AS check_in,
+                  TO_CHAR(b.check_out_date + b.check_in_time, 'YYYY-MM-DD HH24:MI') AS check_out
            FROM bookings b
            JOIN rooms r ON r.room_id = b.room_id
            WHERE b.booking_status IN ('CONFIRMED', 'CHECKED_IN')
@@ -108,7 +110,8 @@ with app.app_context():
     months = db.fetch_all("SELECT DISTINCT TO_CHAR(check_in_date, 'YYYY-MM') AS month FROM bookings ORDER BY month")
 
 rooms = app.test_client().get(
-    "/api/rooms", query_string={"check_in": EMPTY_DAYS[0], "check_out": EMPTY_DAYS[1], "people": 1}
+    "/api/rooms",
+    query_string={"check_in": EMPTY_DAYS[0], "check_in_time": "14:00", "check_out": EMPTY_DAYS[1], "people": 1},
 ).get_json()["rooms"]
 report_months = [row["month"] for row in months]
 for folder in ACCOUNTS:

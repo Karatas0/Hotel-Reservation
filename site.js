@@ -53,4 +53,6 @@ if (document.querySelector(".hero")) {
   const [today, tomorrow] = [0, 1].map((days) => new Date(Date.now() + days * 86400000).toLocaleDateString("sv-SE"));
   document.getElementById("check_in").value = today;
   document.getElementById("check_out").value = tomorrow;
+  const currentHour = String(new Date().getHours()).padStart(2, "0") + ":00";
+  document.getElementById("check_in_time").value = currentHour > "14:00" ? currentHour : "14:00";
 }
