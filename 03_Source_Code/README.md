@@ -35,9 +35,9 @@ To stop, press `Ctrl+C`. The database stops with `docker compose stop`.
 
 The same command also opens the website to the internet with Cloudflare Tunnel. On Windows, `start.py` downloads `cloudflared.exe` the first time. On Mac and Linux, [install cloudflared](https://github.com/cloudflare/cloudflared/releases) first. The database and the website still run on this computer.
 
-Cloudflare gives temporary addresses, and some of them start late. So `start.py` asks for 3 addresses at the same time. The first one that works is printed as `PUBLIC ADDRESS` and opens in the browser. The other two are closed. This can take 2 minutes or more than 10, so start early.
+Cloudflare gives temporary addresses, and some of them start late. So `start.py` asks for 3 addresses at the same time. The first one that works is printed as `PUBLIC ADDRESS` and opens in the browser. The other two stay open as spares. This can take 2 minutes or more than 10, so start early.
 
-If you run `start.py` again without `Ctrl+C`, a working address stays the same. `Ctrl+C` closes the website and the address.
+If you run `start.py` again without `Ctrl+C`, the addresses stay the same. To close the website and the addresses, press `Ctrl+C` in the window of `start.py`. If you only close the window, the addresses stay open in the background until the next `Ctrl+C` or `python start.py --local`.
 
 Everybody who has the address and the password can log in. To open the website only on this computer:
 

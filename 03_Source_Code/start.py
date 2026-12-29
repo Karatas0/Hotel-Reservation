@@ -172,10 +172,9 @@ def find_addresses(port):
     return {tunnel_port: address for tunnel_port, address in addresses.items() if address}
 
 
-def close_tunnels(port, keep=None):
+def close_tunnels(port):
     for tunnel_port in tunnel_ports(port):
-        if tunnel_port != keep:
-            close_old(tunnel_port, "cloudflared")
+        close_old(tunnel_port, "cloudflared")
 
 
 def announce(port, program):
@@ -192,13 +191,12 @@ def announce(port, program):
     if not addresses:
         print("Cloudflare did not give a public address. The website opens only on this computer.")
         return
-    print("\nWaiting for Cloudflare. The first address that works is kept, the others are closed:")
+    print("\nWaiting for Cloudflare. The first address that works opens in the browser. The others stay open too:")
     for address in addresses.values():
         print("  " + address)
     while True:
-        for tunnel_port, address in addresses.items():
+        for address in addresses.values():
             if is_reachable(address):
-                close_tunnels(port, keep=tunnel_port)
                 print("\n" + "=" * 70)
                 print(f"  THIS COMPUTER:  http://127.0.0.1:{port}")
                 print("  PUBLIC ADDRESS: " + address)
