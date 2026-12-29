@@ -1,5 +1,5 @@
 -- Hotel Booking System, Week 1 schema (PostgreSQL 16)
--- Team: Mehmet Yasin UZUN, Omer Osman Karatas
+-- Team: Mehmet Yasin UZUN, Ömer Osman KARATAŞ
 
 DROP TABLE IF EXISTS payments CASCADE;
 DROP TABLE IF EXISTS booking_services CASCADE;
@@ -24,7 +24,7 @@ CREATE TABLE users (
 CREATE TABLE room_types (
     room_type_id   INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     type_name      VARCHAR(50)   NOT NULL UNIQUE CHECK (type_name ~ '^[A-Za-zÀ-ž][A-Za-zÀ-ž0-9 ().,&-]+$'),
-    base_price     DECIMAL(10,2) NOT NULL CHECK (base_price > 0 AND base_price <> 'NaN'),
+    base_price     DECIMAL(10,2) NOT NULL CHECK (base_price BETWEEN 0.01 AND 100000),
     capacity       SMALLINT      NOT NULL CHECK (capacity BETWEEN 1 AND 20),
     description    TEXT          CHECK (length(description) <= 200)
 );
@@ -57,7 +57,7 @@ CREATE TABLE bookings (
 CREATE TABLE services (
     service_id     INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     service_name   VARCHAR(60)   NOT NULL UNIQUE CHECK (service_name ~ '^[A-Za-zÀ-ž][A-Za-zÀ-ž0-9 ().,&-]+$'),
-    unit_price     DECIMAL(10,2) NOT NULL CHECK (unit_price >= 0 AND unit_price <> 'NaN'),
+    unit_price     DECIMAL(10,2) NOT NULL CHECK (unit_price BETWEEN 0 AND 100000),
     is_active      BOOLEAN       NOT NULL DEFAULT TRUE
 );
 
