@@ -41,7 +41,7 @@ def execute(sql, params, message):
         with get_db() as connection, connection.cursor() as cursor:
             cursor.execute(sql, params)
             if cursor.rowcount == 0:
-                flash("Nothing is saved. The record does not exist or it has already changed.", "danger")
+                flash("Nothing is saved. Somebody has already changed or deleted it.", "danger")
                 return False
         flash(message, "success")
         return True

@@ -42,7 +42,7 @@
     <div class="plan-bar">
       <label for="hour">Sun at</label><output id="clock" for="hour"></output>
       <input id="hour" type="range" min="7" max="19" step="0.25" value="10">
-      <button class="btn btn-sm btn-outline-secondary" id="play" type="button">Play the day</button>
+      <button class="btn btn-sm btn-outline-secondary" id="play" type="button">Play</button>
       <span class="key" style="--key:#ffd67a">Free</span><span class="key" style="--key:#30464f">Not free</span>
     </div>
   </div>
@@ -75,7 +75,7 @@
         <dt>One day</dt><dd id="price"></dd>
         <dt>Total</dt><dd class="total" id="total"></dd>
       </dl>
-      <p class="late">If you leave after this check-out time, a new day starts and <strong id="extra"></strong> is added.</p>
+      <p class="late">If you leave later, you pay for one more day: <strong id="extra"></strong>.</p>
       {% if not g.user %}
       <a class="btn btn-dark w-100" href="{{ url_for('auth.login') }}">Log in to book</a>
       {% endif %}

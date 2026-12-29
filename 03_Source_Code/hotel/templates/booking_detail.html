@@ -6,7 +6,7 @@
 <p>{{ booking.type_name }}, {{ booking.check_in_date }} {{ booking.check_in_time.strftime('%H:%M') }} to {{ booking.check_out_date }} {{ booking.check_in_time.strftime('%H:%M') }}, {{ booking.booking_status }}</p>
 {% if booking.preferences.pet %}<p>The guest has a pet.</p>{% endif %}
 {% if booking.booking_status in ('CONFIRMED', 'CHECKED_IN') %}
-<p class="text-body-secondary">Check-out is until {{ booking.check_out_date }} {{ booking.check_in_time.strftime('%H:%M') }}. If the guest leaves later, a new day starts and one more day is added to the price.</p>
+<p class="text-body-secondary">Please leave the room before {{ booking.check_out_date }} {{ booking.check_in_time.strftime('%H:%M') }}. If you leave later, you pay for one more day.</p>
 {% endif %}
 {% if g.user.role == 'STAFF' and booking.booking_status == 'CONFIRMED' and booking.check_in_date <= today < booking.check_out_date %}
 <form class="mb-3" method="post" action="{{ url_for('booking.check_in', booking_id=booking.booking_id) }}">
